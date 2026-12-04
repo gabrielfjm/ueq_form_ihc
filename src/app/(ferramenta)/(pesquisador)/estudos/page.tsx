@@ -146,7 +146,7 @@ export default async function PaginaEstudos({ searchParams }: Propriedades) {
         acao={<BotaoCriar />}
       />
       <div className={estilos.conteudo}>
-        <Avisos inicial={aviso === "excluido" || aviso === "saiu-do-estudo" ? AVISOS[aviso] : null} className={estilos.regiaoStatus}>
+        <Avisos inicial={aviso === "excluido" || aviso === "saiu-do-estudo" ? AVISOS[aviso] : null}>
           {convites > 0 && (
             <p className={estilos.convites}>
               <Mail size={18} strokeWidth={1.5} aria-hidden="true" />

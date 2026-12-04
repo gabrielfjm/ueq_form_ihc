@@ -12,10 +12,6 @@
   gap: 40px;
 }
 
-.regiaoStatus:not(:empty) {
-  margin-bottom: 40px;
-}
-
 .panorama {
   display: flex;
   flex-direction: column;

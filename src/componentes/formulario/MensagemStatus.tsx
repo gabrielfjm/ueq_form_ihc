@@ -1,27 +1,29 @@
 "use client";
 
 import { CircleAlert, CircleCheckBig, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { empilharAviso } from "@/componentes/avisos/pilha";
+import { DentroDaJanela } from "@/componentes/janela/contexto";
 import { useT } from "@/traducao/cliente";
 import estilos from "./formulario.module.css";
 
 type Propriedades = {
   mensagem?: string | null;
-  className?: string;
-  // muda a cada ação concluída: a mesma mensagem duas vezes seguidas também é anunciada
+  // muda a cada ação concluída: a mesma mensagem duas vezes seguidas também vira um aviso novo
   vez?: number;
   // deu errado: outra cor e outro ícone, para não parecer confirmação
   erro?: boolean;
 };
 
-// A região role="status" fica sempre no DOM e visível para a árvore de acessibilidade:
-// leitor de tela só anuncia mudança em região que já existia (WCAG 4.1.3). Ela acompanha a rolagem, logo
-// abaixo da barra, para a confirmação aparecer mesmo quando a ação foi lá embaixo numa página longa,
-// e fica até a pessoa fechar (WCAG 2.2.1: nada some antes de dar tempo de ler)
-export function MensagemStatus({ mensagem, className, vez, erro = false }: Propriedades) {
+// O resultado de uma ação. Na página, vira um aviso flutuante no canto inferior (PilhaDeAvisos), que
+// aparece mesmo quando a ação foi lá embaixo numa página longa. Dentro de uma janela modal, fica no
+// corpo da janela, numa região role="status" que já existia antes da mensagem (WCAG 4.1.3)
+export function MensagemStatus({ mensagem, vez, erro = false }: Propriedades) {
   const t = useT();
+  const naJanela = useContext(DentroDaJanela);
   const chave = `${vez ?? 0}:${mensagem ?? ""}`;
   const [fechada, setFechada] = useState<string | null>(null);
+  const empilhada = useRef<string | null>(null);
 
   // O aviso que veio pelo endereço some dele depois de mostrado: recarregar não confirma de novo
   useEffect(() => {
@@ -32,9 +34,18 @@ export function MensagemStatus({ mensagem, className, vez, erro = false }: Propr
     window.history.replaceState(window.history.state, "", url);
   }, [mensagem]);
 
+  // Cada mensagem nova entra uma vez na pilha (o modo estrito do React roda o efeito duas vezes)
+  useEffect(() => {
+    if (naJanela || !mensagem || empilhada.current === chave) return;
+    empilhada.current = chave;
+    empilharAviso({ mensagem: t(mensagem), erro, rotuloFechar: t("Fechar") });
+  }, [naJanela, mensagem, chave, erro, t]);
+
+  if (!naJanela) return null;
+
   const Icone = erro ? CircleAlert : CircleCheckBig;
   return (
-    <div role="status" className={`${estilos.regiaoStatus} ${className ?? ""}`}>
+    <div role="status" className={estilos.regiaoStatus}>
       {mensagem && fechada !== chave && (
         <p key={vez} className={erro ? `${estilos.status} ${estilos.statusErro}` : estilos.status}>
           <Icone size={18} strokeWidth={1.5} aria-hidden="true" className={estilos.icone} />

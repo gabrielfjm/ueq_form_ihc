@@ -97,7 +97,7 @@ export default async function PaginaEstudo({ params, searchParams }: Propriedade
     <>
       <FaixaEstudo estudo={estudo} ajuda="estudo" resumo={resumo} />
       <div className={estilos.conteudo}>
-        <Avisos inicial={aviso === "criado" || aviso === "salvo" || aviso === "convite-aceito" ? AVISOS[aviso] : null} className={estilos.regiaoStatus}>
+        <Avisos inicial={aviso === "criado" || aviso === "salvo" || aviso === "convite-aceito" ? AVISOS[aviso] : null}>
           <div className={estilos.colunas}>
             <div className={estilos.secoes}>
               {rascunho ? (

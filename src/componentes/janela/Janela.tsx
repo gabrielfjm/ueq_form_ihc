@@ -3,9 +3,9 @@
 import { X } from "lucide-react";
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import estilos from "./janela.module.css";
+import { DentroDaJanela } from "./contexto";
 import { useT } from "@/traducao/cliente";
 import { m } from "@/traducao/nucleo";
-
 
 type Propriedades = {
   aberta: boolean;
@@ -77,7 +77,7 @@ export function Janela({
             <X size={20} strokeWidth={1.5} aria-hidden="true" />
           </button>
         )}
-        {children}
+        <DentroDaJanela.Provider value={true}>{children}</DentroDaJanela.Provider>
       </div>
     </dialog>
   );

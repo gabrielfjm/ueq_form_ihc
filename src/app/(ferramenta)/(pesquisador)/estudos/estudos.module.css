@@ -6,10 +6,6 @@
   padding: 40px 24px 64px;
 }
 
-.regiaoStatus:not(:empty) {
-  margin-bottom: 32px;
-}
-
 .rolagemTabela {
   /* contém o texto visualmente oculto (position: absolute), que senão escaparia do corte e criaria rolagem na página */
   position: relative;

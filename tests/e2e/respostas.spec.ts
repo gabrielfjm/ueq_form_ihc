@@ -25,9 +25,7 @@ test("a fixture inconsistente sai com as 4 suspeitas da equipe e dá para tirá-
   await expect(pagina.locator("tbody").getByText("amplitude", { exact: true })).toHaveCount(4);
 
   await pagina.getByRole("button", { name: "Tirar suspeitas da análise" }).click();
-  await expect(pagina.getByRole("status").first()).toHaveText(
-    "4 participações suspeitas saíram da análise. Nada foi apagado: marque “Na análise” para incluir de novo.",
-  );
+  await expect(pagina.getByRole("status").getByText("4 participações suspeitas saíram da análise. Nada foi apagado: marque “Na análise” para incluir de novo.")).toBeVisible();
   await expect(pagina.getByRole("img", { name: "15 participações: 11 na análise e 4 fora da análise." })).toBeVisible();
 
   // docs/ihc.md §4.3: o painel mostra quantas estão fora e leva de volta para cá
@@ -48,11 +46,11 @@ test("incluir e excluir uma participação avisa e nunca apaga", async ({ browse
   const caixa = pagina.getByRole("checkbox", { name: /^Participação de .* na análise$/ }).first();
   await expect(caixa).toBeChecked();
   await caixa.uncheck();
-  await expect(pagina.getByRole("status").first()).toContainText("saiu da análise. Nada foi apagado");
+  await expect(pagina.getByRole("status").getByText("saiu da análise. Nada foi apagado")).toBeVisible();
   await expect(pagina.getByText("3 respostas · 2 na análise")).toBeVisible();
 
   await caixa.check();
-  await expect(pagina.getByRole("status").first()).toContainText("voltou para a análise.");
+  await expect(pagina.getByRole("status").getByText("voltou para a análise.")).toBeVisible();
   await expect(pagina.getByText("3 respostas · 3 na análise")).toBeVisible();
   await estudo.fechar();
 });

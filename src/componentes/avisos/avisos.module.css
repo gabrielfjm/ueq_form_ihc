@@ -1,0 +1,188 @@
+/* Pilha presa ao canto inferior. column-reverse: o aviso mais antigo fica embaixo, e quando ele some
+   os de cima descem para o lugar dele. A pilha não pega cliques, só os avisos */
+.pilha {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: 16px;
+  z-index: 20;
+  width: min(26rem, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column-reverse;
+  pointer-events: none;
+}
+
+/* A altura de cada aviso vai de 0 ao tamanho dele (e volta) pela linha da grade: é isso que faz os
+   outros deslizarem em vez de pularem. O aviso entra e sai deslizando pela borda da tela, sem
+   transparência: o texto nunca fica com contraste baixo (WCAG 1.4.3), nem no meio da animação */
+.item {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: abrir 240ms ease-out;
+  transition: grid-template-rows 240ms ease-out;
+}
+
+.item[data-saindo] {
+  grid-template-rows: 0fr;
+}
+
+@keyframes abrir {
+  from {
+    grid-template-rows: 0fr;
+  }
+}
+
+.recorte {
+  min-height: 0;
+  overflow: hidden;
+  /* espaço para a sombra não ser cortada */
+  margin: 0 -16px;
+}
+
+.folga {
+  padding: 4px 16px 12px;
+  animation: entrar 240ms ease-out;
+  transition: transform 240ms ease-in;
+}
+
+.item[data-saindo] .folga {
+  transform: translateX(110%);
+}
+
+:dir(rtl) .item[data-saindo] .folga {
+  transform: translateX(-110%);
+}
+
+@keyframes entrar {
+  from {
+    transform: translateX(110%);
+  }
+}
+
+:dir(rtl) .folga {
+  animation-name: entrar-rtl;
+}
+
+@keyframes entrar-rtl {
+  from {
+    transform: translateX(-110%);
+  }
+}
+
+.cartao {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 11px 16px;
+  background: var(--destaque-fundo);
+  border: 1px solid var(--destaque);
+  border-radius: var(--raio);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--tinta) 16%, transparent);
+  overflow: hidden;
+}
+
+.icone {
+  flex: none;
+  color: var(--destaque);
+}
+
+.texto {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--tinta);
+}
+
+.fechar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+/* Barra do tempo: enche da esquerda para a direita em 5 s e, quando enche, o aviso some.
+   Para junto com o relógio (mouse em cima, foco dentro, aba escondida) */
+.tempo {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--destaque);
+  transform-origin: left center;
+  animation: encher var(--duracao) linear forwards;
+}
+
+:dir(rtl) .tempo {
+  transform-origin: right center;
+}
+
+.cartao[data-pausado] .tempo {
+  animation-play-state: paused;
+}
+
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.erro {
+  background: var(--alerta-fundo);
+  border-color: var(--alerta);
+  padding-bottom: 8px;
+}
+
+.erro .icone {
+  color: var(--alerta);
+}
+
+/* Celular: a pilha ocupa a largura toda, com a margem de 16px das páginas */
+@media (max-width: 640px) {
+  .pilha {
+    inset-inline: 16px;
+    bottom: 8px;
+    width: auto;
+  }
+}
+
+/* Com "reduzir movimento" o aviso aparece e some sem deslizar, mas a barra continua contando:
+   ela é a informação de quanto tempo falta, não enfeite (o globals.css zera as animações) */
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .folga,
+  .item[data-saindo] .folga {
+    animation: none;
+    transform: none;
+  }
+
+  .tempo {
+    animation-duration: var(--duracao) !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .cartao {
+    border: 2px solid CanvasText;
+  }
+
+  .tempo {
+    background: CanvasText;
+  }
+}
+
+@media print {
+  .pilha {
+    display: none;
+  }
+}

@@ -4,10 +4,6 @@
   padding: 40px 24px 64px;
 }
 
-.regiaoStatus:not(:empty) {
-  margin-bottom: 32px;
-}
-
 .vazio {
   padding: 32px;
   background: var(--fundo-painel);

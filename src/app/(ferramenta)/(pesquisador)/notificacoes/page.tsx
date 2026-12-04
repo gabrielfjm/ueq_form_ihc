@@ -70,7 +70,7 @@ export default async function PaginaNotificacoes({ searchParams }: Propriedades)
           .join(" · ")}
       />
       <div className={estilos.conteudo}>
-        <Avisos inicial={aviso === "recusado" || aviso === "indisponivel" ? AVISOS[aviso] : null} className={estilos.regiaoStatus}>
+        <Avisos inicial={aviso === "recusado" || aviso === "indisponivel" ? AVISOS[aviso] : null}>
           {pendentes.length > 0 && <h2 className={estilos.subtitulo}>{t("Convites esperando resposta")}</h2>}
           {pendentes.length > 0 && (
             <ul className={estilos.lista} aria-label={t("Convites pendentes")}>

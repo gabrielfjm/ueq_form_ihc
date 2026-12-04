@@ -54,17 +54,17 @@ test("abre, encerra e reabre a coleta, e o link público acompanha", async ({ pa
   await expect(participante.getByRole("heading", { name: "Este estudo ainda não está aberto" })).toBeVisible();
 
   await page.getByRole("button", { name: "Abrir coleta" }).click();
-  await expect(page.getByRole("status").first()).toHaveText("Coleta aberta. O link já aceita respostas.");
+  await expect(page.getByRole("status").getByText("Coleta aberta. O link já aceita respostas.")).toBeVisible();
   await expect(page.getByText("Aberto · aceitando respostas")).toBeVisible();
   await verificarAcessibilidade(page);
 
   await page.getByRole("button", { name: "Encerrar coleta" }).click();
-  await expect(page.getByRole("status").first()).toContainText("Coleta encerrada.");
+  await expect(page.getByRole("status").getByText("Coleta encerrada.")).toBeVisible();
   await participante.reload();
   await expect(participante.getByRole("heading", { name: "A coleta deste estudo foi encerrada" })).toBeVisible();
 
   await page.getByRole("button", { name: "Reabrir coleta" }).click();
-  await expect(page.getByRole("status").first()).toHaveText("Coleta reaberta. O link voltou a aceitar respostas.");
+  await expect(page.getByRole("status").getByText("Coleta reaberta. O link voltou a aceitar respostas.")).toBeVisible();
 });
 
 test("Copiar link anuncia o resultado e funciona pelo teclado", async ({ page, context, browserName }) => {
@@ -184,6 +184,26 @@ test("a confirmação pode ser fechada e continua à vista depois de rolar a pá
   // O aviso sai do endereço: recarregar não confirma de novo
   await page.reload();
   await expect(confirmacao).toHaveCount(0);
+});
+
+test("a confirmação flutuante some sozinha em 5 s, e o tempo para com o mouse em cima", async ({ page }) => {
+  await page.goto("/estudos/novo");
+  await page.getByLabel("Título do estudo").fill("Confirmação com tempo");
+  await page.getByLabel("Produto avaliado").fill("Produto");
+  await page.getByLabel("Objetivo").fill("Objetivo do estudo");
+  await page.getByLabel("Instituição").fill("PPGIa · PUCPR");
+  await page.getByRole("main").getByRole("button", { name: "Criar estudo" }).click();
+  const confirmacao = page.getByRole("status").getByText("Estudo criado com sucesso.");
+  await expect(confirmacao).toBeVisible();
+
+  // Com o mouse em cima, passa dos 5 s e continua na tela
+  await confirmacao.hover();
+  await page.waitForTimeout(6000);
+  await expect(confirmacao).toBeVisible();
+
+  // Tirando o mouse, o relógio volta a andar e o aviso sai
+  await page.mouse.move(0, 0);
+  await expect(confirmacao).toHaveCount(0, { timeout: 8000 });
 });
 
 test("o estudo nasce com o responsável da conta e exige nome, contato e instituição, que vão para o termo", async ({ page }) => {

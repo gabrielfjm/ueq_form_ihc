@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { infoIdioma } from "@/idiomas";
+import { PilhaDeAvisos } from "@/componentes/avisos/PilhaDeAvisos";
 import { ProvedorEspera } from "@/componentes/espera/AvisoEspera";
 import { ProvedorTraducao } from "@/traducao/cliente";
 import { dicionarioDoCliente, idiomaExibido, tradutor } from "@/traducao/servidor";
@@ -29,6 +30,7 @@ export default async function LayoutFerramenta({ children }: Readonly<{ children
         <ProvedorTraducao idioma={idioma} lang={info.lang} dicionario={dicionario}>
           <ProvedorEspera>{children}</ProvedorEspera>
         </ProvedorTraducao>
+        <PilhaDeAvisos />
       </body>
     </html>
   );
