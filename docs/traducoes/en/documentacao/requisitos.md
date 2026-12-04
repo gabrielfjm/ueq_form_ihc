@@ -52,6 +52,10 @@ Each requirement has a fixed ID. Once created, the ID does not change: if a requ
 | Final documentation | #42, #43 | 17 Nov 2026 | Requirements, traceability matrix, personas, user stories, use cases, class diagram and calculation verification |
 | Sprint 09 · Final review | #44 | 17 Nov 2026 | Check against the official spreadsheet in 11 scenarios and export into the UEQ Data Analysis Tool itself |
 | UEQ-S | #45 | 18 Nov 2026 | The UEQ-S as the study questionnaire, the UEQ-S tab in the results, the UEQ or UEQ-S comparison on the home page and the check against the official UEQ-S spreadsheet in 9 scenarios |
+| UEQ-S terms | #46 | 18 Nov 2026 | Official UEQ-S terms per language, method credits and translated tool name |
+| Documentation and manual | #47 to #52 | 22 and 23 Nov 2026 | English documentation for the languages without a translation, help and tour in the documentation, full team names and user manual in PDF |
+| Spreadsheet, waiting and email | #53 to #56 | 23 Nov 2026 | Exported official spreadsheet with the results calculated, wait notice when loading, downloading and sending, and email sending with a test and a new version notice |
+| Floating notices | #57 | 4 Dec 2026 | Confirmation of every action in a floating notice at the bottom corner, with a time bar, pause and stacking |
 
 ## Functional requirements
 
@@ -213,7 +217,7 @@ Each requirement has a fixed ID. Once created, the ID does not change: if a requ
 
 | ID | Requirement | Description | Priority | Sprint | Status | How to verify |
 |---|---|---|---|---|---|---|
-| <a id="rnf20"></a>RNF20 | **Feedback for every action** | Every researcher action confirms the result and the consequence in an announced message ("Data collection open. The link already accepts responses."). If the wait takes long, a notice says what is happening: page loading, file being generated or form being sent. | Important | Sprint 04 · Studies | Delivered | [CT-E09](casos-de-teste.md#ct-e09), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-M06](casos-de-teste.md#ct-m06), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106). Open data collection for a study and read the message. |
+| <a id="rnf20"></a>RNF20 | **Feedback for every action** | Every researcher action confirms the result and the consequence in an announced message ("Data collection open. The link already accepts responses."). If the wait takes long, a notice says what is happening: page loading, file being generated or form being sent. | Important | Sprint 04 · Studies | Delivered | [CT-E09](casos-de-teste.md#ct-e09), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-M06](casos-de-teste.md#ct-m06), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106), [CT-E107](casos-de-teste.md#ct-e107). Open data collection for a study and read the message. |
 | <a id="rnf21"></a>RNF21 | **Confirmation before losing data** | Logging out and every deletion ask for confirmation saying what will happen, and deleting an account or a study requires typing the email or the title. | Important | Sprint 04 · Studies | Delivered | [CT-E11](casos-de-teste.md#ct-e11), [CT-E19](casos-de-teste.md#ct-e19), [CT-E27](casos-de-teste.md#ct-e27). Try to delete a study. |
 | <a id="rnf22"></a>RNF22 | **Brazilian format for numbers and dates** | In Portuguese, numbers use a decimal comma and dates use dd/mm/yyyy, on screen and in the exports. | Important | Sprint 06 · Results | Delivered | [CT-U33](casos-de-teste.md#ct-u33), [CT-U44](casos-de-teste.md#ct-u44). Results tab and the results CSV. |
 
