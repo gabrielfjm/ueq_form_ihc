@@ -113,7 +113,7 @@ export async function PaginaInicial({ logado, aviso }: Propriedades) {
       <div className={estilos.faixa}>
         <div className={estilos.faixaInterna}>
           <div className={estilos.apresentacao}>
-            <MensagemStatus mensagem={aviso} className={estilos.regiaoStatus} />
+            <MensagemStatus mensagem={aviso} />
             <p className={estilos.area}>{t("User Experience Questionnaire")}</p>
             <h1 className={estilos.titulo}>{t("Estudos de experiência do usuário com o UEQ")}</h1>
             <p className={estilos.descricao}>

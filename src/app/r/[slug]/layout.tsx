@@ -1,3 +1,4 @@
+import { PilhaDeAvisos } from "@/componentes/avisos/PilhaDeAvisos";
 import { infoIdioma, textosDoIdioma } from "@/idiomas";
 import { idiomaDoParticipante } from "@/lib/participacao";
 import { classesDasFontes } from "../../fontes";
@@ -17,6 +18,7 @@ export default async function LayoutParticipante({
           {textosDoIdioma(idioma.codigo).pularConteudo}
         </a>
         {children}
+        <PilhaDeAvisos />
       </body>
     </html>
   );

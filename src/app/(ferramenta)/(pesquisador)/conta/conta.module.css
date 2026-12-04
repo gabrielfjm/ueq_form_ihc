@@ -1,9 +1,5 @@
 /* Tela r9 do protótipo */
 
-.regiaoStatus:not(:empty) {
-  margin-bottom: 32px;
-}
-
 .colunas {
   display: flex;
   flex-wrap: wrap;

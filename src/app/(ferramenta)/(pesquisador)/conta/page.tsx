@@ -76,7 +76,7 @@ export default async function PaginaConta({ searchParams }: Propriedades) {
         descricao={t("Seus dados de acesso e preferências. Os participantes nunca veem seu nome nem seu e-mail.")}
       />
       <div className={estilos.conteudo}>
-        <Avisos inicial={aviso === "idioma" ? t("Idioma da ferramenta trocado.") : null} className={conta.regiaoStatus}>
+        <Avisos inicial={aviso === "idioma" ? t("Idioma da ferramenta trocado.") : null}>
           <div className={conta.colunas}>
             <div className={conta.secoes}>
               <PainelOpcoes

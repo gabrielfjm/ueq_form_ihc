@@ -27,7 +27,7 @@ export function ContasAdmin({ idAtual, contas }: { idAtual: string; contas: Cont
 
   return (
     <>
-      <MensagemStatus mensagem={status.mensagem} erro={status.erro} vez={status.vez} className={estilos.regiaoStatus} />
+      <MensagemStatus mensagem={status.mensagem} erro={status.erro} vez={status.vez} />
       <div className={tabela.rolagemTabela}>
         <table className={tabela.tabela}>
           <caption>{t("Da conta mais antiga para a mais nova")}</caption>

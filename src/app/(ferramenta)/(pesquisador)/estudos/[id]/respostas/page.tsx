@@ -102,7 +102,7 @@ export default async function PaginaRespostas({ params, searchParams }: Propried
     <>
       <FaixaEstudo estudo={estudo} ajuda="respostas" resumo={resumoDoEstudo(t, estudo.status, estudo.versoes.length, respostas)} />
       <div className={estilos.conteudo}>
-        <Avisos className={estilos.regiaoStatus} inicial={aviso}>
+        <Avisos inicial={aviso}>
           {participacoes.length === 0 ? (
             <section aria-labelledby="titulo-vazio" className={estilos.vazio}>
               <h2 id="titulo-vazio">{t("Nenhuma resposta ainda.")}</h2>
