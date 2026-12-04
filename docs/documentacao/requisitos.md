@@ -52,6 +52,10 @@ Cada requisito tem um ID fixo. Depois de criado, o ID não muda: se um requisito
 | Documentação final | #42, #43 | 17/11/2026 | Requisitos, matriz de rastreabilidade, personas, histórias, casos de uso, diagrama de classes e verificação do cálculo |
 | Sprint 09 · Revisão final | #44 | 17/11/2026 | Conferência com a planilha oficial em 11 cenários e exportação na própria UEQ Data Analysis Tool |
 | UEQ-S | #45 | 18/11/2026 | O UEQ-S como questionário do estudo, a aba UEQ-S nos resultados, a comparação UEQ ou UEQ-S na página inicial e a conferência com a planilha oficial do UEQ-S em 9 cenários |
+| Termos do UEQ-S | #46 | 18/11/2026 | Termos oficiais do UEQ-S por idioma, créditos do método e nome da ferramenta traduzido |
+| Documentação e manual | #47 a #52 | 22/11 e 23/11/2026 | Documentação em inglês para os idiomas sem tradução, ajuda e tour na documentação, nomes completos da equipe e manual de uso em PDF |
+| Planilha, espera e e-mail | #53 a #56 | 23/11/2026 | Planilha oficial exportada com os resultados calculados, aviso de espera ao carregar, baixar e enviar, e envio de e-mail com teste e aviso de nova versão |
+| Avisos flutuantes | #57 | 04/12/2026 | Confirmação de cada ação num aviso flutuante no canto inferior, com barra de tempo, pausa e pilha |
 
 ## Requisitos funcionais
 
@@ -213,7 +217,7 @@ Cada requisito tem um ID fixo. Depois de criado, o ID não muda: se um requisito
 
 | ID | Requisito | Descrição | Prioridade | Sprint | Status | Como verificar |
 |---|---|---|---|---|---|---|
-| <a id="rnf20"></a>RNF20 | **Retorno de cada ação** | Toda ação do pesquisador confirma o resultado e a consequência numa mensagem anunciada ("Coleta aberta. O link já aceita respostas."). Se a espera demorar, um aviso diz o que está acontecendo: página carregando, arquivo sendo gerado ou formulário enviando. | Importante | Sprint 04 · Estudos | Entregue | [CT-E09](casos-de-teste.md#ct-e09), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-M06](casos-de-teste.md#ct-m06), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106). Abra a coleta de um estudo e leia a mensagem. |
+| <a id="rnf20"></a>RNF20 | **Retorno de cada ação** | Toda ação do pesquisador confirma o resultado e a consequência numa mensagem anunciada ("Coleta aberta. O link já aceita respostas."). Se a espera demorar, um aviso diz o que está acontecendo: página carregando, arquivo sendo gerado ou formulário enviando. | Importante | Sprint 04 · Estudos | Entregue | [CT-E09](casos-de-teste.md#ct-e09), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-M06](casos-de-teste.md#ct-m06), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106), [CT-E107](casos-de-teste.md#ct-e107). Abra a coleta de um estudo e leia a mensagem. |
 | <a id="rnf21"></a>RNF21 | **Confirmação antes de perder dados** | Sair e toda exclusão pedem confirmação dizendo o que vai acontecer, e excluir conta ou estudo exige digitar o e-mail ou o título. | Importante | Sprint 04 · Estudos | Entregue | [CT-E11](casos-de-teste.md#ct-e11), [CT-E19](casos-de-teste.md#ct-e19), [CT-E27](casos-de-teste.md#ct-e27). Tente excluir um estudo. |
 | <a id="rnf22"></a>RNF22 | **Padrão brasileiro de números e datas** | Em português, números usam vírgula decimal e datas usam dd/mm/aaaa, na tela e nas exportações. | Importante | Sprint 06 · Resultados | Entregue | [CT-U33](casos-de-teste.md#ct-u33), [CT-U44](casos-de-teste.md#ct-u44). Aba Resultados e o CSV de resultados. |
 
