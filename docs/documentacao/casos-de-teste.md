@@ -26,7 +26,7 @@ A mesma lista está em [casos-de-teste.csv](casos-de-teste.csv). Cada cenário e
 | Unidade | Funções puras: cálculo do UEQ, regras de suspeita, CSV, importação, leitura rápida, idiomas, contraste das cores, criptografia, modelo de e-mail, catálogo de textos, revisão da tradução automática (com a API simulada) e documentação | `src/**/__tests__/*.test.ts` | `pnpm test` (Vitest, ambiente Node, sem banco) |
 | Ponta a ponta | A ferramenta inteira no navegador, do jeito que a pessoa usa: telas, banco, cookies, downloads e acessibilidade | `tests/e2e/*.spec.ts` | `pnpm test:e2e` (Playwright, com banco e servidor) |
 | Acessibilidade automática | Violações WCAG 2.2 A e AA em cada tela e em cada estado de erro | `tests/e2e/acessibilidade.ts` (`verificarAcessibilidade`) | Dentro dos testes de ponta a ponta |
-| Manual | O que a automação não vê: leitor de tela real, celular real, zoom, espaçamento de texto, compreensão e opinião de usuários | [docs/checklist-manual.md](../checklist-manual.md), [docs/roteiro-revisao.md](../roteiro-revisao.md) | Pela equipe, antes da entrega |
+| Manual | O que a automação não vê: leitor de tela real, celular real, zoom, espaçamento de texto, compreensão e opinião de usuários | [Casos manuais](#casos-manuais), abaixo | Pela equipe, antes da entrega |
 
 ### Ambiente e dados
 
@@ -1791,19 +1791,19 @@ Resultado esperado: Cada caso tem página própria, sem violações. O fragmento
 
 ### CT-E87
 
-**Documento curto continua inteiro, sem cliques a mais.**
+**Documento lido inteiro fica numa página só, sem cliques a mais.**
 
 | Campo | Valor |
 |---|---|
 | Cenário | [CN18 · Documentação na ferramenta](#cn18) |
-| Teste | `tests/e2e/documentacao.spec.ts` › "documento curto continua inteiro, com o índice da página na ficha" |
+| Teste | `tests/e2e/documentacao.spec.ts` › "documento lido inteiro fica numa página só, com o índice na ficha" |
 | Pré-condições | Navegador sem cookie de sessão. |
 | Requisitos | [RF63](requisitos.md#rf63) |
 | Resultado em 18/11/2026 | Passou (celular e desktop) |
 
 Passos:
 
-1. Abrir /documentacao/checklist-manual.
+1. Abrir /documentacao (Visão geral).
 
 Resultado esperado: As seções aparecem na mesma página, sem o índice "Neste documento", e a ficha lista as âncoras.
 
@@ -2381,7 +2381,7 @@ Cada caso reúne os testes de unidade de uma mesma regra. A coluna Execuções c
 
 ## Casos manuais
 
-Feitos por pessoas, sem automação. Os de CN17 seguem a [checklist manual](../checklist-manual.md) e o [roteiro da revisão](../roteiro-revisao.md).
+Feitos por pessoas, sem automação. Cada linha da tabela diz o que conferir.
 
 | ID | Cenário | Grupo | Verificação | Requisitos | Situação |
 |---|---|---|---|---|---|
@@ -2402,7 +2402,7 @@ Feitos por pessoas, sem automação. Os de CN17 seguem a [checklist manual](../c
 | <a id="ct-m15"></a>CT-M15 | CN15 | Planilha oficial | Colar cada data/fixtures/**/respostas.csv na UEQ Data Analysis Tool V15, recalcular e copiar os resultados para esperado.json; abrir no Excel a planilha exportada pela ferramenta e conferir que recalcula com os mesmos números (data/fixtures/LEIA-ME.md); abrir a exportada no Modo de Exibição Protegido, sem recalcular, e comparar todas as células de todas as abas com as do Excel (scripts/planilha-oficial-celulas.ps1) | [RNF11](requisitos.md#rnf11) | Executado em 17/11/2026 com scripts/planilha-oficial.ps1 no Excel 16: 11 cenários, 6.543 valores iguais. Em 22/11/2026, com scripts/planilha-oficial-celulas.ps1: 7 cenários com respostas, o estudo vazio e um em japonês, 166.051 células cada, nenhuma diferença; no UEQ-S, 9 cenários e o vazio em chinês, 52.840 células cada, nenhuma diferença |
 | <a id="ct-m16"></a>CT-M16 | CN09 | Script | Mudar um limiar em data/protocolo.json, rodar pnpm suspeitas:recalcular e conferir a coluna suspeita | [RF55](requisitos.md#rf55) | Não executado |
 | <a id="ct-m17"></a>CT-M17 | CN08 | Seed | Rodar pnpm db:seed com um item inválido em data/ueq-itens-ptbr.json e conferir que o seed para dizendo qual item | [RF27](requisitos.md#rf27), [RNF10](requisitos.md#rnf10) | Não executado |
-| <a id="ct-m18"></a>CT-M18 | CN17 | Revisão visual | Comparar cada tela com o PNG correspondente em docs/prototipos/alta-fidelidade/, seguindo docs/roteiro-revisao.md | [RNF01](requisitos.md#rnf01) | Não executado |
+| <a id="ct-m18"></a>CT-M18 | CN17 | Revisão visual | Comparar cada tela com o PNG correspondente em docs/prototipos/alta-fidelidade/ | [RNF01](requisitos.md#rnf01) | Não executado |
 | <a id="ct-m19"></a>CT-M19 | CN17 | Instalação | Num clone limpo, seguir o Como rodar do README e chegar à tela Entrar em http://localhost:3000 | [RNF24](requisitos.md#rnf24) | Não executado |
 | <a id="ct-m20"></a>CT-M20 | CN17 | Leitor de tela | As janelas (Entrar, Criar conta, Sair, excluir, Compartilhar, ajuda) anunciam o título ao abrir, prendem o foco e devolvem o foco a quem abriu | [RNF04](requisitos.md#rnf04), [RNF21](requisitos.md#rnf21) | Não executado |
 | <a id="ct-m21"></a>CT-M21 | CN17 | Leitor de tela | O número de avisos do sino é anunciado, e dá para aceitar um convite só ouvindo | [RF22](requisitos.md#rf22), [RNF04](requisitos.md#rnf04) | Não executado |

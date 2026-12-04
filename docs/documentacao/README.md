@@ -24,8 +24,6 @@ Projeto da disciplina Fundamentos da Interação Humano-Computador, PPGIa · PUC
 | Arquitetura | [Arquitetura](arquitetura.md) | Modelo C4 (contexto, containers e componentes), segurança, decisões e implantação |
 | Testes | [Casos e cenários de teste](casos-de-teste.md) | Estratégia, 25 cenários e 206 casos (de ponta a ponta, de unidade e manuais), com os requisitos que cada um verifica e o resultado da última execução. Também em [casos-de-teste.csv](casos-de-teste.csv) |
 | Testes | [Verificação do cálculo](verificacao-do-calculo.md) | O cálculo da ferramenta refeito à mão com o estudo de exemplo e comparado com a planilha oficial do UEQ em 11 cenários e com a do UEQ-S em 9: médias, desvio-padrão, IC95, alfa, benchmark, suspeitas e exportações |
-| Testes | [Checklist manual](../checklist-manual.md) | O que a equipe confere com as próprias mãos: leitor de tela, zoom, celular real, daltonismo |
-| Testes | [Roteiro da revisão](../roteiro-revisao.md) | O que abrir, o que fazer em cada tela e como anotar os problemas |
 | Especificação | [Protocolo UEQ](../ueq-protocolo.md) | Itens, escalas, polaridade e todas as fórmulas do cálculo, conferidas no handbook e na planilha oficial |
 | Especificação | [Fundamentos de IHC](../ihc.md) | Requisitos de usabilidade e acessibilidade, cada um ligado ao princípio da literatura que o justifica |
 | Especificação | [Decisões de interface](../rastreabilidade-ihc.md) | Cada decisão de interface, o princípio, o código e o teste que prova |

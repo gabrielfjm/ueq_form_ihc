@@ -31,8 +31,6 @@ Para quem vai usar a ferramenta, o **[manual de uso em PDF](docs/manual/manual-d
 | [docs/idiomas.md](docs/idiomas.md) | Os 37 idiomas do questionário e de onde vem cada texto |
 | [docs/design.md](docs/design.md) | Identidade visual |
 | [docs/codigo.md](docs/codigo.md) | Convenções de código, testes e commits |
-| [docs/checklist-manual.md](docs/checklist-manual.md) | Verificações à mão: leitor de tela, zoom, celular real, daltonismo |
-| [docs/roteiro-revisao.md](docs/roteiro-revisao.md) | Roteiro para quem revisa a ferramenta |
 | [data/LEIA-ME.md](data/LEIA-ME.md) | Dados oficiais do UEQ em `data/` e de onde cada um foi copiado |
 
 A meta de acessibilidade é WCAG 2.2 nível AA, base da ABNT NBR 17225:2025.

@@ -124,7 +124,7 @@ The documentation follows the same principle of load: a long document opens as a
 
 ## 5. WCAG 2.2 AA checklist (the most relevant criteria here)
 
-The table says how the tool meets each criterion and what proves it. axe-core runs on every screen and in each error state of the end-to-end tests; what it cannot reach is in the manual cases ([manual checklist](checklist-manual.md)).
+The table says how the tool meets each criterion and what proves it. axe-core runs on every screen and in each error state of the end-to-end tests; what it cannot reach is in the [manual cases](documentacao/casos-de-teste.md#casos-manuais).
 
 ### Perceivable
 
@@ -191,7 +191,7 @@ The table says how the tool meets each criterion and what proves it. axe-core ru
 Automated tools catch only some of the accessibility problems. Therefore:
 
 1. **Automated:** axe-core in Playwright on all screens and error states, a contrast test of the tokens, keyboard-only e2e tests, at 320 px, with simulated color blindness and with high contrast
-2. **Manual (team):** `docs/checklist-manual.md`, with a screen reader, zoom, a real phone and color blindness simulation
+2. **Manual (team):** the [manual cases](documentacao/casos-de-teste.md#casos-manuais), with a screen reader, zoom, a real phone and color blindness simulation
 3. **Heuristic evaluation (team):** the three evaluate separately with Nielsen's 10 heuristics, then consolidate with severity ratings from 0 to 4
 4. **User testing:** 5 participants from outside the trio respond to a real study in the tool (the participant task) and 2 to 3 colleagues play the researcher role (create a study, interpret the dashboard, export). Think-aloud, success rate, time and errors. At the end, the researchers evaluate the tool itself **with the UEQ, administered by the tool**. This closes the loop and makes the best slide of the presentation
 
