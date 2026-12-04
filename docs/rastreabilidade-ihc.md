@@ -9,7 +9,7 @@ Cada linha é uma decisão de interface da ferramenta. A tabela diz:
 A tabela serve para três coisas:
 
 - o relatório e a apresentação;
-- a revisão da ferramenta, em que quem revisa confere cada linha na tela ([roteiro da revisão](roteiro-revisao.md));
+- a revisão da ferramenta, em que quem revisa confere cada linha na tela;
 - quem mexer no código, para não desfazer uma decisão sem saber por quê.
 
 **Princípios citados:**
@@ -26,7 +26,7 @@ A tabela serve para três coisas:
 
 - **e2e:** o título do teste em `tests/e2e/<arquivo>.spec.ts`. Todos os testes rodam no desktop e no celular, e quase todos passam pelo axe-core.
 - **unit:** um teste em `src/**/__tests__`.
-- **manual:** um item de `docs/checklist-manual.md`, que a equipe faz à mão.
+- **manual:** um dos [casos manuais](documentacao/casos-de-teste.md#casos-manuais), que a equipe faz à mão.
 
 ## Participante: o questionário como instrumento de medida
 
@@ -111,9 +111,9 @@ A tabela serve para três coisas:
 |---|---|---|---|
 | A política é pública e escrita sem juridiquês, em linhas de rótulo e explicação, com um resumo e um índice | LGPD art. 9º, Nielsen 2, WCAG 2.4.5 | `(publico)/privacidade/page.tsx` | e2e privacidade: "a política de privacidade é pública e acessível"; "a política leva cada seção pelo índice e não rola na horizontal em 320 px" |
 | O "Voltar" da política diz para onde vai, funciona sem histórico e devolve a pessoa ao ponto de onde saiu | Nielsen 3, Shneiderman 7 | `privacidade/Voltar.tsx`, `privacidade/origem.ts` | e2e privacidade: "da página inicial, a política volta ao rodapé de onde a pessoa saiu"; "de Minha conta e da ajuda, a política volta para a mesma tela" |
-| Das janelas de Entrar e Criar conta, a política abre em outra aba, avisa disso no nome do link, e voltar fecha a aba, sem perder o que foi digitado | Nielsen 3, WCAG 3.2.5 | `_acesso/LinkPrivacidade.tsx`, `privacidade/Voltar.tsx` | e2e privacidade: "das janelas de acesso, a política abre em outra aba, sem perder o que foi digitado, e voltar tenta fechar a aba"; manual: checklist, leitor de tela |
+| Das janelas de Entrar e Criar conta, a política abre em outra aba, avisa disso no nome do link, e voltar fecha a aba, sem perder o que foi digitado | Nielsen 3, WCAG 3.2.5 | `_acesso/LinkPrivacidade.tsx`, `privacidade/Voltar.tsx` | e2e privacidade: "das janelas de acesso, a política abre em outra aba, sem perder o que foi digitado, e voltar tenta fechar a aba"; manual: CT-M23 |
 | O destino do "Voltar" só aceita caminho interno | Segurança (redirecionamento aberto) | `src/lib/validacao-conta.ts` (`destinoInterno`) | e2e privacidade: "a política não aceita voltar para outro site" |
-| A coleta demográfica vem desligada em cada estudo, e a caixa explica o porquê | LGPD art. 6º (necessidade), §3.8 | `estudos/formulario/`, `Estudo.coletarDemografia` | manual: `docs/roteiro-revisao.md` |
+| A coleta demográfica vem desligada em cada estudo, e a caixa explica o porquê | LGPD art. 6º (necessidade), §3.8 | `estudos/formulario/`, `Estudo.coletarDemografia` | manual: CT-M18 |
 | "Baixar meus dados" entrega um arquivo com tudo, sem pedir a ninguém | LGPD art. 18, Shneiderman 7 | `src/app/api/conta/dados/route.ts`, `conta/FichaConta.tsx` | e2e privacidade: "Baixar meus dados entrega um JSON com a conta e sem a senha" |
 | Depois de 5 senhas erradas, a mensagem diz quanto esperar | Nielsen 9, LGPD art. 46 | `src/lib/tentativas.ts` | e2e privacidade: "depois de 5 senhas erradas o e-mail espera" |
 
@@ -162,12 +162,12 @@ A tabela serve para três coisas:
 | Link "Pular para o conteúdo" como primeiro Tab | WCAG 2.4.1 | `src/app/(ferramenta)/layout.tsx`, `src/app/r/[slug]/layout.tsx` | e2e inicial: "o primeiro Tab leva ao link de pular para o conteúdo" |
 | Título de página único e descritivo ("Questionário · <estudo>") | WCAG 2.4.2 | `generateMetadata` de cada página | e2e (toHaveTitle em vários testes) |
 | Cores em tokens, com contraste conferido por teste | WCAG 1.4.3 e 1.4.11 | `src/styles/tokens.css` | unit `src/styles/__tests__/contraste.test.ts` |
-| Mesmo padrão de botão, campo, tabela e mensagem em todas as telas | Nielsen 4, Shneiderman 1 | `src/componentes/formulario/`, `src/styles/` | manual: `docs/roteiro-revisao.md` |
-| Telas iguais ao protótipo de alta fidelidade | consistência com o projeto avaliado | `docs/prototipos/alta-fidelidade/` | manual: `docs/roteiro-revisao.md` |
+| Mesmo padrão de botão, campo, tabela e mensagem em todas as telas | Nielsen 4, Shneiderman 1 | `src/componentes/formulario/`, `src/styles/` | manual: CT-M18 |
+| Telas iguais ao protótipo de alta fidelidade | consistência com o projeto avaliado | `docs/prototipos/alta-fidelidade/` | manual: CT-M18 |
 
 ## O que nenhum teste automático cobre
 
-Estes pontos são conferidos à mão, nos casos de teste manuais ([checklist manual](checklist-manual.md) e [roteiro da revisão](roteiro-revisao.md)):
+Estes pontos são conferidos à mão, nos [casos de teste manuais](documentacao/casos-de-teste.md#casos-manuais):
 
 - uso real com leitor de tela (NVDA, VoiceOver, TalkBack) do começo ao fim;
 - zoom de 200% e 400% num celular real, e o polegar nos círculos;
@@ -176,4 +176,4 @@ Estes pontos são conferidos à mão, nos casos de teste manuais ([checklist man
 - o tour guiado e o sino com leitor de tela;
 - a compreensão do painel por quem não conhece o UEQ.
 
-As telas sem protótipo de alta fidelidade (o seletor de idioma, Importar respostas e o painel em PDF) usam os mesmos componentes das outras e são conferidas pelo mesmo roteiro.
+As telas sem protótipo de alta fidelidade (o seletor de idioma, Importar respostas e o painel em PDF) usam os mesmos componentes das outras e são conferidas na mesma revisão visual (CT-M18).

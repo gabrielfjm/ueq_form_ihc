@@ -24,8 +24,6 @@ Project for the course Fundamentals of Human-Computer Interaction, PPGIa · PUCP
 | Architecture | [Architecture](arquitetura.md) | C4 model (context, containers and components), security, decisions and deployment |
 | Tests | [Test cases and scenarios](casos-de-teste.md) | Strategy, 25 scenarios and 206 cases (end-to-end, unit and manual), with the requirements each one verifies and the result of the latest run. Also in [casos-de-teste.csv](casos-de-teste.csv) |
 | Tests | [Calculation verification](verificacao-do-calculo.md) | The tool's calculation redone by hand with the example study and compared with the official UEQ spreadsheet in 11 scenarios and with the UEQ-S one in 9: means, standard deviation, CI95, alpha, benchmark, suspicious responses and exports |
-| Tests | [Manual checklist](../checklist-manual.md) | What the team checks by hand: screen reader, zoom, real mobile phone, color blindness |
-| Tests | [Review script](../roteiro-revisao.md) | What to open, what to do on each screen and how to record the problems |
 | Specification | [UEQ protocol](../ueq-protocolo.md) | Items, scales, polarity and all the calculation formulas, checked against the handbook and the official spreadsheet |
 | Specification | [HCI foundations](../ihc.md) | Usability and accessibility requirements, each one linked to the principle from the literature that justifies it |
 | Specification | [Interface decisions](../rastreabilidade-ihc.md) | Each interface decision, its principle, the code and the test that proves it |

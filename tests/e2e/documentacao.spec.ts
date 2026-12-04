@@ -212,11 +212,11 @@ test("seção com muitas subseções vira índice, e o link de uma tabela leva �
   expect((await page.goto("/documentacao/requisitos/nao-publicado"))?.status()).toBe(404);
 });
 
-test("documento curto continua inteiro, com o índice da página na ficha", async ({ page }) => {
-  await page.goto("/documentacao/checklist-manual");
-  await expect(page.getByRole("heading", { level: 2, name: "Teclado" })).toBeVisible();
+test("documento lido inteiro fica numa página só, com o índice na ficha", async ({ page }) => {
+  await page.goto("/documentacao");
+  await expect(page.getByRole("heading", { level: 2, name: "Identificadores" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Neste documento" })).toHaveCount(0);
-  await expect(page.getByRole("complementary", { name: "Sobre este documento" }).getByRole("link", { name: "Teclado" })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Sobre este documento" }).getByRole("link", { name: "Identificadores" })).toBeVisible();
 });
 
 test("clicar no diagrama abre em tela cheia, com zoom, arrasto, Voltar e Esc", async ({ page }) => {

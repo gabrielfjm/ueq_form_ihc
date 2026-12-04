@@ -9,7 +9,7 @@ Each row is an interface decision of the tool. The table gives:
 The table serves three purposes:
 
 - the report and the presentation;
-- the review of the tool, in which the reviewer checks each row on screen ([review script](roteiro-revisao.md));
+- the review of the tool, in which the reviewer checks each row on screen;
 - anyone changing the code, so as not to undo a decision without knowing why.
 
 **Principles cited:**
@@ -26,7 +26,7 @@ The table serves three purposes:
 
 - **e2e:** the test title in `tests/e2e/<arquivo>.spec.ts`. All tests run on desktop and on mobile, and almost all of them go through axe-core.
 - **unit:** a test in `src/**/__tests__`.
-- **manual:** an item of `docs/checklist-manual.md`, which the team performs by hand.
+- **manual:** one of the [manual cases](documentacao/casos-de-teste.md#casos-manuais), which the team performs by hand.
 
 ## Participant: the questionnaire as a measuring instrument
 
@@ -111,9 +111,9 @@ The table serves three purposes:
 |---|---|---|---|
 | The policy is public and written without legalese, in rows of label and explanation, with a summary and a table of contents | LGPD Art. 9, Nielsen 2, WCAG 2.4.5 | `(publico)/privacidade/page.tsx` | e2e privacidade: "a política de privacidade é pública e acessível" (the privacy policy is public and accessible); "a política leva cada seção pelo índice e não rola na horizontal em 320 px" (the policy leads to each section through the table of contents and does not scroll horizontally at 320 px) |
 | The policy's "Back" says where it goes, works without history and returns the person to the point they left from | Nielsen 3, Shneiderman 7 | `privacidade/Voltar.tsx`, `privacidade/origem.ts` | e2e privacidade: "da página inicial, a política volta ao rodapé de onde a pessoa saiu" (from the home page, the policy returns to the footer the person left from); "de Minha conta e da ajuda, a política volta para a mesma tela" (from My account and from the help, the policy returns to the same screen) |
-| From the Log in and Create account dialogs, the policy opens in another tab, says so in the link name, and going back closes the tab, without losing what was typed | Nielsen 3, WCAG 3.2.5 | `_acesso/LinkPrivacidade.tsx`, `privacidade/Voltar.tsx` | e2e privacidade: "das janelas de acesso, a política abre em outra aba, sem perder o que foi digitado, e voltar tenta fechar a aba" (from the access dialogs, the policy opens in another tab, without losing what was typed, and going back tries to close the tab); manual: checklist, screen reader |
+| From the Log in and Create account dialogs, the policy opens in another tab, says so in the link name, and going back closes the tab, without losing what was typed | Nielsen 3, WCAG 3.2.5 | `_acesso/LinkPrivacidade.tsx`, `privacidade/Voltar.tsx` | e2e privacidade: "das janelas de acesso, a política abre em outra aba, sem perder o que foi digitado, e voltar tenta fechar a aba" (from the access dialogs, the policy opens in another tab, without losing what was typed, and going back tries to close the tab); manual: CT-M23 |
 | The "Back" destination only accepts an internal path | Security (open redirect) | `src/lib/validacao-conta.ts` (`destinoInterno`) | e2e privacidade: "a política não aceita voltar para outro site" (the policy does not accept going back to another site) |
-| Demographic data collection comes turned off in each study, and the checkbox explains why | LGPD Art. 6 (necessity), §3.8 | `estudos/formulario/`, `Estudo.coletarDemografia` | manual: `docs/roteiro-revisao.md` |
+| Demographic data collection comes turned off in each study, and the checkbox explains why | LGPD Art. 6 (necessity), §3.8 | `estudos/formulario/`, `Estudo.coletarDemografia` | manual: CT-M18 |
 | "Download my data" delivers a file with everything, without asking anyone | LGPD Art. 18, Shneiderman 7 | `src/app/api/conta/dados/route.ts`, `conta/FichaConta.tsx` | e2e privacidade: "Baixar meus dados entrega um JSON com a conta e sem a senha" (Download my data delivers a JSON with the account and without the password) |
 | After 5 wrong passwords, the message says how long to wait | Nielsen 9, LGPD Art. 46 | `src/lib/tentativas.ts` | e2e privacidade: "depois de 5 senhas erradas o e-mail espera" (after 5 wrong passwords the email has to wait) |
 
@@ -162,12 +162,12 @@ The table serves three purposes:
 | "Skip to content" link as the first Tab stop | WCAG 2.4.1 | `src/app/(ferramenta)/layout.tsx`, `src/app/r/[slug]/layout.tsx` | e2e inicial: "o primeiro Tab leva ao link de pular para o conteúdo" (the first Tab leads to the skip to content link) |
 | Unique and descriptive page title ("Questionnaire · <estudo>") | WCAG 2.4.2 | `generateMetadata` of each page | e2e (toHaveTitle in several tests) |
 | Colors in tokens, with contrast checked by a test | WCAG 1.4.3 and 1.4.11 | `src/styles/tokens.css` | unit `src/styles/__tests__/contraste.test.ts` |
-| The same pattern of button, field, table and message on every screen | Nielsen 4, Shneiderman 1 | `src/componentes/formulario/`, `src/styles/` | manual: `docs/roteiro-revisao.md` |
-| Screens identical to the high-fidelity prototype | consistency with the evaluated design | `docs/prototipos/alta-fidelidade/` | manual: `docs/roteiro-revisao.md` |
+| The same pattern of button, field, table and message on every screen | Nielsen 4, Shneiderman 1 | `src/componentes/formulario/`, `src/styles/` | manual: CT-M18 |
+| Screens identical to the high-fidelity prototype | consistency with the evaluated design | `docs/prototipos/alta-fidelidade/` | manual: CT-M18 |
 
 ## What no automated test covers
 
-These points are checked by hand, in the manual test cases ([manual checklist](checklist-manual.md) and [review script](roteiro-revisao.md)):
+These points are checked by hand, in the [manual test cases](documentacao/casos-de-teste.md#casos-manuais):
 
 - real use with a screen reader (NVDA, VoiceOver, TalkBack) from start to finish;
 - 200% and 400% zoom on a real phone, and the thumb on the circles;
@@ -176,4 +176,4 @@ These points are checked by hand, in the manual test cases ([manual checklist](c
 - the guided tour and the bell with a screen reader;
 - the understanding of the dashboard by people who do not know the UEQ.
 
-The screens without a high-fidelity prototype (the language selector, Import responses and the dashboard PDF) use the same components as the others and are checked with the same script.
+The screens without a high-fidelity prototype (the language selector, Import responses and the dashboard PDF) use the same components as the others and are checked in the same visual review (CT-M18).

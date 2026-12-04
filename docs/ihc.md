@@ -124,7 +124,7 @@ A documentação segue o mesmo princípio de carga: documento longo abre como í
 
 ## 5. Checklist WCAG 2.2 AA (critérios mais relevantes aqui)
 
-A tabela diz como a ferramenta atende a cada critério e o que comprova. O axe-core roda em toda tela e em cada estado de erro dos testes de ponta a ponta; o que ele não alcança está nos casos manuais ([checklist manual](checklist-manual.md)).
+A tabela diz como a ferramenta atende a cada critério e o que comprova. O axe-core roda em toda tela e em cada estado de erro dos testes de ponta a ponta; o que ele não alcança está nos [casos manuais](documentacao/casos-de-teste.md#casos-manuais).
 
 ### Perceptível
 
@@ -191,7 +191,7 @@ A tabela diz como a ferramenta atende a cada critério e o que comprova. O axe-c
 Ferramentas automáticas pegam só uma parte dos problemas de acessibilidade. Por isso:
 
 1. **Automático:** axe-core no Playwright em todas as telas e estados de erro, teste de contraste dos tokens, testes e2e só de teclado, em 320 px, com daltonismo simulado e com alto contraste
-2. **Manual (equipe):** `docs/checklist-manual.md`, com leitor de tela, zoom, celular real e simulação de daltonismo
+2. **Manual (equipe):** os [casos manuais](documentacao/casos-de-teste.md#casos-manuais), com leitor de tela, zoom, celular real e simulação de daltonismo
 3. **Avaliação heurística (equipe):** os três avaliam separados com as 10 heurísticas de Nielsen, depois consolidam com severidade de 0 a 4
 4. **Teste com usuários:** 5 participantes externos ao trio respondem um estudo real na ferramenta (tarefa do participante) e 2 a 3 colegas fazem o papel de pesquisador (criar estudo, interpretar o painel, exportar). Pensamento em voz alta, taxa de sucesso, tempo e erros. Ao final, os pesquisadores avaliam a própria ferramenta **com o UEQ, aplicado pela ferramenta**. Isso fecha o ciclo e vira o melhor slide da apresentação
 

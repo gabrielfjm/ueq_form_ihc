@@ -26,7 +26,7 @@ The same list is in [casos-de-teste.csv](casos-de-teste.csv). Each scenario and 
 | Unit | Pure functions: UEQ calculation, suspicion rules, CSV, import, quick reading, languages, color contrast, encryption, email template, text catalog, review of the machine translation (with the API mocked) and documentation | `src/**/__tests__/*.test.ts` | `pnpm test` (Vitest, Node environment, no database) |
 | End-to-end | The whole tool in the browser, the way a person uses it: screens, database, cookies, downloads and accessibility | `tests/e2e/*.spec.ts` | `pnpm test:e2e` (Playwright, with database and server) |
 | Automated accessibility | WCAG 2.2 A and AA violations on each screen and in each error state | `tests/e2e/acessibilidade.ts` (`verificarAcessibilidade`) | Inside the end-to-end tests |
-| Manual | What automation does not see: a real screen reader, a real phone, zoom, text spacing, user comprehension and opinion | [docs/checklist-manual.md](../checklist-manual.md), [docs/roteiro-revisao.md](../roteiro-revisao.md) | By the team, before delivery |
+| Manual | What automation does not see: a real screen reader, a real phone, zoom, text spacing, user comprehension and opinion | [Manual cases](#casos-manuais), below | By the team, before delivery |
 
 ### Environment and data
 
@@ -1791,19 +1791,19 @@ Expected result: Each case has its own page, without violations. The old fragmen
 
 ### CT-E87
 
-**A short document stays whole, without extra clicks.**
+**A document read whole stays on one page, without extra clicks.**
 
 | Field | Value |
 |---|---|
 | Scenario | [CN18 · Documentation in the tool](#cn18) |
-| Test | `tests/e2e/documentacao.spec.ts` › "documento curto continua inteiro, com o índice da página na ficha" (a short document stays whole, with the page's table of contents in the information panel) |
+| Test | `tests/e2e/documentacao.spec.ts` › "documento lido inteiro fica numa página só, com o índice na ficha" (a document read whole stays on one page, with the table of contents in the information panel) |
 | Preconditions | Browser without a session cookie. |
 | Requirements | [RF63](requisitos.md#rf63) |
 | Result on 18 Nov 2026 | Passed (mobile and desktop) |
 
 Steps:
 
-1. Open /documentacao/checklist-manual.
+1. Open /documentacao (Overview).
 
 Expected result: The sections appear on the same page, without the "In this document" table of contents, and the information panel lists the anchors.
 
@@ -2381,7 +2381,7 @@ Each case groups the unit tests of a single rule. The Runs column counts the act
 
 ## Manual cases
 
-Carried out by people, without automation. Those of CN17 follow the [manual checklist](../checklist-manual.md) and the [review script](../roteiro-revisao.md).
+Carried out by people, without automation. Each row of the table says what to check.
 
 | ID | Scenario | Group | Check | Requirements | Status |
 |---|---|---|---|---|---|
@@ -2402,7 +2402,7 @@ Carried out by people, without automation. Those of CN17 follow the [manual chec
 | <a id="ct-m15"></a>CT-M15 | CN15 | Official spreadsheet | Paste each data/fixtures/**/respostas.csv into the UEQ Data Analysis Tool V15, recalculate and copy the results to esperado.json; open in Excel the spreadsheet exported by the tool and check that it recalculates with the same numbers (data/fixtures/LEIA-ME.md); open the exported one in Protected View, without recalculating, and compare every cell of every sheet with Excel's (scripts/planilha-oficial-celulas.ps1) | [RNF11](requisitos.md#rnf11) | Executed on 17 Nov 2026 with scripts/planilha-oficial.ps1 in Excel 16: 11 scenarios, 6,543 equal values. On 22 Nov 2026, with scripts/planilha-oficial-celulas.ps1: 7 scenarios with responses, the empty study and one in Japanese, 166,051 cells each, no difference; in the UEQ-S, 9 scenarios and the empty one in Chinese, 52,840 cells each, no difference |
 | <a id="ct-m16"></a>CT-M16 | CN09 | Script | Change a threshold in data/protocolo.json, run pnpm suspeitas:recalcular and check the suspeita column | [RF55](requisitos.md#rf55) | Not executed |
 | <a id="ct-m17"></a>CT-M17 | CN08 | Seed | Run pnpm db:seed with an invalid item in data/ueq-itens-ptbr.json and check that the seed stops saying which item | [RF27](requisitos.md#rf27), [RNF10](requisitos.md#rnf10) | Not executed |
-| <a id="ct-m18"></a>CT-M18 | CN17 | Visual review | Compare each screen with the corresponding PNG in docs/prototipos/alta-fidelidade/, following docs/roteiro-revisao.md | [RNF01](requisitos.md#rnf01) | Not executed |
+| <a id="ct-m18"></a>CT-M18 | CN17 | Visual review | Compare each screen with the corresponding PNG in docs/prototipos/alta-fidelidade/ | [RNF01](requisitos.md#rnf01) | Not executed |
 | <a id="ct-m19"></a>CT-M19 | CN17 | Installation | In a clean clone, follow the README's How to run and reach the Log in screen at http://localhost:3000 | [RNF24](requisitos.md#rnf24) | Not executed |
 | <a id="ct-m20"></a>CT-M20 | CN17 | Screen reader | The dialogs (Log in, Create account, Log out, delete, Share, help) announce their title on opening, trap the focus and return the focus to whoever opened them | [RNF04](requisitos.md#rnf04), [RNF21](requisitos.md#rnf21) | Not executed |
 | <a id="ct-m21"></a>CT-M21 | CN17 | Screen reader | The number of notices in the bell is announced, and it is possible to accept an invitation by listening only | [RF22](requisitos.md#rf22), [RNF04](requisitos.md#rnf04) | Not executed |
