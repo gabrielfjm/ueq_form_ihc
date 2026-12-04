@@ -1,6 +1,6 @@
 # Requirements
 
-The UEQ Tool has **68 functional requirements** (RF), what it does, and **26 non-functional requirements** (RNF), how it has to be. All 94 are delivered. The same list is in [requisitos.csv](requisitos.csv) and in the [requirements spreadsheet](planilha-requisitos.xlsx).
+The UEQ Tool has **68 functional requirements** (RF), what it does, and **27 non-functional requirements** (RNF), how it has to be. All 95 are delivered. The same list is in [requisitos.csv](requisitos.csv) and in the [requirements spreadsheet](planilha-requisitos.xlsx).
 
 Updated on 17 Nov 2026.
 
@@ -56,6 +56,7 @@ Each requirement has a fixed ID. Once created, the ID does not change: if a requ
 | Documentation and manual | #47 to #52 | 22 and 23 Nov 2026 | English documentation for the languages without a translation, help and tour in the documentation, full team names and user manual in PDF |
 | Spreadsheet, waiting and email | #53 to #56 | 23 Nov 2026 | Exported official spreadsheet with the results calculated, wait notice when loading, downloading and sending, and email sending with a test and a new version notice |
 | Floating notices | #57 | 4 Dec 2026 | Confirmation of every action in a floating notice at the bottom corner, with a time bar, pause and stacking |
+| Google search | #60 | 4 Dec 2026 | One address per language for search engines, sitemap, robots.txt, search title and description, and structured data |
 
 ## Functional requirements
 
@@ -229,11 +230,12 @@ Each requirement has a fixed ID. Once created, the ID does not change: if a requ
 | <a id="rnf24"></a>RNF24 | **Open-source web application** | The tool is a web application (Next.js and PostgreSQL), with the code on GitHub under the MIT license. | Essential | Sprint 00 · Setup | Delivered | [CT-M19](casos-de-teste.md#ct-m19). In a clean clone, follow the Como rodar (How to run) section of the README. |
 | <a id="rnf25"></a>RNF25 | **Isolated and tested calculation** | The UEQ calculation lives in a module of pure functions (src/ueq), with no database or interface, covered by unit tests. | Important | Sprint 02 · Calculation | Delivered | [CT-U01](casos-de-teste.md#ct-u01), [CT-U12](casos-de-teste.md#ct-u12), [CT-U14](casos-de-teste.md#ct-u14), [CT-U22](casos-de-teste.md#ct-u22). Terminal: pnpm test. |
 | <a id="rnf26"></a>RNF26 | **Checks before merging** | No pull request goes into main without lint, type checking and unit tests passing. | Important | Sprint 00 · Setup | Delivered | Terminal: pnpm lint && pnpm typecheck && pnpm test. |
+| <a id="rnf27"></a>RNF27 | **Findable by search engines** | The home page, the privacy policy and the documentation can be indexed by search engines in every language of the tool, with one address per language, a sitemap, and a title and description with the terms researchers search for (UEQ online, UEQ form). The researcher area and the participant link stay out of the index. | Important | Google search | Delivered | [CT-E108](casos-de-teste.md#ct-e108), [CT-E109](casos-de-teste.md#ct-e109), [CT-E110](casos-de-teste.md#ct-e110). Open /sitemap.xml and /?idioma=en. |
 
 ## Summary
 
 | Type | Essential | Important | Desirable | Delivered | Pending | Removed | Total |
 |---|---|---|---|---|---|---|---|
 | Functional | 31 | 20 | 17 | 68 | 0 | 0 | 68 |
-| Non-functional | 15 | 11 | 0 | 26 | 0 | 0 | 26 |
-| Total | 46 | 31 | 17 | 94 | 0 | 0 | 94 |
+| Non-functional | 15 | 12 | 0 | 27 | 0 | 0 | 27 |
+| Total | 46 | 32 | 17 | 95 | 0 | 0 | 95 |

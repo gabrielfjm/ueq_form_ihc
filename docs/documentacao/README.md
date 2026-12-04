@@ -12,7 +12,7 @@ Projeto da disciplina Fundamentos da Interação Humano-Computador, PPGIa · PUC
 
 | Seção | Documento | O que tem |
 |---|---|---|
-| Requisitos | [Requisitos](requisitos.md) | Os 68 requisitos funcionais e os 26 não funcionais, com prioridade, sprint de entrega, status e como verificar. Também em [requisitos.csv](requisitos.csv) |
+| Requisitos | [Requisitos](requisitos.md) | Os 68 requisitos funcionais e os 27 não funcionais, com prioridade, sprint de entrega, status e como verificar. Também em [requisitos.csv](requisitos.csv) |
 | Requisitos | [Matriz de rastreabilidade](matriz-rastreabilidade.md) | Cada requisito ligado a histórias, casos de uso, personas, casos de teste, sprint e código. Também em [matriz-rastreabilidade.csv](matriz-rastreabilidade.csv) |
 | Requisitos | [Planilha de requisitos](planilha-requisitos.xlsx) | Requisitos, sprints, histórias, casos de uso, matriz, cenários e casos de teste, uma aba para cada, com filtros |
 | Usuários | [Personas](personas.md) | Oito personas: três de pesquisador, quatro de participante e uma de quem mantém a instalação |
@@ -51,10 +51,10 @@ Projeto da disciplina Fundamentos da Interação Humano-Computador, PPGIa · PUC
 
 Os identificadores são fixos: um item que sai continua com o número reservado, porque os outros documentos citam pelo número.
 
-## Situação em 17/11/2026
+## Situação em 04/12/2026
 
-- **Requisitos:** os 94 estão entregues. O último foi o [RF62](requisitos.md#rf62), Aplicar o UEQ-S, em 18/11/2026.
-- **Testes automáticos:** os resultados da última execução estão em [casos de teste](casos-de-teste.md#execução-de-17112026).
+- **Requisitos:** os 95 estão entregues. O último foi o [RNF27](requisitos.md#rnf27), Encontrável nos buscadores, em 04/12/2026.
+- **Testes automáticos:** os resultados da última execução estão em [casos de teste](casos-de-teste.md#execução-de-04122026).
 - **Cálculo:** a [verificação do cálculo](verificacao-do-calculo.md) refez à mão todas as estatísticas do estudo de exemplo, e os 336 números bateram com a ferramenta. Na comparação com a própria planilha oficial, os 11 cenários de teste batem nos 6.543 valores, e os 9 do UEQ-S nos 8.520 valores da planilha oficial dele. As planilhas que a ferramenta exporta recalculam no Excel com os mesmos números.
 - **Em produção:** https://ferramenta-ueq.vercel.app.
 

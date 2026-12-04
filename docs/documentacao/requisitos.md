@@ -1,6 +1,6 @@
 # Requisitos
 
-A Ferramenta UEQ tem **68 requisitos funcionais** (RF), o que ela faz, e **26 requisitos não funcionais** (RNF), como ela tem de ser. Todos os 94 estão entregues. A mesma lista está em [requisitos.csv](requisitos.csv) e na [planilha de requisitos](planilha-requisitos.xlsx).
+A Ferramenta UEQ tem **68 requisitos funcionais** (RF), o que ela faz, e **27 requisitos não funcionais** (RNF), como ela tem de ser. Todos os 95 estão entregues. A mesma lista está em [requisitos.csv](requisitos.csv) e na [planilha de requisitos](planilha-requisitos.xlsx).
 
 Atualizado em 17/11/2026.
 
@@ -56,6 +56,7 @@ Cada requisito tem um ID fixo. Depois de criado, o ID não muda: se um requisito
 | Documentação e manual | #47 a #52 | 22/11 e 23/11/2026 | Documentação em inglês para os idiomas sem tradução, ajuda e tour na documentação, nomes completos da equipe e manual de uso em PDF |
 | Planilha, espera e e-mail | #53 a #56 | 23/11/2026 | Planilha oficial exportada com os resultados calculados, aviso de espera ao carregar, baixar e enviar, e envio de e-mail com teste e aviso de nova versão |
 | Avisos flutuantes | #57 | 04/12/2026 | Confirmação de cada ação num aviso flutuante no canto inferior, com barra de tempo, pausa e pilha |
+| Busca no Google | #60 | 04/12/2026 | Endereço de cada idioma para os buscadores, sitemap, robots.txt, título e descrição de busca e dados estruturados |
 
 ## Requisitos funcionais
 
@@ -229,11 +230,12 @@ Cada requisito tem um ID fixo. Depois de criado, o ID não muda: se um requisito
 | <a id="rnf24"></a>RNF24 | **Aplicação web com código aberto** | A ferramenta é uma aplicação web (Next.js e PostgreSQL), com o código no GitHub sob a licença MIT. | Essencial | Sprint 00 · Setup | Entregue | [CT-M19](casos-de-teste.md#ct-m19). Num clone limpo, siga o Como rodar do README. |
 | <a id="rnf25"></a>RNF25 | **Cálculo isolado e testado** | O cálculo do UEQ fica num módulo de funções puras (src/ueq), sem banco nem interface, coberto por testes de unidade. | Importante | Sprint 02 · Cálculo | Entregue | [CT-U01](casos-de-teste.md#ct-u01), [CT-U12](casos-de-teste.md#ct-u12), [CT-U14](casos-de-teste.md#ct-u14), [CT-U22](casos-de-teste.md#ct-u22). Terminal: pnpm test. |
 | <a id="rnf26"></a>RNF26 | **Verificações antes de integrar** | Nenhum pull request entra na main sem lint, checagem de tipos e testes de unidade passando. | Importante | Sprint 00 · Setup | Entregue | Terminal: pnpm lint && pnpm typecheck && pnpm test. |
+| <a id="rnf27"></a>RNF27 | **Encontrável nos buscadores** | A página inicial, a política de privacidade e a documentação podem ser indexadas pelos buscadores em cada idioma da ferramenta, com um endereço por idioma, sitemap e título e descrição com os termos que os pesquisadores procuram (UEQ online, formulário UEQ). A área do pesquisador e o link do participante ficam fora do índice. | Importante | Busca no Google | Entregue | [CT-E108](casos-de-teste.md#ct-e108), [CT-E109](casos-de-teste.md#ct-e109), [CT-E110](casos-de-teste.md#ct-e110). Abra /sitemap.xml e /?idioma=en. |
 
 ## Resumo
 
 | Tipo | Essencial | Importante | Desejável | Entregue | Pendente | Removido | Total |
 |---|---|---|---|---|---|---|---|
 | Funcional | 31 | 20 | 17 | 68 | 0 | 0 | 68 |
-| Não funcional | 15 | 11 | 0 | 26 | 0 | 0 | 26 |
-| Total | 46 | 31 | 17 | 94 | 0 | 0 | 94 |
+| Não funcional | 15 | 12 | 0 | 27 | 0 | 0 | 27 |
+| Total | 46 | 32 | 17 | 95 | 0 | 0 | 95 |

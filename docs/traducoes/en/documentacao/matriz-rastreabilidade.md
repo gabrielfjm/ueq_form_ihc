@@ -1,6 +1,6 @@
 # Traceability matrix
 
-Each of the 94 requirements linked to who asked for it ([personas](personas.md) and [user stories](historias-de-usuario.md)), to what the tool does ([use cases](casos-de-uso.md)), to what proves it works ([test cases](casos-de-teste.md)), to the sprint in which it was delivered and to the code. The same matrix is in [matriz-rastreabilidade.csv](matriz-rastreabilidade.csv) and in the [requirements spreadsheet](planilha-requisitos.xlsx).
+Each of the 95 requirements linked to who asked for it ([personas](personas.md) and [user stories](historias-de-usuario.md)), to what the tool does ([use cases](casos-de-uso.md)), to what proves it works ([test cases](casos-de-teste.md)), to the sprint in which it was delivered and to the code. The same matrix is in [matriz-rastreabilidade.csv](matriz-rastreabilidade.csv) and in the [requirements spreadsheet](planilha-requisitos.xlsx).
 
 ## How to read it
 
@@ -181,11 +181,12 @@ Each of the 94 requirements linked to who asked for it ([personas](personas.md) 
 | [RNF24](requisitos.md#rnf24) Open-source web application | [HU38](historias-de-usuario.md#hu38) | [PE08](personas.md#pe08) | [CT-M19](casos-de-teste.md#ct-m19) | Sprint 00 · Setup | `LICENSE`, `README.md` |
 | [RNF25](requisitos.md#rnf25) Isolated and tested calculation | [HU40](historias-de-usuario.md#hu40) | [PE08](personas.md#pe08) | [CT-U01](casos-de-teste.md#ct-u01), [CT-U02](casos-de-teste.md#ct-u02), [CT-U07](casos-de-teste.md#ct-u07), [CT-U12](casos-de-teste.md#ct-u12), [CT-U14](casos-de-teste.md#ct-u14), [CT-U22](casos-de-teste.md#ct-u22) | Sprint 02 · Calculation | `src/ueq/` |
 | [RNF26](requisitos.md#rnf26) Checks before merging | [HU40](historias-de-usuario.md#hu40) | [PE08](personas.md#pe08) | — | Sprint 00 · Setup | `package.json` |
+| [RNF27](requisitos.md#rnf27) Findable by search engines | — | [PE03](personas.md#pe03) | [CT-E108](casos-de-teste.md#ct-e108), [CT-E109](casos-de-teste.md#ct-e109), [CT-E110](casos-de-teste.md#ct-e110), [CT-U45](casos-de-teste.md#ct-u45) | Google search | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/proxy.ts` |
 
 ## Coverage
 
 - **Stories and use cases:** every requirement has at least one story; every functional requirement has at least one use case.
-- **Test cases:** 89 of the 94 requirements have at least one automated or manual test case. The remaining 5 are checked through the How to verify step of the requirement itself:
+- **Test cases:** 90 of the 95 requirements have at least one automated or manual test case. The remaining 5 are checked through the How to verify step of the requirement itself:
 
 | Requirement | Why it has no test case | How to verify |
 |---|---|---|

@@ -93,3 +93,4 @@ RNF23;Computador e celular;Não funcional;Plataforma e manutenção;HU29;;PE04;C
 RNF24;Aplicação web com código aberto;Não funcional;Plataforma e manutenção;HU38;;PE08;CT-M19;Sprint 00 · Setup;Entregue;LICENSE, README.md
 RNF25;Cálculo isolado e testado;Não funcional;Plataforma e manutenção;HU40;;PE08;CT-U01, CT-U02, CT-U07, CT-U12, CT-U14, CT-U22;Sprint 02 · Cálculo;Entregue;src/ueq/
 RNF26;Verificações antes de integrar;Não funcional;Plataforma e manutenção;HU40;;PE08;;Sprint 00 · Setup;Entregue;package.json
+RNF27;Encontrável nos buscadores;Não funcional;Plataforma e manutenção;;;PE03;CT-E108, CT-E109, CT-E110, CT-U45;Busca no Google;Entregue;src/lib/seo.ts, src/app/sitemap.ts, src/app/robots.ts, src/proxy.ts

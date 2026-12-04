@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { metadadosPublicos } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { documentoPeloSlug } from "@/lib/documentacao/catalogo";
-import { lerPagina } from "@/lib/documentacao/paginas";
+import { enderecoDaPagina, lerPagina } from "@/lib/documentacao/paginas";
 import { tradutor } from "@/traducao/servidor";
 import { PaginaSecao } from "../../PaginaSecao";
 import { leituraAtual } from "../../leitura";
@@ -19,8 +20,13 @@ async function lerDaRota(params: Propriedades["params"]) {
 
 export async function generateMetadata({ params }: Propriedades): Promise<Metadata> {
   const t = await tradutor();
-  const { lida } = await lerDaRota(params);
-  return { title: t("{titulo} · Documentação · Ferramenta UEQ", { titulo: `${lida.pagina.titulo} · ${lida.tituloDocumento}` }) };
+  const { documento, lida } = await lerDaRota(params);
+  return metadadosPublicos({
+    caminho: enderecoDaPagina(documento, lida.secao.slug),
+    titulo: t("{titulo} · Documentação · Ferramenta UEQ", { titulo: `${lida.pagina.titulo} · ${lida.tituloDocumento}` }),
+    descricao: lida.pagina.resumo || t(documento.descricao),
+    alcance: "portugues-e-ingles",
+  });
 }
 
 export default async function PaginaSecaoDaRota({ params }: Propriedades) {

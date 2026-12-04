@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { infoIdioma } from "@/idiomas";
+import { DESCRICAO_DA_FERRAMENTA, PALAVRAS_CHAVE } from "@/lib/textos-de-busca";
+import { URL_DO_SITE } from "@/lib/seo";
 import { PilhaDeAvisos } from "@/componentes/avisos/PilhaDeAvisos";
 import { ProvedorEspera } from "@/componentes/espera/AvisoEspera";
 import { ProvedorTraducao } from "@/traducao/cliente";
@@ -7,11 +9,18 @@ import { dicionarioDoCliente, idiomaExibido, tradutor } from "@/traducao/servido
 import { classesDasFontes } from "../fontes";
 import "../globals.css";
 
+// O que os buscadores mostram, no idioma da página. As páginas públicas completam com o endereço de cada
+// idioma (src/lib/seo.ts). GOOGLE_SITE_VERIFICATION é o código do Google Search Console, que prova que o site é nosso
 export async function generateMetadata(): Promise<Metadata> {
   const t = await tradutor();
+  const verificacao = process.env.GOOGLE_SITE_VERIFICATION?.trim();
   return {
+    metadataBase: URL_DO_SITE,
     title: t("Ferramenta UEQ"),
-    description: t("Estudos de avaliação de experiência do usuário com o User Experience Questionnaire"),
+    applicationName: t("Ferramenta UEQ"),
+    description: t(DESCRICAO_DA_FERRAMENTA),
+    keywords: t(PALAVRAS_CHAVE),
+    ...(verificacao ? { verification: { google: verificacao } } : {}),
   };
 }
 

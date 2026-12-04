@@ -8,7 +8,8 @@ import { tradutor } from "@/traducao/servidor";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await tradutor();
-  return { title: t("Entrar · Ferramenta UEQ") };
+  // É a página inicial com a janela aberta: para o buscador, a página é a inicial
+  return { title: t("Entrar · Ferramenta UEQ"), robots: { index: false, follow: true }, alternates: { canonical: "/" } };
 }
 
 type Propriedades = {

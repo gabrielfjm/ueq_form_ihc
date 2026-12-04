@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import dados from "../../../data/ueq-idiomas.json";
+import { CODIGOS_IDIOMA } from "../codigos";
 import { formatar, listaDeNumeros, plural } from "../formatar";
 import { IDIOMAS, infoIdioma, instrucaoDoIdioma, negociarIdioma, termosDoIdioma, textosDoIdioma } from "..";
 
@@ -21,6 +22,10 @@ describe("os 37 idiomas do pacote oficial", () => {
       expect(instrucao.titulo.trim()).not.toBe("");
       expect(instrucao.paragrafos.length).toBeGreaterThan(0);
     }
+  });
+
+  it("a lista leve de códigos, usada pelo proxy, é a mesma", () => {
+    expect([...CODIGOS_IDIOMA].sort()).toEqual(IDIOMAS.map((idioma) => idioma.codigo).sort());
   });
 
   it.each(IDIOMAS.map((idioma) => idioma.codigo))("%s tem os 26 pares em ordem, preenchidos e com termos diferentes", (codigo) => {

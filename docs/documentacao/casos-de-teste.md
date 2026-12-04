@@ -1,6 +1,6 @@
 # Casos e cenários de teste
 
-Os testes que já existem na Ferramenta UEQ, organizados em **25 cenários** e **214 casos de teste**: 107 de ponta a ponta, 81 de unidade e 26 manuais. Cada caso aponta o arquivo do teste, os requisitos que verifica e o resultado da última execução.
+Os testes que já existem na Ferramenta UEQ, organizados em **25 cenários** e **217 casos de teste**: 110 de ponta a ponta, 81 de unidade e 26 manuais. Cada caso aponta o arquivo do teste, os requisitos que verifica e o resultado da última execução.
 
 A mesma lista está em [casos-de-teste.csv](casos-de-teste.csv). Cada cenário e cada caso citam os [requisitos](requisitos.md) que verificam; o caminho inverso, de cada requisito para os casos que o provam, está na [matriz de rastreabilidade](matriz-rastreabilidade.md).
 
@@ -8,11 +8,11 @@ A mesma lista está em [casos-de-teste.csv](casos-de-teste.csv). Cada cenário e
 
 | Nível | Ferramenta | Casos | Execuções | Passaram | Pulados | Falharam |
 |---|---|---|---|---|---|---|
-| Ponta a ponta | Playwright 1.64 + axe-core 4.14 | 107 | 234 | 231 | 3 | 0 |
-| Unidade | Vitest 5 | 81 | 582 | 582 | 0 | 0 |
+| Ponta a ponta | Playwright 1.64 + axe-core 4.14 | 110 | 240 | 237 | 3 | 0 |
+| Unidade | Vitest 5 | 81 | 583 | 583 | 0 | 0 |
 | Manual | Pessoas e Excel | 26 | 2 | 2 | — | — |
 
-- **Ponta a ponta:** cada caso roda duas vezes, no Chrome de desktop e no Chrome de celular (Pixel 7); o [CT-E96](#ct-e96) e o [CT-E98](#ct-e98) rodam uma vez por cenário em cada um. A suíte inteira passou de primeira (217 execuções, nenhuma falha); o [CT-E101](#ct-e101), escrito depois para os critérios AA nas telas do UEQ-S, passou nos dois projetos junto com os outros casos do UEQ-S. Depois dos termos oficiais do UEQ-S por idioma, a suíte inteira rodou de novo com o [CT-E102](#ct-e102): 221 execuções passaram, nenhuma falhou. Em 23/11/2026, com o aviso de espera, a suíte inteira rodou de novo com os casos [CT-E103](#ct-e103) a [CT-E106](#ct-e106): 229 execuções passaram, nenhuma falhou. Nessa rodada o [CT-E66](#ct-e66) foi corrigido, porque ainda contava 10 passos no tour, que tem 12 desde a ajuda da documentação. Em 04/12/2026, com os avisos flutuantes, a suíte inteira rodou de novo com o [CT-E107](#ct-e107): 231 execuções passaram e nenhuma falhou no fim. Na primeira rodada o [CT-E103](#ct-e103) estourou o tempo uma vez no desktop, ao abrir Resultados, e passou ao repetir. Nessa rodada o [CT-E15](#ct-e15), o [CT-E33](#ct-e33) e o [CT-E34](#ct-e34) passaram a procurar o texto do aviso, e não a primeira região de status da página. As execuções puladas são de propósito: [CT-E62](casos-de-teste.md#ct-e62) só roda quando há documento em produção, e hoje todos estão publicados; [CT-E67](casos-de-teste.md#ct-e67) roda só no desktop.
+- **Ponta a ponta:** cada caso roda duas vezes, no Chrome de desktop e no Chrome de celular (Pixel 7); o [CT-E96](#ct-e96) e o [CT-E98](#ct-e98) rodam uma vez por cenário em cada um. A suíte inteira passou de primeira (217 execuções, nenhuma falha); o [CT-E101](#ct-e101), escrito depois para os critérios AA nas telas do UEQ-S, passou nos dois projetos junto com os outros casos do UEQ-S. Depois dos termos oficiais do UEQ-S por idioma, a suíte inteira rodou de novo com o [CT-E102](#ct-e102): 221 execuções passaram, nenhuma falhou. Em 23/11/2026, com o aviso de espera, a suíte inteira rodou de novo com os casos [CT-E103](#ct-e103) a [CT-E106](#ct-e106): 229 execuções passaram, nenhuma falhou. Nessa rodada o [CT-E66](#ct-e66) foi corrigido, porque ainda contava 10 passos no tour, que tem 12 desde a ajuda da documentação. Em 04/12/2026, com os avisos flutuantes, a suíte inteira rodou de novo com o [CT-E107](#ct-e107): 231 execuções passaram e nenhuma falhou no fim. Na primeira rodada o [CT-E103](#ct-e103) estourou o tempo uma vez no desktop, ao abrir Resultados, e passou ao repetir. Nessa rodada o [CT-E15](#ct-e15), o [CT-E33](#ct-e33) e o [CT-E34](#ct-e34) passaram a procurar o texto do aviso, e não a primeira região de status da página. Ainda em 04/12/2026, com o endereço de cada idioma para os buscadores, a suíte inteira rodou com o [CT-E108](#ct-e108) a [CT-E110](#ct-e110): 237 execuções passaram. O [CT-E43](#ct-e43) falhou uma vez no celular porque o servidor de desenvolvimento recarregou no meio da execução, e passou ao repetir. As execuções puladas são de propósito: [CT-E62](casos-de-teste.md#ct-e62) só roda quando há documento em produção, e hoje todos estão publicados; [CT-E67](casos-de-teste.md#ct-e67) roda só no desktop.
 - **Unidade:** alguns casos são parametrizados (um por idioma, um por par de cores, um por cenário da planilha oficial), por isso há mais execuções que casos. Nenhum caso fica pulado: os do UEQ-S ([CT-U53](#ct-u53)) passaram a rodar com os itens e o benchmark oficiais em `data/`. Em 22/11/2026, quando a planilha exportada passou a sair com os resultados gravados, a suíte de unidade rodou de novo com o [CT-U79](#ct-u79) e o [CT-U80](#ct-u80): 574 execuções, todas passaram. Em 23/11/2026, com o envio de e-mail revisto, rodou com o [CT-U81](#ct-u81): 582 execuções, todas passaram.
 - **Manual:** dos casos manuais, só o [CT-M15](#ct-m15) e o [CT-M26](#ct-m26) foram executados, com o Excel automatizado por `scripts/planilha-oficial.ps1`, `scripts/planilha-oficial-ueq-s.ps1` e `scripts/planilha-oficial-celulas.ps1`; os outros 24 não foram executados nesta rodada ([Limitações](#limitações)).
 - **Ambiente:** servidor de desenvolvimento e PostgreSQL local. A execução não exercita a produção na Vercel, a API do Claude nem o envio de e-mail.
@@ -79,7 +79,7 @@ pnpm exec playwright show-report   # relatório com as capturas de daltonismo do
 | <a id="cn21"></a>CN21 | **Equipe e notificações** | Convidar por e-mail, aceitar no sino, limitar o que o leitor faz e avisar a equipe | [RF20](requisitos.md#rf20), [RF21](requisitos.md#rf21), [RF22](requisitos.md#rf22), [RF23](requisitos.md#rf23), [RNF03](requisitos.md#rnf03) | [CT-U59](casos-de-teste.md#ct-u59), [CT-U81](casos-de-teste.md#ct-u81), [CT-E63](casos-de-teste.md#ct-e63), [CT-E64](casos-de-teste.md#ct-e64) | Passou |
 | <a id="cn22"></a>CN22 | **Aprender a usar** | Explicar cada página na ajuda (?) e guiar o primeiro acesso com um tour que pode ser pulado | [RF09](requisitos.md#rf09), [RF10](requisitos.md#rf10) | [CT-E65](casos-de-teste.md#ct-e65), [CT-E66](casos-de-teste.md#ct-e66) | Passou |
 | <a id="cn23"></a>CN23 | **Proteção de dados** | Cumprir a LGPD na interface e no servidor: política pública, cabeçalhos, criptografia, limite de tentativas e download dos dados | [RF07](requisitos.md#rf07), [RF25](requisitos.md#rf25), [RNF01](requisitos.md#rnf01), [RNF02](requisitos.md#rnf02), [RNF14](requisitos.md#rnf14), [RNF16](requisitos.md#rnf16), [RNF18](requisitos.md#rnf18), [RNF19](requisitos.md#rnf19) | [CT-U58](casos-de-teste.md#ct-u58), [CT-E73](casos-de-teste.md#ct-e73), [CT-E74](casos-de-teste.md#ct-e74), [CT-E75](casos-de-teste.md#ct-e75), [CT-E76](casos-de-teste.md#ct-e76), [CT-E77](casos-de-teste.md#ct-e77), [CT-E78](casos-de-teste.md#ct-e78), [CT-E79](casos-de-teste.md#ct-e79), [CT-E80](casos-de-teste.md#ct-e80), [CT-E81](casos-de-teste.md#ct-e81), [CT-E92](casos-de-teste.md#ct-e92), [CT-U69](casos-de-teste.md#ct-u69) | Passou |
-| <a id="cn24"></a>CN24 | **Idioma da ferramenta** | Escolher o idioma ao criar a conta, trocar em Minha conta e manter o catálogo de textos em dia | [RF08](requisitos.md#rf08), [RF35](requisitos.md#rf35) | [CT-U62](casos-de-teste.md#ct-u62), [CT-U63](casos-de-teste.md#ct-u63), [CT-U66](casos-de-teste.md#ct-u66), [CT-U67](casos-de-teste.md#ct-u67), [CT-U68](casos-de-teste.md#ct-u68), [CT-U78](casos-de-teste.md#ct-u78), [CT-E67](casos-de-teste.md#ct-e67), [CT-E94](casos-de-teste.md#ct-e94), [CT-E95](casos-de-teste.md#ct-e95) | Passou |
+| <a id="cn24"></a>CN24 | **Idioma da ferramenta** | Escolher o idioma ao criar a conta, trocar em Minha conta e manter o catálogo de textos em dia | [RF08](requisitos.md#rf08), [RF35](requisitos.md#rf35), [RNF27](requisitos.md#rnf27) | [CT-U62](casos-de-teste.md#ct-u62), [CT-U63](casos-de-teste.md#ct-u63), [CT-U66](casos-de-teste.md#ct-u66), [CT-U67](casos-de-teste.md#ct-u67), [CT-U68](casos-de-teste.md#ct-u68), [CT-U78](casos-de-teste.md#ct-u78), [CT-E67](casos-de-teste.md#ct-e67), [CT-E94](casos-de-teste.md#ct-e94), [CT-E95](casos-de-teste.md#ct-e95) | Passou, [CT-E108](casos-de-teste.md#ct-e108), [CT-E109](casos-de-teste.md#ct-e109), [CT-E110](casos-de-teste.md#ct-e110) |
 | <a id="cn25"></a>CN25 | **Cenários de demonstração** | Gerar respostas sintéticas coerentes com o perfil de cada cenário | [RF67](requisitos.md#rf67) | [CT-U61](casos-de-teste.md#ct-u61) | Passou |
 | <a id="cn17"></a>CN17 | **Verificação manual com pessoas** | O que a automação não vê: leitor de tela real, celular real, zoom, espaçamento de texto, avaliação heurística e teste com usuários | [RF09](requisitos.md#rf09), [RF13](requisitos.md#rf13), [RF22](requisitos.md#rf22), [RF24](requisitos.md#rf24), [RF25](requisitos.md#rf25), [RF27](requisitos.md#rf27), [RF28](requisitos.md#rf28), [RF29](requisitos.md#rf29), [RF34](requisitos.md#rf34), [RF43](requisitos.md#rf43), [RNF01](requisitos.md#rnf01), [RNF02](requisitos.md#rnf02), [RNF03](requisitos.md#rnf03), [RNF04](requisitos.md#rnf04), [RNF05](requisitos.md#rnf05), [RNF06](requisitos.md#rnf06), [RNF07](requisitos.md#rnf07), [RNF08](requisitos.md#rnf08), [RNF19](requisitos.md#rnf19), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21), [RNF23](requisitos.md#rnf23), [RNF24](requisitos.md#rnf24) | [CT-M01](casos-de-teste.md#ct-m01), [CT-M02](casos-de-teste.md#ct-m02), [CT-M03](casos-de-teste.md#ct-m03), [CT-M04](casos-de-teste.md#ct-m04), [CT-M05](casos-de-teste.md#ct-m05), [CT-M06](casos-de-teste.md#ct-m06), [CT-M07](casos-de-teste.md#ct-m07), [CT-M08](casos-de-teste.md#ct-m08), [CT-M09](casos-de-teste.md#ct-m09), [CT-M10](casos-de-teste.md#ct-m10), [CT-M11](casos-de-teste.md#ct-m11), [CT-M12](casos-de-teste.md#ct-m12), [CT-M13](casos-de-teste.md#ct-m13), [CT-M14](casos-de-teste.md#ct-m14), [CT-M18](casos-de-teste.md#ct-m18), [CT-M19](casos-de-teste.md#ct-m19), [CT-M20](casos-de-teste.md#ct-m20), [CT-M21](casos-de-teste.md#ct-m21), [CT-M22](casos-de-teste.md#ct-m22), [CT-M23](casos-de-teste.md#ct-m23), [CT-M24](casos-de-teste.md#ct-m24), [CT-M25](casos-de-teste.md#ct-m25) | Manual, não executado |
 
@@ -2214,6 +2214,65 @@ Passos:
 
 Resultado esperado: Com o mouse em cima, o aviso continua na tela depois dos 5 s. Sem o mouse, o relógio volta a andar e o aviso sai sozinho.
 
+### CT-E108
+
+**Cada idioma tem o próprio endereço, com canônico e hreflang, e o idioma fica no navegador.**
+
+| Campo | Valor |
+|---|---|
+| Cenário | [CN24 · Idioma da ferramenta](#cn24) |
+| Teste | `tests/e2e/busca.spec.ts` › "cada idioma tem o seu endereço, com canônico e hreflang, e o idioma fica no navegador" |
+| Pré-condições | Navegador sem cookie. |
+| Requisitos | [RNF27](requisitos.md#rnf27) |
+| Resultado em 04/12/2026 | Passou (celular e desktop) |
+
+Passos:
+
+1. Abrir /?idioma=en.
+2. Conferir o link canônico, os hreflang, a descrição e os dados estruturados.
+3. Abrir /documentacao.
+
+Resultado esperado: O canônico é /?idioma=en, há 38 hreflang (os 37 idiomas e o x-default, que é o inglês) e a barra está em inglês. A documentação continua em inglês e tem só os hreflang de português, inglês e x-default.
+
+### CT-E109
+
+**Num endereço com idioma, trocar o idioma pela barra troca o endereço junto.**
+
+| Campo | Valor |
+|---|---|
+| Cenário | [CN24 · Idioma da ferramenta](#cn24) |
+| Teste | `tests/e2e/busca.spec.ts` › "num endereço com idioma, trocar o idioma pela barra troca o endereço junto" |
+| Pré-condições | Navegador sem cookie. |
+| Requisitos | [RNF27](requisitos.md#rnf27) |
+| Resultado em 04/12/2026 | Passou (celular e desktop) |
+
+Passos:
+
+1. Abrir /?idioma=en.
+2. Escolher Deutsch no seletor de idioma da barra.
+
+Resultado esperado: O endereço vira /?idioma=de e a barra fica em alemão.
+
+### CT-E110
+
+**robots.txt e sitemap.xml mostram as páginas públicas em cada idioma, e Entrar fica fora do índice.**
+
+| Campo | Valor |
+|---|---|
+| Cenário | [CN24 · Idioma da ferramenta](#cn24) |
+| Teste | `tests/e2e/busca.spec.ts` › "robots.txt e sitemap.xml mostram as páginas públicas em cada idioma, e Entrar fica fora do índice" |
+| Pré-condições | Navegador sem cookie. |
+| Requisitos | [RNF27](requisitos.md#rnf27) |
+| Resultado em 04/12/2026 | Passou (celular e desktop) |
+
+Passos:
+
+1. Abrir /robots.txt.
+2. Abrir /sitemap.xml.
+3. Abrir /entrar.
+
+Resultado esperado: O robots.txt bloqueia a área do pesquisador e aponta o sitemap. O sitemap lista a página inicial e a privacidade nos 37 idiomas e a documentação em português e inglês, sem área do pesquisador nem link de participante. Entrar tem noindex e aponta a página inicial como canônica.
+
 ## Casos de unidade
 
 Cada caso reúne os testes de unidade de uma mesma regra. A coluna Execuções conta os testes reais: um caso parametrizado roda uma vez por idioma ou por par de cores.
@@ -2289,7 +2348,7 @@ Cada caso reúne os testes de unidade de uma mesma regra. A coluna Execuções c
 | ID | Arquivo | Função ou grupo | Resultado esperado | Execuções | Requisitos | Resultado em 18/11/2026 |
 |---|---|---|---|---|---|---|
 | <a id="ct-u36"></a>CT-U36 | `exportacoes.test.ts` | `idioma nas exportações` | Diz em que idioma a pessoa respondeu e se a tradução é aprovada; importada sai com a origem e sem idioma | 2 | [RF52](requisitos.md#rf52), [RF61](requisitos.md#rf61) | Passou (2 de 2) |
-| <a id="ct-u45"></a>CT-U45 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | Os 37 idiomas estão completos e cada um tem os 26 pares em ordem, preenchidos e com termos diferentes | 41 | [RF34](requisitos.md#rf34), [RNF10](requisitos.md#rnf10) | Passou (41 de 41) |
+| <a id="ct-u45"></a>CT-U45 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | Os 37 idiomas estão completos, cada um tem os 26 pares em ordem, preenchidos e com termos diferentes, e a lista de códigos que o proxy usa é a mesma | 42 | [RF34](requisitos.md#rf34), [RNF10](requisitos.md#rnf10), [RNF27](requisitos.md#rnf27) | Passou (42 de 42) |
 | <a id="ct-u46"></a>CT-U46 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | O português é exatamente o de data/ueq-itens-ptbr.json, que alimenta o banco | 1 | [RNF10](requisitos.md#rnf10) | Passou |
 | <a id="ct-u47"></a>CT-U47 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | Marca os 9 idiomas sem tradução aprovada e os 3 da direita para a esquerda; toda correção guarda o par original e o motivo | 41 | [RF34](requisitos.md#rf34), [RNF10](requisitos.md#rnf10) | Passou (41 de 41) |
 | <a id="ct-u48"></a>CT-U48 | `idiomas.test.ts` | `textos das telas` | Em cada idioma, nenhum texto vazio, os mesmos {marcadores} do português e o nome acessível de cada círculo com posição e polo | 38 | [RF34](requisitos.md#rf34), [RNF04](requisitos.md#rnf04) | Passou (38 de 38) |
@@ -2420,4 +2479,4 @@ Feitos por pessoas, sem automação. Cada linha da tabela diz o que conferir.
 - **Serviços externos.** A chamada à API do Claude e o envio de e-mail não são exercitados nos testes: [CT-E67](#ct-e67) grava a tradução direto no banco, e [CT-U59](#ct-u59) e [CT-U81](#ct-u81) conferem o conteúdo do e-mail e o envio com um servidor SMTP simulado. O envio real se confere em produção, pelo e-mail de teste de Administração › Proteção de dados.
 - **Painel em PDF em produção.** Os casos [CT-E39](#ct-e39) e [CT-E40](#ct-e40) rodam no ambiente local, com o Chromium do Playwright. O pacote usado na Vercel só é exercitado em produção.
 - **Planilha oficial fora do Excel.** As planilhas exportadas (UEQ e UEQ-S) foram conferidas no Microsoft Excel 16 para Windows. LibreOffice, Google Planilhas e Numbers não foram testados: a planilha pede recálculo ao abrir, mas cada programa decide se obedece.
-- **Requisitos sem caso de teste:** 5 dos 94 requisitos não têm caso de teste e são conferidos pelo passo Como verificar de cada um. A lista, com o motivo, está na [matriz de rastreabilidade](matriz-rastreabilidade.md#cobertura).
+- **Requisitos sem caso de teste:** 5 dos 95 requisitos não têm caso de teste e são conferidos pelo passo Como verificar de cada um. A lista, com o motivo, está na [matriz de rastreabilidade](matriz-rastreabilidade.md#cobertura).

@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade
 
-Cada um dos 94 requisitos ligado a quem pediu ([personas](personas.md) e [histórias de usuário](historias-de-usuario.md)), ao que a ferramenta faz ([casos de uso](casos-de-uso.md)), ao que prova que funciona ([casos de teste](casos-de-teste.md)), à sprint em que foi entregue e ao código. A mesma matriz está em [matriz-rastreabilidade.csv](matriz-rastreabilidade.csv) e na [planilha de requisitos](planilha-requisitos.xlsx).
+Cada um dos 95 requisitos ligado a quem pediu ([personas](personas.md) e [histórias de usuário](historias-de-usuario.md)), ao que a ferramenta faz ([casos de uso](casos-de-uso.md)), ao que prova que funciona ([casos de teste](casos-de-teste.md)), à sprint em que foi entregue e ao código. A mesma matriz está em [matriz-rastreabilidade.csv](matriz-rastreabilidade.csv) e na [planilha de requisitos](planilha-requisitos.xlsx).
 
 ## Como ler
 
@@ -181,11 +181,12 @@ Cada um dos 94 requisitos ligado a quem pediu ([personas](personas.md) e [histó
 | [RNF24](requisitos.md#rnf24) Aplicação web com código aberto | [HU38](historias-de-usuario.md#hu38) | [PE08](personas.md#pe08) | [CT-M19](casos-de-teste.md#ct-m19) | Sprint 00 · Setup | `LICENSE`, `README.md` |
 | [RNF25](requisitos.md#rnf25) Cálculo isolado e testado | [HU40](historias-de-usuario.md#hu40) | [PE08](personas.md#pe08) | [CT-U01](casos-de-teste.md#ct-u01), [CT-U02](casos-de-teste.md#ct-u02), [CT-U07](casos-de-teste.md#ct-u07), [CT-U12](casos-de-teste.md#ct-u12), [CT-U14](casos-de-teste.md#ct-u14), [CT-U22](casos-de-teste.md#ct-u22) | Sprint 02 · Cálculo | `src/ueq/` |
 | [RNF26](requisitos.md#rnf26) Verificações antes de integrar | [HU40](historias-de-usuario.md#hu40) | [PE08](personas.md#pe08) | — | Sprint 00 · Setup | `package.json` |
+| [RNF27](requisitos.md#rnf27) Encontrável nos buscadores | — | [PE03](personas.md#pe03) | [CT-E108](casos-de-teste.md#ct-e108), [CT-E109](casos-de-teste.md#ct-e109), [CT-E110](casos-de-teste.md#ct-e110), [CT-U45](casos-de-teste.md#ct-u45) | Busca no Google | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/proxy.ts` |
 
 ## Cobertura
 
 - **Histórias e casos de uso:** todo requisito tem pelo menos uma história; todo requisito funcional tem pelo menos um caso de uso.
-- **Casos de teste:** 89 dos 94 requisitos têm pelo menos um caso de teste automático ou manual. Os 5 restantes são conferidos pelo passo de Como verificar do próprio requisito:
+- **Casos de teste:** 90 dos 95 requisitos têm pelo menos um caso de teste automático ou manual. Os 5 restantes são conferidos pelo passo de Como verificar do próprio requisito:
 
 | Requisito | Por que não tem caso de teste | Como verificar |
 |---|---|---|
