@@ -1,5 +1,6 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { CABECALHO_IDIOMA } from "@/idiomas/codigos";
 import { after } from "next/server";
 import { cache } from "react";
 import { ehIdioma, IDIOMA_PADRAO, infoIdioma, type CodigoIdioma } from "@/idiomas";
@@ -36,8 +37,17 @@ async function dicionarioDoIdioma(idioma: string): Promise<Carregado> {
   return carregado;
 }
 
-// Quem entrou usa o idioma da conta; antes de entrar, o último escolhido neste navegador
+// O idioma pedido no endereço das páginas públicas (/?idioma=de), que o proxy passa adiante
+export const idiomaDoEndereco = cache(async (): Promise<CodigoIdioma | null> => {
+  const valor = (await headers()).get(CABECALHO_IDIOMA);
+  return ehIdioma(valor) ? valor : null;
+});
+
+// O idioma do endereço vem primeiro, porque é o que o link pediu (e o único que um buscador vê). Fora isso,
+// quem entrou usa o idioma da conta; antes de entrar, o último escolhido neste navegador
 export const idiomaDaInterface = cache(async (): Promise<CodigoIdioma> => {
+  const doEndereco = await idiomaDoEndereco();
+  if (doEndereco) return doEndereco;
   const pesquisador = await pesquisadorDaSessao();
   const valor = pesquisador?.idioma ?? (await cookies()).get(COOKIE_IDIOMA)?.value;
   return ehIdioma(valor) ? valor : IDIOMA_PADRAO;

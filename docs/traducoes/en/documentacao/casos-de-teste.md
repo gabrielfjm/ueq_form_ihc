@@ -1,6 +1,6 @@
 # Test cases and scenarios
 
-The tests that already exist in the UEQ Tool, organized into **25 scenarios** and **214 test cases**: 107 end-to-end, 81 unit and 26 manual. Each case points to the test file, the requirements it verifies and the result of the latest run.
+The tests that already exist in the UEQ Tool, organized into **25 scenarios** and **217 test cases**: 110 end-to-end, 81 unit and 26 manual. Each case points to the test file, the requirements it verifies and the result of the latest run.
 
 The same list is in [casos-de-teste.csv](casos-de-teste.csv). Each scenario and each case cite the [requirements](requisitos.md) they verify; the reverse path, from each requirement to the cases that prove it, is in the [traceability matrix](matriz-rastreabilidade.md).
 
@@ -8,11 +8,11 @@ The same list is in [casos-de-teste.csv](casos-de-teste.csv). Each scenario and 
 
 | Level | Tool | Cases | Runs | Passed | Skipped | Failed |
 |---|---|---|---|---|---|---|
-| End-to-end | Playwright 1.64 + axe-core 4.14 | 107 | 234 | 231 | 3 | 0 |
-| Unit | Vitest 5 | 81 | 582 | 582 | 0 | 0 |
+| End-to-end | Playwright 1.64 + axe-core 4.14 | 110 | 240 | 237 | 3 | 0 |
+| Unit | Vitest 5 | 81 | 583 | 583 | 0 | 0 |
 | Manual | People and Excel | 26 | 2 | 2 | — | — |
 
-- **End-to-end:** each case runs twice, in desktop Chrome and in mobile Chrome (Pixel 7); [CT-E96](#ct-e96) and [CT-E98](#ct-e98) run once per scenario in each. The whole suite passed on the first attempt (217 runs, no failures); [CT-E101](#ct-e101), written later for the AA criteria on the UEQ-S screens, passed in both projects together with the other UEQ-S cases. After the official UEQ-S terms per language, the whole suite ran again with [CT-E102](#ct-e102): 221 runs passed, none failed. On 23 Nov 2026, with the wait notice, the whole suite ran again with cases [CT-E103](#ct-e103) to [CT-E106](#ct-e106): 229 runs passed, none failed. In that run [CT-E66](#ct-e66) was fixed, because it still counted 10 steps in the tour, which has had 12 since the documentation help. On 4 Dec 2026, with the floating notices, the whole suite ran again with [CT-E107](#ct-e107): 231 runs passed and none failed in the end. In the first round [CT-E103](#ct-e103) timed out once on desktop, when opening Results, and passed on retry. In that round [CT-E15](#ct-e15), [CT-E33](#ct-e33) and [CT-E34](#ct-e34) started looking for the notice text instead of the first status region on the page. The skipped runs are intentional: [CT-E62](casos-de-teste.md#ct-e62) only runs when there is a document in production, and today all of them are published; [CT-E67](casos-de-teste.md#ct-e67) runs only on desktop.
+- **End-to-end:** each case runs twice, in desktop Chrome and in mobile Chrome (Pixel 7); [CT-E96](#ct-e96) and [CT-E98](#ct-e98) run once per scenario in each. The whole suite passed on the first attempt (217 runs, no failures); [CT-E101](#ct-e101), written later for the AA criteria on the UEQ-S screens, passed in both projects together with the other UEQ-S cases. After the official UEQ-S terms per language, the whole suite ran again with [CT-E102](#ct-e102): 221 runs passed, none failed. On 23 Nov 2026, with the wait notice, the whole suite ran again with cases [CT-E103](#ct-e103) to [CT-E106](#ct-e106): 229 runs passed, none failed. In that run [CT-E66](#ct-e66) was fixed, because it still counted 10 steps in the tour, which has had 12 since the documentation help. On 4 Dec 2026, with the floating notices, the whole suite ran again with [CT-E107](#ct-e107): 231 runs passed and none failed in the end. In the first round [CT-E103](#ct-e103) timed out once on desktop, when opening Results, and passed on retry. In that round [CT-E15](#ct-e15), [CT-E33](#ct-e33) and [CT-E34](#ct-e34) started looking for the notice text instead of the first status region on the page. Still on 4 Dec 2026, with one address per language for search engines, the whole suite ran with [CT-E108](#ct-e108) to [CT-E110](#ct-e110): 237 runs passed. [CT-E43](#ct-e43) failed once on mobile because the development server reloaded in the middle of the run, and passed on retry. The skipped runs are intentional: [CT-E62](casos-de-teste.md#ct-e62) only runs when there is a document in production, and today all of them are published; [CT-E67](casos-de-teste.md#ct-e67) runs only on desktop.
 - **Unit:** some cases are parameterized (one per language, one per color pair, one per scenario of the official spreadsheet), which is why there are more runs than cases. No case is skipped: the UEQ-S ones ([CT-U53](#ct-u53)) now run with the official items and benchmark in `data/`. On 22 Nov 2026, when the exported spreadsheet started to come out with the results stored, the unit suite ran again with [CT-U79](#ct-u79) and [CT-U80](#ct-u80): 574 runs, all passed. On 23 Nov 2026, with the email sending reviewed, it ran with [CT-U81](#ct-u81): 582 runs, all passed.
 - **Manual:** of the manual cases, only [CT-M15](#ct-m15) and [CT-M26](#ct-m26) were run, with Excel automated by `scripts/planilha-oficial.ps1`, `scripts/planilha-oficial-ueq-s.ps1` and `scripts/planilha-oficial-celulas.ps1`; the other 24 were not run in this round ([Limitations](#limitações)).
 - **Environment:** development server and local PostgreSQL. The run does not exercise production on Vercel, the Claude API or email sending.
@@ -79,7 +79,7 @@ pnpm exec playwright show-report   # relatório com as capturas de daltonismo do
 | <a id="cn21"></a>CN21 | **Team and notifications** | Invite by email, accept in the bell, limit what the viewer can do and notify the team | [RF20](requisitos.md#rf20), [RF21](requisitos.md#rf21), [RF22](requisitos.md#rf22), [RF23](requisitos.md#rf23), [RNF03](requisitos.md#rnf03) | [CT-U59](casos-de-teste.md#ct-u59), [CT-U81](casos-de-teste.md#ct-u81), [CT-E63](casos-de-teste.md#ct-e63), [CT-E64](casos-de-teste.md#ct-e64) | Passed |
 | <a id="cn22"></a>CN22 | **Learning to use the tool** | Explain each page in the help (?) and guide the first access with a tour that can be skipped | [RF09](requisitos.md#rf09), [RF10](requisitos.md#rf10) | [CT-E65](casos-de-teste.md#ct-e65), [CT-E66](casos-de-teste.md#ct-e66) | Passed |
 | <a id="cn23"></a>CN23 | **Data protection** | Comply with the LGPD in the interface and on the server: public policy, headers, encryption, attempt limits and download of the data | [RF07](requisitos.md#rf07), [RF25](requisitos.md#rf25), [RNF01](requisitos.md#rnf01), [RNF02](requisitos.md#rnf02), [RNF14](requisitos.md#rnf14), [RNF16](requisitos.md#rnf16), [RNF18](requisitos.md#rnf18), [RNF19](requisitos.md#rnf19) | [CT-U58](casos-de-teste.md#ct-u58), [CT-E73](casos-de-teste.md#ct-e73), [CT-E74](casos-de-teste.md#ct-e74), [CT-E75](casos-de-teste.md#ct-e75), [CT-E76](casos-de-teste.md#ct-e76), [CT-E77](casos-de-teste.md#ct-e77), [CT-E78](casos-de-teste.md#ct-e78), [CT-E79](casos-de-teste.md#ct-e79), [CT-E80](casos-de-teste.md#ct-e80), [CT-E81](casos-de-teste.md#ct-e81), [CT-E92](casos-de-teste.md#ct-e92), [CT-U69](casos-de-teste.md#ct-u69) | Passed |
-| <a id="cn24"></a>CN24 | **Tool language** | Choose the language when creating the account, change it in My account and keep the text catalog up to date | [RF08](requisitos.md#rf08), [RF35](requisitos.md#rf35) | [CT-U62](casos-de-teste.md#ct-u62), [CT-U63](casos-de-teste.md#ct-u63), [CT-U66](casos-de-teste.md#ct-u66), [CT-U67](casos-de-teste.md#ct-u67), [CT-U68](casos-de-teste.md#ct-u68), [CT-U78](casos-de-teste.md#ct-u78), [CT-E67](casos-de-teste.md#ct-e67), [CT-E94](casos-de-teste.md#ct-e94), [CT-E95](casos-de-teste.md#ct-e95) | Passed |
+| <a id="cn24"></a>CN24 | **Tool language** | Choose the language when creating the account, change it in My account and keep the text catalog up to date | [RF08](requisitos.md#rf08), [RF35](requisitos.md#rf35), [RNF27](requisitos.md#rnf27) | [CT-U62](casos-de-teste.md#ct-u62), [CT-U63](casos-de-teste.md#ct-u63), [CT-U66](casos-de-teste.md#ct-u66), [CT-U67](casos-de-teste.md#ct-u67), [CT-U68](casos-de-teste.md#ct-u68), [CT-U78](casos-de-teste.md#ct-u78), [CT-E67](casos-de-teste.md#ct-e67), [CT-E94](casos-de-teste.md#ct-e94), [CT-E95](casos-de-teste.md#ct-e95) | Passed, [CT-E108](casos-de-teste.md#ct-e108), [CT-E109](casos-de-teste.md#ct-e109), [CT-E110](casos-de-teste.md#ct-e110) |
 | <a id="cn25"></a>CN25 | **Demonstration scenarios** | Generate synthetic responses consistent with the profile of each scenario | [RF67](requisitos.md#rf67) | [CT-U61](casos-de-teste.md#ct-u61) | Passed |
 | <a id="cn17"></a>CN17 | **Manual verification with people** | What automation does not see: a real screen reader, a real phone, zoom, text spacing, heuristic evaluation and user testing | [RF09](requisitos.md#rf09), [RF13](requisitos.md#rf13), [RF22](requisitos.md#rf22), [RF24](requisitos.md#rf24), [RF25](requisitos.md#rf25), [RF27](requisitos.md#rf27), [RF28](requisitos.md#rf28), [RF29](requisitos.md#rf29), [RF34](requisitos.md#rf34), [RF43](requisitos.md#rf43), [RNF01](requisitos.md#rnf01), [RNF02](requisitos.md#rnf02), [RNF03](requisitos.md#rnf03), [RNF04](requisitos.md#rnf04), [RNF05](requisitos.md#rnf05), [RNF06](requisitos.md#rnf06), [RNF07](requisitos.md#rnf07), [RNF08](requisitos.md#rnf08), [RNF19](requisitos.md#rnf19), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21), [RNF23](requisitos.md#rnf23), [RNF24](requisitos.md#rnf24) | [CT-M01](casos-de-teste.md#ct-m01), [CT-M02](casos-de-teste.md#ct-m02), [CT-M03](casos-de-teste.md#ct-m03), [CT-M04](casos-de-teste.md#ct-m04), [CT-M05](casos-de-teste.md#ct-m05), [CT-M06](casos-de-teste.md#ct-m06), [CT-M07](casos-de-teste.md#ct-m07), [CT-M08](casos-de-teste.md#ct-m08), [CT-M09](casos-de-teste.md#ct-m09), [CT-M10](casos-de-teste.md#ct-m10), [CT-M11](casos-de-teste.md#ct-m11), [CT-M12](casos-de-teste.md#ct-m12), [CT-M13](casos-de-teste.md#ct-m13), [CT-M14](casos-de-teste.md#ct-m14), [CT-M18](casos-de-teste.md#ct-m18), [CT-M19](casos-de-teste.md#ct-m19), [CT-M20](casos-de-teste.md#ct-m20), [CT-M21](casos-de-teste.md#ct-m21), [CT-M22](casos-de-teste.md#ct-m22), [CT-M23](casos-de-teste.md#ct-m23), [CT-M24](casos-de-teste.md#ct-m24), [CT-M25](casos-de-teste.md#ct-m25) | Manual, not run |
 
@@ -2214,6 +2214,65 @@ Steps:
 
 Expected result: With the mouse over it, the notice stays on screen after 5 s. Without the mouse, the timer runs again and the notice leaves on its own.
 
+### CT-E108
+
+**Each language has its own address, with canonical and hreflang, and the language stays in the browser.**
+
+| Field | Value |
+|---|---|
+| Scenario | [CN24 · Tool language](#cn24) |
+| Test | `tests/e2e/busca.spec.ts` › "cada idioma tem o seu endereço, com canônico e hreflang, e o idioma fica no navegador" (each language has its own address, with canonical and hreflang, and the language stays in the browser) |
+| Preconditions | Browser without a cookie. |
+| Requirements | [RNF27](requisitos.md#rnf27) |
+| Result on 4 Dec 2026 | Passed (mobile and desktop) |
+
+Steps:
+
+1. Open /?idioma=en.
+2. Check the canonical link, the hreflang links, the description and the structured data.
+3. Open /documentacao.
+
+Expected result: The canonical is /?idioma=en, there are 38 hreflang links (the 37 languages and x-default, which is English) and the bar is in English. The documentation stays in English and has only the Portuguese, English and x-default hreflang links.
+
+### CT-E109
+
+**On an address with a language, changing the language in the bar changes the address too.**
+
+| Field | Value |
+|---|---|
+| Scenario | [CN24 · Tool language](#cn24) |
+| Test | `tests/e2e/busca.spec.ts` › "num endereço com idioma, trocar o idioma pela barra troca o endereço junto" (on an address with a language, changing the language in the bar changes the address too) |
+| Preconditions | Browser without a cookie. |
+| Requirements | [RNF27](requisitos.md#rnf27) |
+| Result on 4 Dec 2026 | Passed (mobile and desktop) |
+
+Steps:
+
+1. Open /?idioma=en.
+2. Choose Deutsch in the language selector of the bar.
+
+Expected result: The address becomes /?idioma=de and the bar is in German.
+
+### CT-E110
+
+**robots.txt and sitemap.xml list the public pages in each language, and Log in stays out of the index.**
+
+| Field | Value |
+|---|---|
+| Scenario | [CN24 · Tool language](#cn24) |
+| Test | `tests/e2e/busca.spec.ts` › "robots.txt e sitemap.xml mostram as páginas públicas em cada idioma, e Entrar fica fora do índice" (robots.txt and sitemap.xml list the public pages in each language, and Log in stays out of the index) |
+| Preconditions | Browser without a cookie. |
+| Requirements | [RNF27](requisitos.md#rnf27) |
+| Result on 4 Dec 2026 | Passed (mobile and desktop) |
+
+Steps:
+
+1. Open /robots.txt.
+2. Open /sitemap.xml.
+3. Open /entrar.
+
+Expected result: robots.txt blocks the researcher area and points to the sitemap. The sitemap lists the home page and the privacy policy in the 37 languages and the documentation in Portuguese and English, with no researcher area and no participant link. Log in has noindex and points to the home page as canonical.
+
 ## Unit cases
 
 Each case groups the unit tests of a single rule. The Runs column counts the actual tests: a parameterized case runs once per language or per color pair.
@@ -2289,7 +2348,7 @@ Each case groups the unit tests of a single rule. The Runs column counts the act
 | ID | File | Function or group | Expected result | Runs | Requirements | Result on 18 Nov 2026 |
 |---|---|---|---|---|---|---|
 | <a id="ct-u36"></a>CT-U36 | `exportacoes.test.ts` | `idioma nas exportações` | States the language in which the person answered and whether the translation is approved; an imported response comes out with its origin and without a language | 2 | [RF52](requisitos.md#rf52), [RF61](requisitos.md#rf61) | Passed (2 of 2) |
-| <a id="ct-u45"></a>CT-U45 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | The 37 languages are complete and each one has the 26 pairs in order, filled in and with different terms | 41 | [RF34](requisitos.md#rf34), [RNF10](requisitos.md#rnf10) | Passed (41 of 41) |
+| <a id="ct-u45"></a>CT-U45 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | The 37 languages are complete, each one has the 26 pairs in order, filled in and with different terms, and the list of codes the proxy uses is the same | 42 | [RF34](requisitos.md#rf34), [RNF10](requisitos.md#rnf10), [RNF27](requisitos.md#rnf27) | Passed (42 of 42) |
 | <a id="ct-u46"></a>CT-U46 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | The Portuguese is exactly that of data/ueq-itens-ptbr.json, which feeds the database | 1 | [RNF10](requisitos.md#rnf10) | Passed |
 | <a id="ct-u47"></a>CT-U47 | `idiomas.test.ts` | `os 37 idiomas do pacote oficial` | Flags the 9 languages without an approved translation and the 3 right-to-left ones; every correction keeps the original pair and the reason | 41 | [RF34](requisitos.md#rf34), [RNF10](requisitos.md#rnf10) | Passed (41 of 41) |
 | <a id="ct-u48"></a>CT-U48 | `idiomas.test.ts` | `textos das telas` | In each language, no empty text, the same {placeholders} as the Portuguese and the accessible name of each circle with position and pole | 38 | [RF34](requisitos.md#rf34), [RNF04](requisitos.md#rnf04) | Passed (38 of 38) |
@@ -2420,4 +2479,4 @@ Carried out by people, without automation. Each row of the table says what to ch
 - **External services.** The call to the Claude API and the sending of emails are not exercised in the tests: [CT-E67](#ct-e67) saves the translation directly in the database, and [CT-U59](#ct-u59) and [CT-U81](#ct-u81) check the content of the email and the sending with a simulated SMTP server. Real sending is checked in production, with the test email in Administration › Data protection.
 - **Dashboard PDF in production.** Cases [CT-E39](#ct-e39) and [CT-E40](#ct-e40) run in the local environment, with Playwright's Chromium. The package used on Vercel is only exercised in production.
 - **Official spreadsheet outside Excel.** The exported spreadsheets (UEQ and UEQ-S) were checked in Microsoft Excel 16 for Windows. LibreOffice, Google Sheets and Numbers were not tested: the spreadsheet asks for recalculation on opening, but each program decides whether to comply.
-- **Requirements without a test case:** 5 of the 94 requirements have no test case and are checked through the How to verify step of each one. The list, with the reason, is in the [traceability matrix](matriz-rastreabilidade.md#cobertura).
+- **Requirements without a test case:** 5 of the 95 requirements have no test case and are checked through the How to verify step of each one. The list, with the reason, is in the [traceability matrix](matriz-rastreabilidade.md#cobertura).

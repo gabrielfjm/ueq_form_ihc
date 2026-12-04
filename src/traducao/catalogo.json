@@ -671,6 +671,11 @@
    "origem": "app/(ferramenta)/(pesquisador)/estudos/formulario/FormularioEstudo.tsx"
   },
   {
+   "texto": "Aplique o User Experience Questionnaire (UEQ) online: crie o formulário UEQ ou UEQ-S, envie o link aos participantes em 37 idiomas e veja os resultados calculados como na planilha oficial. Gratuita e de código aberto.",
+   "cliente": true,
+   "origem": "lib/textos-de-busca.ts"
+  },
+  {
    "texto": "Aproximado: os limites ainda vêm dos mesmos 8 itens dentro do UEQ completo",
    "cliente": true,
    "origem": "app/(ferramenta)/(publico)/conteudo.ts"
@@ -2216,11 +2221,6 @@
    "origem": "app/(ferramenta)/(publico)/PaginaInicial.tsx"
   },
   {
-   "texto": "Estudos de avaliação de experiência do usuário com o User Experience Questionnaire",
-   "cliente": false,
-   "origem": "app/(ferramenta)/layout.tsx"
-  },
-  {
    "texto": "Estudos de experiência do usuário com o UEQ",
    "cliente": false,
    "origem": "app/(ferramenta)/(publico)/PaginaInicial.tsx"
@@ -2373,12 +2373,12 @@
   {
    "texto": "Ferramenta UEQ",
    "cliente": true,
-   "origem": "app/(ferramenta)/layout.tsx"
+   "origem": "app/(ferramenta)/(publico)/page.tsx"
   },
   {
-   "texto": "Ferramenta UEQ · Estudos de experiência do usuário",
-   "cliente": false,
-   "origem": "app/(ferramenta)/(publico)/page.tsx"
+   "texto": "Ferramenta UEQ online · Formulário UEQ e UEQ-S gratuito",
+   "cliente": true,
+   "origem": "lib/textos-de-busca.ts"
   },
   {
    "texto": "Ferramenta UEQ · Painel de resultados",
@@ -4021,6 +4021,11 @@
    "origem": "app/(ferramenta)/(publico)/conteudo.ts"
   },
   {
+   "texto": "Que dados a Ferramenta UEQ guarda de pesquisadores e participantes, por quanto tempo e como exercer os seus direitos pela LGPD.",
+   "cliente": true,
+   "origem": "lib/textos-de-busca.ts"
+  },
+  {
    "texto": "Quem cuida dos dados",
    "cliente": false,
    "origem": "app/(ferramenta)/(publico)/privacidade/Politica.tsx"
@@ -4729,6 +4734,11 @@
    "texto": "UEQ © Laugwitz, Held e Schrepp ·",
    "cliente": false,
    "origem": "app/(ferramenta)/(publico)/PaginaInicial.tsx"
+  },
+  {
+   "texto": "UEQ, UEQ online, ferramenta UEQ online, formulário UEQ, questionário UEQ, UEQ-S, User Experience Questionnaire, avaliação de experiência do usuário",
+   "cliente": true,
+   "origem": "lib/textos-de-busca.ts"
   },
   {
    "texto": "UEQ-S",

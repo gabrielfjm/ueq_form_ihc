@@ -12,7 +12,7 @@ Project for the course Fundamentals of Human-Computer Interaction, PPGIa · PUCP
 
 | Section | Document | What it contains |
 |---|---|---|
-| Requirements | [Requirements](requisitos.md) | The 68 functional and 26 non-functional requirements, with priority, delivery sprint, status and how to verify them. Also in [requisitos.csv](requisitos.csv) |
+| Requirements | [Requirements](requisitos.md) | The 68 functional and 27 non-functional requirements, with priority, delivery sprint, status and how to verify them. Also in [requisitos.csv](requisitos.csv) |
 | Requirements | [Traceability matrix](matriz-rastreabilidade.md) | Each requirement linked to user stories, use cases, personas, test cases, sprint and code. Also in [matriz-rastreabilidade.csv](matriz-rastreabilidade.csv) |
 | Requirements | [Requirements spreadsheet](planilha-requisitos.xlsx) | Requirements, sprints, user stories, use cases, matrix, scenarios and test cases, one sheet for each, with filters |
 | Users | [Personas](personas.md) | Eight personas: three researchers, four participants and one person who maintains the installation |
@@ -51,10 +51,10 @@ Project for the course Fundamentals of Human-Computer Interaction, PPGIa · PUCP
 
 The identifiers are fixed: an item that is removed keeps its number reserved, because the other documents cite items by number.
 
-## Status on 17 Nov 2026
+## Status on 4 Dec 2026
 
-- **Requirements:** all 94 are delivered. The last one was [RF62](requisitos.md#rf62), Apply the UEQ-S, on 18 Nov 2026.
-- **Automated tests:** the results of the latest run are in [test cases](casos-de-teste.md#execução-de-17112026).
+- **Requirements:** all 95 are delivered. The last one was [RNF27](requisitos.md#rnf27), Findable by search engines, on 4 Dec 2026.
+- **Automated tests:** the results of the latest run are in [test cases](casos-de-teste.md#execução-de-04122026).
 - **Calculation:** the [calculation verification](verificacao-do-calculo.md) redid by hand all the statistics of the example study, and the 336 numbers matched the tool. In the comparison with the official spreadsheet itself, the 11 test scenarios match in all 6,543 values, and the 9 UEQ-S scenarios match in the 8,520 values of its own official spreadsheet. The spreadsheets the tool exports recalculate in Excel with the same numbers.
 - **In production:** https://ferramenta-ueq.vercel.app.
 

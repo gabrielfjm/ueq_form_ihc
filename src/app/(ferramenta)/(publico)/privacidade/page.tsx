@@ -2,7 +2,9 @@ import { Download, User } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import formulario from "@/componentes/formulario/formulario.module.css";
+import { metadadosPublicos } from "@/lib/seo";
 import { pesquisadorDaSessao } from "@/lib/sessao";
+import { DESCRICAO_DA_PRIVACIDADE } from "@/lib/textos-de-busca";
 import { tradutor } from "@/traducao/servidor";
 import { voltaDaPrivacidade } from "./origem";
 import { Politica } from "./Politica";
@@ -11,7 +13,11 @@ import { Voltar } from "./Voltar";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await tradutor();
-  return { title: t("Política de privacidade · Ferramenta UEQ") };
+  return metadadosPublicos({
+    caminho: "/privacidade",
+    titulo: t("Política de privacidade · Ferramenta UEQ"),
+    descricao: t(DESCRICAO_DA_PRIVACIDADE),
+  });
 }
 
 type Propriedades = {
