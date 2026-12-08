@@ -30,7 +30,7 @@ export const PASSOS: readonly Passo[] = [
     alvo: () => '[data-tutorial="link-coleta"]',
     titulo: m("O link da coleta"),
     texto:
-      m("Este é o endereço que você manda para os participantes. Ele abre o termo de consentimento e o questionário, em 37 idiomas, enquanto a coleta estiver aberta."),
+      m("Este é o endereço que você manda para os participantes. Com mais de uma versão, cada uma tem o próprio link, e quem abrir responde aquela versão. O link abre o termo de consentimento e o questionário, em 37 idiomas, enquanto a coleta estiver aberta."),
     modo: "proximo",
   },
   {

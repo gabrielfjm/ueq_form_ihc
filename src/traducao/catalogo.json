@@ -921,11 +921,6 @@
    "origem": "lib/ajuda.ts"
   },
   {
-   "texto": "Cada pessoa que entra pelo link vai para a versão com menos respostas, para manter o equilíbrio.",
-   "cliente": false,
-   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
-  },
-  {
    "texto": "Cada pessoa só vê os estudos que são dela ou que foram compartilhados com ela. Nem os administradores da ferramenta veem os estudos ou as respostas de outras pessoas.",
    "cliente": false,
    "origem": "app/(ferramenta)/(publico)/privacidade/Politica.tsx"
@@ -941,9 +936,14 @@
    "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/resultados/VisaoUeqS.tsx"
   },
   {
+   "texto": "Cada versão tem o próprio link: quem abrir responde aquela versão. Envie a cada grupo o link da versão que ele vai avaliar. Antes do questionário, a pessoa vê o termo de consentimento.",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
+  },
+  {
    "texto": "Cancelar",
    "cliente": true,
-   "origem": "app/(ferramenta)/(pesquisador)/estudos/formulario/FormularioEstudo.tsx"
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/LinkDaVersao.tsx"
   },
   {
    "texto": "Cancelar convite",
@@ -1047,6 +1047,11 @@
   },
   {
    "texto": "Com a coleta encerrada, quem abrir o link verá “A coleta deste estudo foi encerrada”.",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
+  },
+  {
+   "texto": "Com a coleta encerrada, quem abrir qualquer um dos links verá “A coleta deste estudo foi encerrada”.",
    "cliente": false,
    "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
   },
@@ -1791,6 +1796,11 @@
    "origem": "lib/validacao-estudo.ts"
   },
   {
+   "texto": "Dê um nome à versão.",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/acoes.ts"
+  },
+  {
    "texto": "Dê um título ao estudo.",
    "cliente": true,
    "origem": "lib/validacao-estudo.ts"
@@ -2166,7 +2176,7 @@
    "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/resultados/SecaoExportar.tsx"
   },
   {
-   "texto": "Este é o endereço que você manda para os participantes. Ele abre o termo de consentimento e o questionário, em 37 idiomas, enquanto a coleta estiver aberta.",
+   "texto": "Este é o endereço que você manda para os participantes. Com mais de uma versão, cada uma tem o próprio link, e quem abrir responde aquela versão. O link abre o termo de consentimento e o questionário, em 37 idiomas, enquanto a coleta estiver aberta.",
    "cliente": true,
    "origem": "componentes/tutorial/passos.ts"
   },
@@ -2746,7 +2756,17 @@
    "origem": "lib/ajuda.ts"
   },
   {
+   "texto": "Link de cada versão",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoRascunho.tsx"
+  },
+  {
    "texto": "Link para participantes",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
+  },
+  {
+   "texto": "Links para participantes",
    "cliente": false,
    "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
   },
@@ -3061,6 +3081,11 @@
    "origem": "app/(ferramenta)/(pesquisador)/administracao/contas/nova/NovaConta.tsx"
   },
   {
+   "texto": "Nome da versão {v}",
+   "cliente": true,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/LinkDaVersao.tsx"
+  },
+  {
    "texto": "Nome do responsável",
    "cliente": true,
    "origem": "app/(ferramenta)/(pesquisador)/estudos/formulario/FormularioEstudo.tsx"
@@ -3366,6 +3391,11 @@
    "origem": "app/(ferramenta)/(publico)/PaginaInicial.tsx"
   },
   {
+   "texto": "O nome continua o mesmo.",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/acoes.ts"
+  },
+  {
    "texto": "O objetivo aparece aqui.",
    "cliente": true,
    "origem": "app/(ferramenta)/(pesquisador)/estudos/formulario/PreviaParticipante.tsx"
@@ -3666,7 +3696,7 @@
    "origem": "lib/email.ts"
   },
   {
-   "texto": "Para comparar duas ou mais versões do produto (teste A/B), adicione uma versão para cada. O link é um só: a ferramenta distribui cada participante para a versão com menos respostas, para os grupos ficarem equilibrados.",
+   "texto": "Para comparar duas ou mais versões do produto (teste A/B), adicione uma versão para cada. Cada versão tem o próprio link: quem abrir responde aquela versão, e você decide quem recebe qual. O nome de cada versão pode ser trocado a qualquer momento, sem mudar o link.",
    "cliente": true,
    "origem": "lib/ajuda.ts"
   },
@@ -4121,6 +4151,11 @@
    "origem": "app/(ferramenta)/(pesquisador)/estudos/formulario/ListaVersoes.tsx"
   },
   {
+   "texto": "Renomear",
+   "cliente": true,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/LinkDaVersao.tsx"
+  },
+  {
    "texto": "Requisitos, rastreabilidade, personas e histórias de usuário",
    "cliente": true,
    "origem": "app/(ferramenta)/(publico)/PaginaInicial.tsx"
@@ -4159,6 +4194,11 @@
    "texto": "Respostas coletadas",
    "cliente": false,
    "origem": "app/(ferramenta)/(pesquisador)/conta/FichaConta.tsx"
+  },
+  {
+   "texto": "Respostas concluídas em cada versão, pelo link de cada uma.",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
   },
   {
    "texto": "Respostas concluídas por versão",
@@ -4324,6 +4364,11 @@
    "texto": "Salvar idioma",
    "cliente": false,
    "origem": "app/(ferramenta)/(pesquisador)/conta/idioma/page.tsx"
+  },
+  {
+   "texto": "Salvar nome",
+   "cliente": true,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/LinkDaVersao.tsx"
   },
   {
    "texto": "Salvar ou descartar",
@@ -4966,6 +5011,11 @@
    "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/VisaoColeta.tsx"
   },
   {
+   "texto": "Versão renomeada para “{nome}”.",
+   "cliente": false,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/acoes.ts"
+  },
+  {
    "texto": "Versão {nome}",
    "cliente": false,
    "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/resultados/impressao/page.tsx"
@@ -4973,7 +5023,7 @@
   {
    "texto": "Versão {v}",
    "cliente": true,
-   "origem": "app/(ferramenta)/(pesquisador)/estudos/formulario/FormularioEstudo.tsx"
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/[id]/LinkDaVersao.tsx"
   },
   {
    "texto": "Versões",
@@ -5608,6 +5658,11 @@
   {
    "texto": "reabriu a coleta de “{titulo}”.",
    "cliente": true,
+   "origem": "app/(ferramenta)/(pesquisador)/estudos/acoes.ts"
+  },
+  {
+   "texto": "renomeou uma versão de “{titulo}”.",
+   "cliente": false,
    "origem": "app/(ferramenta)/(pesquisador)/estudos/acoes.ts"
   },
   {

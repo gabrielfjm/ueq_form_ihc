@@ -288,7 +288,7 @@ Fluxo principal:
 
 1. O participante abre o link. O sistema escolhe o idioma do estudo (ou o do navegador, quando o estudo deixa) e mostra o termo de consentimento: objetivo, tempo estimado, o que acontece depois de enviar, riscos, benefícios, guarda dos dados, participação voluntária e anônima, quem responde pela pesquisa e o contato.
 2. O participante informa a idade e clica em "Concordo e quero participar".
-3. O sistema atribui a versão com menos respostas concluídas, cria a participação com a data do consentimento e o idioma e guarda a participação num cookie restrito ao link.
+3. O sistema atribui a versão do link (o link do estudo leva à primeira versão), cria a participação com a data do consentimento e o idioma e guarda a participação num cookie restrito ao link.
 4. O sistema mostra a instrução oficial e os 26 itens na ordem e na polaridade oficiais, nenhum marcado, com o rodapé "0 de 26 respondidos" e "Sair sem enviar".
 5. O participante marca uma posição em cada item. O rodapé atualiza o contador, e as marcações ficam guardadas na aba do navegador.
 6. O participante clica em "Enviar respostas".

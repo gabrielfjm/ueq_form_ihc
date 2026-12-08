@@ -4,15 +4,15 @@ Os testes que já existem na Ferramenta UEQ, organizados em **25 cenários** e *
 
 A mesma lista está em [casos-de-teste.csv](casos-de-teste.csv). Cada cenário e cada caso citam os [requisitos](requisitos.md) que verificam; o caminho inverso, de cada requisito para os casos que o provam, está na [matriz de rastreabilidade](matriz-rastreabilidade.md).
 
-## Execução de 04/12/2026
+## Execução de 08/12/2026
 
 | Nível | Ferramenta | Casos | Execuções | Passaram | Pulados | Falharam |
 |---|---|---|---|---|---|---|
-| Ponta a ponta | Playwright 1.64 + axe-core 4.14 | 110 | 240 | 237 | 3 | 0 |
-| Unidade | Vitest 5 | 81 | 583 | 583 | 0 | 0 |
+| Ponta a ponta | Playwright 1.64 + axe-core 4.14 | 112 | 244 | 241 | 3 | 0 |
+| Unidade | Vitest 5 | 80 | 579 | 579 | 0 | 0 |
 | Manual | Pessoas e Excel | 26 | 2 | 2 | — | — |
 
-- **Ponta a ponta:** cada caso roda duas vezes, no Chrome de desktop e no Chrome de celular (Pixel 7); o [CT-E96](#ct-e96) e o [CT-E98](#ct-e98) rodam uma vez por cenário em cada um. A suíte inteira passou de primeira (217 execuções, nenhuma falha); o [CT-E101](#ct-e101), escrito depois para os critérios AA nas telas do UEQ-S, passou nos dois projetos junto com os outros casos do UEQ-S. Depois dos termos oficiais do UEQ-S por idioma, a suíte inteira rodou de novo com o [CT-E102](#ct-e102): 221 execuções passaram, nenhuma falhou. Em 23/11/2026, com o aviso de espera, a suíte inteira rodou de novo com os casos [CT-E103](#ct-e103) a [CT-E106](#ct-e106): 229 execuções passaram, nenhuma falhou. Nessa rodada o [CT-E66](#ct-e66) foi corrigido, porque ainda contava 10 passos no tour, que tem 12 desde a ajuda da documentação. Em 04/12/2026, com os avisos flutuantes, a suíte inteira rodou de novo com o [CT-E107](#ct-e107): 231 execuções passaram e nenhuma falhou no fim. Na primeira rodada o [CT-E103](#ct-e103) estourou o tempo uma vez no desktop, ao abrir Resultados, e passou ao repetir. Nessa rodada o [CT-E15](#ct-e15), o [CT-E33](#ct-e33) e o [CT-E34](#ct-e34) passaram a procurar o texto do aviso, e não a primeira região de status da página. Ainda em 04/12/2026, com o endereço de cada idioma para os buscadores, a suíte inteira rodou com o [CT-E108](#ct-e108) a [CT-E110](#ct-e110): 237 execuções passaram. O [CT-E43](#ct-e43) falhou uma vez no celular porque o servidor de desenvolvimento recarregou no meio da execução, e passou ao repetir. As execuções puladas são de propósito: [CT-E62](casos-de-teste.md#ct-e62) só roda quando há documento em produção, e hoje todos estão publicados; [CT-E67](casos-de-teste.md#ct-e67) roda só no desktop.
+- **Ponta a ponta:** cada caso roda duas vezes, no Chrome de desktop e no Chrome de celular (Pixel 7); o [CT-E96](#ct-e96) e o [CT-E98](#ct-e98) rodam uma vez por cenário em cada um. A suíte inteira passou de primeira (217 execuções, nenhuma falha); o [CT-E101](#ct-e101), escrito depois para os critérios AA nas telas do UEQ-S, passou nos dois projetos junto com os outros casos do UEQ-S. Depois dos termos oficiais do UEQ-S por idioma, a suíte inteira rodou de novo com o [CT-E102](#ct-e102): 221 execuções passaram, nenhuma falhou. Em 23/11/2026, com o aviso de espera, a suíte inteira rodou de novo com os casos [CT-E103](#ct-e103) a [CT-E106](#ct-e106): 229 execuções passaram, nenhuma falhou. Nessa rodada o [CT-E66](#ct-e66) foi corrigido, porque ainda contava 10 passos no tour, que tem 12 desde a ajuda da documentação. Em 04/12/2026, com os avisos flutuantes, a suíte inteira rodou de novo com o [CT-E107](#ct-e107): 231 execuções passaram e nenhuma falhou no fim. Na primeira rodada o [CT-E103](#ct-e103) estourou o tempo uma vez no desktop, ao abrir Resultados, e passou ao repetir. Nessa rodada o [CT-E15](#ct-e15), o [CT-E33](#ct-e33) e o [CT-E34](#ct-e34) passaram a procurar o texto do aviso, e não a primeira região de status da página. Ainda em 04/12/2026, com o endereço de cada idioma para os buscadores, a suíte inteira rodou com o [CT-E108](#ct-e108) a [CT-E110](#ct-e110): 237 execuções passaram. O [CT-E43](#ct-e43) falhou uma vez no celular porque o servidor de desenvolvimento recarregou no meio da execução, e passou ao repetir. Em 08/12/2026, com um link para cada versão, a suíte inteira rodou com o [CT-E111](#ct-e111) e o [CT-E112](#ct-e112), e o CT-U30 saiu junto com a distribuição automática pela versão com menos respostas: 239 execuções passaram de primeira. O [CT-E57](#ct-e57) e o [CT-E45](#ct-e45) falharam no desktop porque a documentação e o catálogo de textos mudaram no meio da execução, e os dois arquivos passaram inteiros ao repetir. As execuções puladas são de propósito: [CT-E62](casos-de-teste.md#ct-e62) só roda quando há documento em produção, e hoje todos estão publicados; [CT-E67](casos-de-teste.md#ct-e67) roda só no desktop.
 - **Unidade:** alguns casos são parametrizados (um por idioma, um por par de cores, um por cenário da planilha oficial), por isso há mais execuções que casos. Nenhum caso fica pulado: os do UEQ-S ([CT-U53](#ct-u53)) passaram a rodar com os itens e o benchmark oficiais em `data/`. Em 22/11/2026, quando a planilha exportada passou a sair com os resultados gravados, a suíte de unidade rodou de novo com o [CT-U79](#ct-u79) e o [CT-U80](#ct-u80): 574 execuções, todas passaram. Em 23/11/2026, com o envio de e-mail revisto, rodou com o [CT-U81](#ct-u81): 582 execuções, todas passaram.
 - **Manual:** dos casos manuais, só o [CT-M15](#ct-m15) e o [CT-M26](#ct-m26) foram executados, com o Excel automatizado por `scripts/planilha-oficial.ps1`, `scripts/planilha-oficial-ueq-s.ps1` e `scripts/planilha-oficial-celulas.ps1`; os outros 24 não foram executados nesta rodada ([Limitações](#limitações)).
 - **Ambiente:** servidor de desenvolvimento e PostgreSQL local. A execução não exercita a produção na Vercel, a API do Claude nem o envio de e-mail.
@@ -59,9 +59,9 @@ pnpm exec playwright show-report   # relatório com as capturas de daltonismo do
 |---|---|---|---|---|---|
 | <a id="cn01"></a>CN01 | **Acesso e autenticação** | Cadastrar, entrar, sair e proteger a área do pesquisador, só com teclado e sem violações de acessibilidade | [RF01](requisitos.md#rf01), [RF02](requisitos.md#rf02), [RF03](requisitos.md#rf03), [RF11](requisitos.md#rf11), [RNF01](requisitos.md#rnf01), [RNF03](requisitos.md#rnf03), [RNF20](requisitos.md#rnf20) | [CT-E01](casos-de-teste.md#ct-e01), [CT-E02](casos-de-teste.md#ct-e02), [CT-E03](casos-de-teste.md#ct-e03), [CT-E04](casos-de-teste.md#ct-e04), [CT-E06](casos-de-teste.md#ct-e06), [CT-E07](casos-de-teste.md#ct-e07), [CT-E08](casos-de-teste.md#ct-e08), [CT-E90](casos-de-teste.md#ct-e90) | Passou |
 | <a id="cn02"></a>CN02 | **Minha conta** | Editar dados, trocar a senha derrubando outras sessões e excluir a conta com confirmação | [RF04](requisitos.md#rf04), [RF05](requisitos.md#rf05), [RF06](requisitos.md#rf06), [RNF15](requisitos.md#rnf15), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21) | [CT-E09](casos-de-teste.md#ct-e09), [CT-E10](casos-de-teste.md#ct-e10), [CT-E11](casos-de-teste.md#ct-e11) | Passou |
-| <a id="cn03"></a>CN03 | **Gestão de estudos** | Criar, listar, editar, abrir, encerrar, reabrir, copiar o link e excluir estudos | [RF12](requisitos.md#rf12), [RF13](requisitos.md#rf13), [RF14](requisitos.md#rf14), [RF15](requisitos.md#rf15), [RF16](requisitos.md#rf16), [RF17](requisitos.md#rf17), [RNF01](requisitos.md#rnf01), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21) | [CT-E12](casos-de-teste.md#ct-e12), [CT-E13](casos-de-teste.md#ct-e13), [CT-E14](casos-de-teste.md#ct-e14), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-E17](casos-de-teste.md#ct-e17), [CT-E18](casos-de-teste.md#ct-e18), [CT-E19](casos-de-teste.md#ct-e19), [CT-E88](casos-de-teste.md#ct-e88), [CT-E89](casos-de-teste.md#ct-e89), [CT-E93](casos-de-teste.md#ct-e93), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106), [CT-E107](casos-de-teste.md#ct-e107) | Passou |
+| <a id="cn03"></a>CN03 | **Gestão de estudos** | Criar, listar, editar, abrir, encerrar, reabrir, copiar o link e excluir estudos | [RF12](requisitos.md#rf12), [RF13](requisitos.md#rf13), [RF14](requisitos.md#rf14), [RF15](requisitos.md#rf15), [RF16](requisitos.md#rf16), [RF17](requisitos.md#rf17), [RNF01](requisitos.md#rnf01), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21) | [CT-E12](casos-de-teste.md#ct-e12), [CT-E13](casos-de-teste.md#ct-e13), [CT-E14](casos-de-teste.md#ct-e14), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-E17](casos-de-teste.md#ct-e17), [CT-E18](casos-de-teste.md#ct-e18), [CT-E19](casos-de-teste.md#ct-e19), [CT-E88](casos-de-teste.md#ct-e88), [CT-E89](casos-de-teste.md#ct-e89), [CT-E93](casos-de-teste.md#ct-e93), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106), [CT-E107](casos-de-teste.md#ct-e107), [CT-E111](casos-de-teste.md#ct-e111) | Passou |
 | <a id="cn04"></a>CN04 | **Isolamento e proteção de dados** | Garantir que um pesquisador não veja nem exporte o estudo de outro e que o participante nunca precise de sessão | [RF24](requisitos.md#rf24), [RF60](requisitos.md#rf60), [RNF17](requisitos.md#rnf17) | [CT-E05](casos-de-teste.md#ct-e05), [CT-E20](casos-de-teste.md#ct-e20), [CT-E38](casos-de-teste.md#ct-e38), [CT-E41](casos-de-teste.md#ct-e41) | Passou |
-| <a id="cn05"></a>CN05 | **Participação no estudo** | Percorrer o link do participante do consentimento ao fim, inclusive recusar, desistir, recarregar e tentar responder de novo | [RF18](requisitos.md#rf18), [RF24](requisitos.md#rf24), [RF25](requisitos.md#rf25), [RF26](requisitos.md#rf26), [RF27](requisitos.md#rf27), [RF29](requisitos.md#rf29), [RF30](requisitos.md#rf30), [RF31](requisitos.md#rf31), [RF32](requisitos.md#rf32), [RF33](requisitos.md#rf33), [RF34](requisitos.md#rf34), [RNF01](requisitos.md#rnf01), [RNF12](requisitos.md#rnf12), [RNF19](requisitos.md#rnf19), [RNF21](requisitos.md#rnf21) | [CT-U30](casos-de-teste.md#ct-u30), [CT-E21](casos-de-teste.md#ct-e21), [CT-E23](casos-de-teste.md#ct-e23), [CT-E26](casos-de-teste.md#ct-e26), [CT-E27](casos-de-teste.md#ct-e27), [CT-E28](casos-de-teste.md#ct-e28), [CT-E52](casos-de-teste.md#ct-e52), [CT-E71](casos-de-teste.md#ct-e71), [CT-E82](casos-de-teste.md#ct-e82), [CT-E83](casos-de-teste.md#ct-e83), [CT-E91](casos-de-teste.md#ct-e91) | Passou |
+| <a id="cn05"></a>CN05 | **Participação no estudo** | Percorrer o link do participante do consentimento ao fim, inclusive recusar, desistir, recarregar e tentar responder de novo | [RF18](requisitos.md#rf18), [RF24](requisitos.md#rf24), [RF25](requisitos.md#rf25), [RF26](requisitos.md#rf26), [RF27](requisitos.md#rf27), [RF29](requisitos.md#rf29), [RF30](requisitos.md#rf30), [RF31](requisitos.md#rf31), [RF32](requisitos.md#rf32), [RF33](requisitos.md#rf33), [RF34](requisitos.md#rf34), [RNF01](requisitos.md#rnf01), [RNF12](requisitos.md#rnf12), [RNF19](requisitos.md#rnf19), [RNF21](requisitos.md#rnf21) | [CT-E21](casos-de-teste.md#ct-e21), [CT-E23](casos-de-teste.md#ct-e23), [CT-E26](casos-de-teste.md#ct-e26), [CT-E27](casos-de-teste.md#ct-e27), [CT-E28](casos-de-teste.md#ct-e28), [CT-E52](casos-de-teste.md#ct-e52), [CT-E71](casos-de-teste.md#ct-e71), [CT-E82](casos-de-teste.md#ct-e82), [CT-E83](casos-de-teste.md#ct-e83), [CT-E91](casos-de-teste.md#ct-e91), [CT-E112](casos-de-teste.md#ct-e112) | Passou |
 | <a id="cn06"></a>CN06 | **Acessibilidade do questionário** | Responder só com teclado e leitor de tela, em 320 px, com foco sempre visível e o instrumento intacto | [RF27](requisitos.md#rf27), [RF28](requisitos.md#rf28), [RNF02](requisitos.md#rnf02), [RNF03](requisitos.md#rnf03), [RNF04](requisitos.md#rnf04), [RNF09](requisitos.md#rnf09) | [CT-E22](casos-de-teste.md#ct-e22), [CT-E24](casos-de-teste.md#ct-e24), [CT-E25](casos-de-teste.md#ct-e25) | Passou |
 | <a id="cn07"></a>CN07 | **Idiomas** | Responder em outro idioma, pelo navegador ou pelo seletor, inclusive da direita para a esquerda, e o pesquisador ver o idioma | [RF19](requisitos.md#rf19), [RF30](requisitos.md#rf30), [RF34](requisitos.md#rf34), [RF52](requisitos.md#rf52), [RF61](requisitos.md#rf61), [RNF04](requisitos.md#rnf04), [RNF10](requisitos.md#rnf10) | [CT-U36](casos-de-teste.md#ct-u36), [CT-U45](casos-de-teste.md#ct-u45), [CT-U46](casos-de-teste.md#ct-u46), [CT-U47](casos-de-teste.md#ct-u47), [CT-U48](casos-de-teste.md#ct-u48), [CT-U49](casos-de-teste.md#ct-u49), [CT-U50](casos-de-teste.md#ct-u50), [CT-E45](casos-de-teste.md#ct-e45), [CT-E46](casos-de-teste.md#ct-e46), [CT-E68](casos-de-teste.md#ct-e68) | Passou |
 | <a id="cn08"></a>CN08 | **Cálculo UEQ** | Conferir recodificação, estatística, escalas, alfa, benchmark e grupos em funções puras, com as bordas | [RF27](requisitos.md#rf27), [RF36](requisitos.md#rf36), [RF37](requisitos.md#rf37), [RF38](requisitos.md#rf38), [RF39](requisitos.md#rf39), [RF40](requisitos.md#rf40), [RF41](requisitos.md#rf41), [RF42](requisitos.md#rf42), [RF45](requisitos.md#rf45), [RNF10](requisitos.md#rnf10), [RNF25](requisitos.md#rnf25) | [CT-U01](casos-de-teste.md#ct-u01), [CT-U02](casos-de-teste.md#ct-u02), [CT-U03](casos-de-teste.md#ct-u03), [CT-U04](casos-de-teste.md#ct-u04), [CT-U05](casos-de-teste.md#ct-u05), [CT-U06](casos-de-teste.md#ct-u06), [CT-U07](casos-de-teste.md#ct-u07), [CT-U08](casos-de-teste.md#ct-u08), [CT-U09](casos-de-teste.md#ct-u09), [CT-U10](casos-de-teste.md#ct-u10), [CT-U11](casos-de-teste.md#ct-u11), [CT-U12](casos-de-teste.md#ct-u12), [CT-U13](casos-de-teste.md#ct-u13), [CT-U14](casos-de-teste.md#ct-u14), [CT-U15](casos-de-teste.md#ct-u15), [CT-U16](casos-de-teste.md#ct-u16), [CT-U17](casos-de-teste.md#ct-u17), [CT-U18](casos-de-teste.md#ct-u18), [CT-U20](casos-de-teste.md#ct-u20), [CT-U21](casos-de-teste.md#ct-u21), [CT-U22](casos-de-teste.md#ct-u22), [CT-M17](casos-de-teste.md#ct-m17) | Passou, com itens pendentes |
@@ -2273,6 +2273,46 @@ Passos:
 
 Resultado esperado: O robots.txt bloqueia a área do pesquisador e aponta o sitemap. O sitemap lista a página inicial e a privacidade nos 37 idiomas e a documentação em português e inglês, sem área do pesquisador nem link de participante. Entrar tem noindex e aponta a página inicial como canônica.
 
+### CT-E111
+
+**renomeia uma versão na página do estudo, sem mudar o link.**
+
+| Campo | Valor |
+|---|---|
+| Cenário | [CN03 · Gestão de estudos](#cn03) |
+| Teste | `tests/e2e/estudos.spec.ts` › "renomeia uma versão na página do estudo, sem mudar o link" |
+| Pré-condições | Pesquisador logado, com um estudo de 2 versões e a coleta aberta. |
+| Requisitos | [RF26](requisitos.md#rf26) |
+| Resultado em 08/12/2026 | Passou (celular e desktop) |
+
+Passos:
+
+1. Clicar em Renomear na versão 2.
+2. Digitar o nome da versão 1, em minúsculas, e clicar em Salvar nome.
+3. Digitar "Checkout novo" e clicar em Salvar nome.
+
+Resultado esperado: O foco vai para o campo "Nome da versão 2". O nome repetido é recusado no próprio campo, que fica marcado como inválido, e a página passa no axe. Com o nome novo, o aviso diz "Versão renomeada para “Checkout novo”.", o título da versão muda, o foco volta para Renomear e o link da versão continua o mesmo.
+
+### CT-E112
+
+**cada versão tem o próprio link e a resposta vai para a versão do link.**
+
+| Campo | Valor |
+|---|---|
+| Cenário | [CN05 · Participação no estudo](#cn05) |
+| Teste | `tests/e2e/questionario.spec.ts` › "cada versão tem o próprio link e a resposta vai para a versão do link" |
+| Pré-condições | Estudo aberto com 2 versões, sem dados demográficos. |
+| Requisitos | [RF26](requisitos.md#rf26) |
+| Resultado em 08/12/2026 | Passou (celular e desktop) |
+
+Passos:
+
+1. Na página do estudo, ler os dois links.
+2. Abrir o link da versão 2, concordar e responder os 26 itens.
+3. Recarregar a página do estudo.
+
+Resultado esperado: A página mostra dois links diferentes, um por versão. Na tabela Coleta por versão, a versão 2 tem 1 resposta e a versão 1 continua com 0.
+
 ## Casos de unidade
 
 Cada caso reúne os testes de unidade de uma mesma regra. A coluna Execuções conta os testes reais: um caso parametrizado roda uma vez por idioma ou por par de cores.
@@ -2329,7 +2369,6 @@ Cada caso reúne os testes de unidade de uma mesma regra. A coluna Execuções c
 
 | ID | Arquivo | Função ou grupo | Resultado esperado | Execuções | Requisitos | Resultado em 18/11/2026 |
 |---|---|---|---|---|---|---|
-| <a id="ct-u30"></a>CT-U30 | `balanceamento.test.ts` | `versaoComMenosRespostas` | Escolhe a versão com menos respostas concluídas; no empate, a de menor ordem; com uma versão, ela; sem versões, null | 4 | [RF26](requisitos.md#rf26) | Passou (4 de 4) |
 
 ### CN11 · Exportação em CSV
 

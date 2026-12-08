@@ -6,13 +6,15 @@ import { plural } from "@/lib/texto";
 import { AcoesEstudo } from "./AcoesEstudo";
 import { BotaoColeta } from "./BotaoColeta";
 import estilos from "./estudo.module.css";
+import { LinkDaVersao } from "./LinkDaVersao";
 import { LinkPublico } from "./LinkPublico";
 import pagina from "./pagina-estudo.module.css";
 import { tradutor } from "@/traducao/servidor";
 
 type Propriedades = {
   estudo: Awaited<ReturnType<typeof estudoDoPesquisador>>;
-  endereco: string;
+  // https://host: cada versão completa com /r/<slug> dela
+  origem: string;
   respostas: Awaited<ReturnType<typeof contagemDeRespostas>>;
   avisoExclusao: { destaque: string; complemento: string };
 };
@@ -30,7 +32,7 @@ async function TituloSecao({ id, numero, children }: { id: string; numero: numbe
 }
 
 // Protótipo r5: coleta aberta ou encerrada
-export async function VisaoColeta({ estudo, endereco, respostas, avisoExclusao }: Propriedades) {
+export async function VisaoColeta({ estudo, origem, respostas, avisoExclusao }: Propriedades) {
   const t = await tradutor();
   // prompts/04-estudos.md: com uma versão só, nada de comparação na interface
   const variasVersoes = estudo.versoes.length > 1;
@@ -56,21 +58,40 @@ export async function VisaoColeta({ estudo, endereco, respostas, avisoExclusao }
   return (
     <>
       <section aria-labelledby="secao-link" className={`${estilos.secao} ${estilos.secaoPrimeira}`} data-tutorial="link-coleta">
-        <TituloSecao id="secao-link" numero={++numero}>{t("Link para participantes")}</TituloSecao>
+        <TituloSecao id="secao-link" numero={++numero}>{variasVersoes ? t("Links para participantes") : t("Link para participantes")}</TituloSecao>
         <p className={estilos.texto}>
-          {estudo.status === "ABERTO"
-            ? t("Envie por e-mail ou mensagem. Quem abrir verá o termo de consentimento antes do questionário.")
-            : t("Com a coleta encerrada, quem abrir o link verá “A coleta deste estudo foi encerrada”.")}
+          {estudo.status !== "ABERTO"
+            ? variasVersoes
+              ? t("Com a coleta encerrada, quem abrir qualquer um dos links verá “A coleta deste estudo foi encerrada”.")
+              : t("Com a coleta encerrada, quem abrir o link verá “A coleta deste estudo foi encerrada”.")
+            : variasVersoes
+              ? t("Cada versão tem o próprio link: quem abrir responde aquela versão. Envie a cada grupo o link da versão que ele vai avaliar. Antes do questionário, a pessoa vê o termo de consentimento.")
+              : t("Envie por e-mail ou mensagem. Quem abrir verá o termo de consentimento antes do questionário.")}
         </p>
-        <LinkPublico endereco={endereco} />
+        {variasVersoes ? (
+          <ul className={pagina.versoesLinks}>
+            {estudo.versoes.map((versao, posicao) => (
+              <LinkDaVersao
+                key={versao.id}
+                estudoId={estudo.id}
+                versaoId={versao.id}
+                posicao={posicao + 1}
+                nome={versao.nome}
+                nomeExibido={t(versao.nome)}
+                endereco={`${origem}/r/${versao.slugPublico}`}
+                podeRenomear={estudo.permissoes.editar}
+              />
+            ))}
+          </ul>
+        ) : (
+          <LinkPublico endereco={`${origem}/r/${estudo.versoes[0]?.slugPublico ?? estudo.slugPublico}`} />
+        )}
       </section>
 
       {variasVersoes && (
         <section aria-labelledby="secao-versoes" className={estilos.secao}>
           <TituloSecao id="secao-versoes" numero={++numero}>{t("Coleta por versão")}</TituloSecao>
-          <p className={estilos.texto}>
-            {t("Cada pessoa que entra pelo link vai para a versão com menos respostas, para manter o equilíbrio.")}
-          </p>
+          <p className={estilos.texto}>{t("Respostas concluídas em cada versão, pelo link de cada uma.")}</p>
           <table className={pagina.coleta}>
             <caption className="visualmente-oculto">{t("Respostas concluídas por versão")}</caption>
             <thead>

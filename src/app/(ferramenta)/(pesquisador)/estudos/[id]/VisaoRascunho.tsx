@@ -14,14 +14,15 @@ import { m } from "@/traducao/nucleo";
 
 type Propriedades = {
   estudo: Awaited<ReturnType<typeof estudoDoPesquisador>>;
-  endereco: string;
+  // https://host: o link de cada versão é /r/<slug> dela
+  origem: string;
   avisoExclusao: { destaque: string; complemento: string };
 };
 
 const CENTROS = [24, 73, 122, 172, 221, 270, 320];
 
 // Protótipo r4b: antes de abrir a coleta, a página abre com o estado vazio e o que conferir
-export async function VisaoRascunho({ estudo, endereco, avisoExclusao }: Propriedades) {
+export async function VisaoRascunho({ estudo, origem, avisoExclusao }: Propriedades) {
   const t = await tradutor();
   const editar = `/estudos/${estudo.id}/editar` as Route;
   const nomesVersoes = juntarComE(estudo.versoes.map((versao) => versao.nome));
@@ -57,7 +58,18 @@ export async function VisaoRascunho({ estudo, endereco, avisoExclusao }: Proprie
               className={`${formulario.botao} ${formulario.primario} ${pagina.abrir}`}
             />
           )}
-          <code className={pagina.enderecoSolto}>{t(endereco)}</code>
+          {estudo.versoes.length > 1 ? (
+            // Cada versão tem o próprio link: quem abrir responde aquela versão
+            <ul className={pagina.enderecosSoltos} aria-label={t("Link de cada versão")}>
+              {estudo.versoes.map((versao) => (
+                <li key={versao.id}>
+                  <span>{t(versao.nome)}</span> <code className={pagina.enderecoSolto}>{`${origem}/r/${versao.slugPublico}`}</code>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <code className={pagina.enderecoSolto}>{t(`${origem}/r/${estudo.versoes[0]?.slugPublico ?? estudo.slugPublico}`)}</code>
+          )}
         </div>
       </section>
 

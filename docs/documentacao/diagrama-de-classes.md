@@ -66,6 +66,7 @@ classDiagram
         +String id
         +String name
         +Int order «unique within the study»
+        +String publicSlug «unique»
     }
 
     class Participation {

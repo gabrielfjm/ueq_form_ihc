@@ -47,7 +47,7 @@ test("criar estudo com campos faltando mostra o resumo e passa no axe", async ({
 test("abre, encerra e reabre a coleta, e o link público acompanha", async ({ page, context }) => {
   await criarEstudo(page);
   await verificarAcessibilidade(page);
-  const link = (await page.locator("code").textContent()) ?? "";
+  const link = (await page.locator("code").first().textContent()) ?? "";
   const participante = await context.newPage();
 
   await participante.goto(link);
@@ -67,12 +67,36 @@ test("abre, encerra e reabre a coleta, e o link público acompanha", async ({ pa
   await expect(page.getByRole("status").getByText("Coleta reaberta. O link voltou a aceitar respostas.")).toBeVisible();
 });
 
+test("renomeia uma versão na página do estudo, sem mudar o link", async ({ page }) => {
+  await criarEstudo(page);
+  await page.getByRole("button", { name: "Abrir coleta" }).click();
+  await expect(page.getByText("Aberto · aceitando respostas")).toBeVisible();
+  const link = await page.locator("code").nth(1).textContent();
+
+  await page.getByRole("button", { name: "Renomear" }).nth(1).click();
+  const campo = page.getByLabel("Nome da versão 2");
+  await expect(campo).toBeFocused();
+  // Nome repetido é recusado ali mesmo, no campo
+  await campo.fill("checkout da loja virtual");
+  await page.getByRole("button", { name: "Salvar nome" }).click();
+  await expect(page.getByText("Já existe outra versão com esse nome. Use nomes diferentes.")).toBeVisible();
+  await expect(campo).toHaveAttribute("aria-invalid", "true");
+  await verificarAcessibilidade(page);
+
+  await campo.fill("Checkout novo");
+  await page.getByRole("button", { name: "Salvar nome" }).click();
+  await expect(page.getByRole("status").getByText("Versão renomeada para “Checkout novo”.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Checkout novo/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Renomear" }).nth(1)).toBeFocused();
+  await expect(page.locator("code").nth(1)).toHaveText(link ?? "");
+});
+
 test("Copiar link anuncia o resultado e funciona pelo teclado", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "permissão de área de transferência só no Chromium");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await criarEstudo(page);
   await page.getByRole("button", { name: "Abrir coleta" }).click();
-  await page.getByRole("button", { name: "Copiar link" }).focus();
+  await page.getByRole("button", { name: "Copiar link" }).first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText("Link copiado.")).toBeVisible();
   const copiado = await page.evaluate(() => navigator.clipboard.readText());

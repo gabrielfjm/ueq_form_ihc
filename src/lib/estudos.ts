@@ -7,12 +7,17 @@ import { banco } from "./banco";
 const ALFABETO_SLUG = "abcdefghjkmnpqrstuvwxyz23456789";
 const TAMANHO_SLUG = 6;
 
-// Curto e não sequencial: quem tem um link não adivinha o de outro estudo
+// Curto e não sequencial: quem tem um link não adivinha o de outro estudo. Estudos e versões dividem o
+// mesmo espaço de links (/r/<slug>), então o slug precisa estar livre nos dois. As versões novas recebem
+// o slug do banco (gerar_slug_publico(), mesma regra); este é o do estudo, que a primeira versão herda
 export async function gerarSlugPublico(): Promise<string> {
   for (let tentativa = 0; tentativa < 10; tentativa++) {
     const slug = Array.from({ length: TAMANHO_SLUG }, () => ALFABETO_SLUG[randomInt(ALFABETO_SLUG.length)]).join("");
-    const existente = await banco.estudo.findUnique({ where: { slugPublico: slug }, select: { id: true } });
-    if (!existente) return slug;
+    const [estudo, versao] = await Promise.all([
+      banco.estudo.findUnique({ where: { slugPublico: slug }, select: { id: true } }),
+      banco.versao.findUnique({ where: { slugPublico: slug }, select: { id: true } }),
+    ]);
+    if (!estudo && !versao) return slug;
   }
   throw new Error("Não foi possível gerar um link público livre depois de 10 tentativas.");
 }

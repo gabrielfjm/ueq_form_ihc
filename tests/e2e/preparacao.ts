@@ -46,7 +46,8 @@ export async function estudoAberto(
   await criarEstudo(pesquisador, TITULO_ESTUDO, { demografia, idioma, instrumento });
   await pesquisador.getByRole("button", { name: "Abrir coleta" }).click();
   await expect(pesquisador.getByText("Aberto · aceitando respostas")).toBeVisible();
-  const link = (await pesquisador.locator("code").textContent()) ?? "";
+  // Cada versão tem o próprio link; o da primeira é o do estudo (os helpers abaixo buscam por ele)
+  const link = (await pesquisador.locator("code").first().textContent()) ?? "";
   return { link, pesquisador, fechar: () => contexto.close() };
 }
 

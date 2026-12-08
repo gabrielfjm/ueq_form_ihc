@@ -194,7 +194,7 @@ As **Marina**, researcher ([PE01](personas.md#pe01)), **I want** to see the vers
 
 Acceptance criteria:
 
-1. Each participant is assigned to the version with the fewest responses, so the groups stay similar.
+1. Each version has its own link, and whoever opens a version's link answers that version.
 2. Each version has a marker with a different shape, and a sentence points out the largest differences.
 3. The version and the mode are kept in the address: reloading or sending the link keeps the same view.
 

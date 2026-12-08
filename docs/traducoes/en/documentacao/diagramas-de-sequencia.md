@@ -88,14 +88,14 @@ sequenceDiagram
     participant Nav as Browser
     participant Pag as Pages /r/[slug]
     participant Acao as Actions /r/[slug]
-    participant Lib as lib/participacao and lib/balanceamento
+    participant Lib as lib/participacao
     participant Ueq as ueq
     participant BD as PostgreSQL
 
     Part->>Nav: opens /r/<slug>
     Nav->>Pag: GET
     Pag->>Lib: publicStudy(slug) and participantLanguage() (the choice in the cookie or the study language)
-    Lib->>BD: study by slug, with versions and completed responses per version
+    Lib->>BD: study by its slug or by a version's slug, with the versions
     alt study in draft, closed or link already answered
         Pag-->>Nav: notice about the situation, without consent
     else study open
@@ -107,8 +107,8 @@ sequenceDiagram
     alt no age, or under 18 without the guardian's authorization
         Acao-->>Nav: back to the form with the error, and nothing is stored
     end
-    Acao->>Lib: versionWithFewestResponses(versions)
-    Lib-->>Acao: version with the fewest completed responses
+    Acao->>Lib: versionOfTheLink(study, slug)
+    Lib-->>Acao: the version whose link was opened (the study link leads to the first)
     Acao->>BD: deletes participations abandoned for more than 2 days
     Acao->>BD: creates Participation (version, consentedAt, language, isMinor)
     Acao-->>Nav: cookie ueq_participacao on the path /r/<slug> and redirects to the questionnaire

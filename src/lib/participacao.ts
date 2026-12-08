@@ -21,10 +21,11 @@ const opcoes = (slug: string) => ({
   path: `/r/${slug}`,
 });
 
-// Só o que o participante pode ver: título, produto e objetivo. Nada do pesquisador sai daqui
+// Só o que o participante pode ver: título, produto e objetivo. Nada do pesquisador sai daqui.
+// O slug é o de uma versão (cada uma tem o seu link) ou o do estudo, que a primeira versão herda
 export const estudoPublico = cache(async (slug: string) => {
-  const estudo = await banco.estudo.findUnique({
-    where: { slugPublico: slug },
+  const estudo = await banco.estudo.findFirst({
+    where: { OR: [{ slugPublico: slug }, { versoes: { some: { slugPublico: slug } } }] },
     select: {
       id: true,
       titulo: true,
@@ -40,18 +41,18 @@ export const estudoPublico = cache(async (slug: string) => {
       riscos: true,
       beneficios: true,
       comiteEtica: true,
-      versoes: {
-        select: {
-          id: true,
-          ordem: true,
-          _count: { select: { participacoes: { where: { concluidaEm: { not: null } } } } },
-        },
-      },
+      versoes: { orderBy: { ordem: "asc" }, select: { id: true, slugPublico: true } },
     },
   });
   if (!estudo) notFound();
   return estudo;
 });
+
+// A versão que a pessoa responde é a do link. O link do estudo (o de antes de cada versão ter o seu,
+// ou o de estudos de exemplo) leva à primeira
+export function versaoDoLink(estudo: { versoes: readonly { id: string; slugPublico: string }[] }, slug: string) {
+  return estudo.versoes.find((versao) => versao.slugPublico === slug) ?? estudo.versoes[0] ?? null;
+}
 
 export async function guardarParticipacao(slug: string, participacaoId: string) {
   (await cookies()).set(COOKIE_PARTICIPACAO, participacaoId, opcoes(slug));

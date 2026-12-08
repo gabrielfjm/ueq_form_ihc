@@ -63,7 +63,7 @@ export const AJUDA = {
       {
         titulo: m("Versões"),
         texto:
-          m("Para comparar duas ou mais versões do produto (teste A/B), adicione uma versão para cada. O link é um só: a ferramenta distribui cada participante para a versão com menos respostas, para os grupos ficarem equilibrados."),
+          m("Para comparar duas ou mais versões do produto (teste A/B), adicione uma versão para cada. Cada versão tem o próprio link: quem abrir responde aquela versão, e você decide quem recebe qual. O nome de cada versão pode ser trocado a qualquer momento, sem mudar o link."),
       },
       {
         titulo: m("Dados do participante (LGPD)"),

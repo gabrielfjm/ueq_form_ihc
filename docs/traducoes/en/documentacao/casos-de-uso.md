@@ -288,7 +288,7 @@ Main flow:
 
 1. The participant opens the link. The system picks the study's language (or the browser's, when the study allows it) and shows the consent form: goal, estimated time, what happens after sending, risks, benefits, data storage, voluntary and anonymous participation, who is responsible for the research and the contact.
 2. The participant enters their age and clicks "I agree and want to take part".
-3. The system assigns the version with the fewest completed responses, creates the participation with the consent date and the language and stores the participation in a cookie restricted to the link.
+3. The system assigns the version of the link (the study link leads to the first version), creates the participation with the consent date and the language and stores the participation in a cookie restricted to the link.
 4. The system shows the official instruction and the 26 items in the official order and polarity, none marked, with the footer "0 of 26 answered" and "Leave without sending".
 5. The participant marks a position on each item. The footer updates the counter, and the marks are kept in the browser tab.
 6. The participant clicks "Send answers".

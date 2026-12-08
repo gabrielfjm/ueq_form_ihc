@@ -31,12 +31,13 @@ export async function generateMetadata({ params }: Propriedades): Promise<Metada
   return { title: t("{titulo} · Ferramenta UEQ", { titulo: estudo.titulo }) };
 }
 
-// O link vai para fora da ferramenta (e-mail, mensagem), então precisa do endereço completo
-async function enderecoPublico(slug: string): Promise<string> {
+// O link vai para fora da ferramenta (e-mail, mensagem), então precisa do endereço completo.
+// Cada versão completa com /r/<slug> dela
+async function origemPublica(): Promise<string> {
   const cabecalhos = await headers();
   const host = cabecalhos.get("x-forwarded-host") ?? cabecalhos.get("host") ?? "localhost:3000";
   const protocolo = cabecalhos.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${protocolo}://${host}/r/${slug}`;
+  return `${protocolo}://${host}`;
 }
 
 // "Excluir apaga o estudo, as 2 versões e as 34 respostas." (protótipo r5)
@@ -61,7 +62,7 @@ export default async function PaginaEstudo({ params, searchParams }: Propriedade
   const estudo = await estudoDoPesquisador((await params).id, pesquisador);
   const { aviso } = await searchParams;
   const respostas = await contagemDeRespostas(estudo.id);
-  const endereco = await enderecoPublico(estudo.slugPublico);
+  const origem = await origemPublica();
   const rascunho = estudo.status === "RASCUNHO";
   const fora = respostas.total - respostas.naAnalise;
 
@@ -101,9 +102,9 @@ export default async function PaginaEstudo({ params, searchParams }: Propriedade
           <div className={estilos.colunas}>
             <div className={estilos.secoes}>
               {rascunho ? (
-                <VisaoRascunho estudo={estudo} endereco={endereco} avisoExclusao={exclusao} />
+                <VisaoRascunho estudo={estudo} origem={origem} avisoExclusao={exclusao} />
               ) : (
-                <VisaoColeta estudo={estudo} endereco={endereco} respostas={respostas} avisoExclusao={exclusao} />
+                <VisaoColeta estudo={estudo} origem={origem} respostas={respostas} avisoExclusao={exclusao} />
               )}
             </div>
             {ficha}

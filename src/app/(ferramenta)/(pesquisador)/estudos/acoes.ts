@@ -10,7 +10,7 @@ import { diaDoCampo } from "@/lib/periodo";
 import { exigirPesquisador } from "@/lib/sessao";
 import { AVISOS_DE_STATUS } from "@/lib/status-estudo";
 import { ehIdioma } from "@/idiomas";
-import { lerFormularioEstudo, type CampoEstudo } from "@/lib/validacao-estudo";
+import { erroNoNomeDaVersao, lerFormularioEstudo, type CampoEstudo } from "@/lib/validacao-estudo";
 import { equipeDoEstudo, notificar, notificarAlteracao } from "@/lib/notificacoes";
 import { m } from "@/traducao/nucleo";
 import { tradutor } from "@/traducao/servidor";
@@ -25,6 +25,7 @@ export async function criarEstudo(
   if (!validacao.success) return { envio, erros: errosPorCampo(validacao.error) };
 
   const { versoes, dataInicio, dataFim, idioma, ...estudo } = validacao.data;
+  const slugPublico = await gerarSlugPublico();
   const criado = await banco.estudo.create({
     data: {
       ...estudo,
@@ -32,8 +33,15 @@ export async function criarEstudo(
       pesquisadorId: pesquisador.id,
       dataInicio: diaDoCampo(dataInicio),
       dataFim: diaDoCampo(dataFim),
-      slugPublico: await gerarSlugPublico(),
-      versoes: { create: versoes.map((versao, posicao) => ({ nome: versao.nome, ordem: posicao + 1 })) },
+      slugPublico,
+      // A primeira versão usa o link do estudo; as outras ganham o delas no banco
+      versoes: {
+        create: versoes.map((versao, posicao) => ({
+          nome: versao.nome,
+          ordem: posicao + 1,
+          ...(posicao === 0 ? { slugPublico } : {}),
+        })),
+      },
     },
     select: { id: true },
   });
@@ -95,6 +103,30 @@ export async function salvarEstudo(
   ]);
   await notificarAlteracao(estudoId, pesquisador, (titulo, t) => t("editou os dados de “{titulo}”.", { titulo }));
   redirect(`/estudos/${estudoId}?aviso=salvo` as Route);
+}
+
+// "Renomear" da página do estudo: troca só o nome, em qualquer estado da coleta. O link da versão não muda
+export async function renomearVersao(
+  estudoId: string,
+  versaoId: string,
+  nome: string,
+): Promise<{ sucesso?: string; erro?: string }> {
+  const t = await tradutor();
+  const pesquisador = await exigirPesquisador();
+  const estudo = await estudoDoPesquisador(estudoId, pesquisador, "editar");
+  const versao = estudo.versoes.find((atual) => atual.id === versaoId);
+  if (!versao) return { erro: t("Uma das versões não é deste estudo. Recarregue a página e tente de novo.") };
+
+  const novo = nome.trim();
+  if (!novo) return { erro: t("Dê um nome à versão.") };
+  const erro = erroNoNomeDaVersao(novo, estudo.versoes.filter((outra) => outra.id !== versaoId).map((outra) => outra.nome));
+  if (erro) return { erro: t(erro) };
+  if (novo === versao.nome) return { sucesso: t("O nome continua o mesmo.") };
+
+  await banco.versao.update({ where: { id: versaoId }, data: { nome: novo } });
+  await notificarAlteracao(estudoId, pesquisador, (titulo, t) => t("renomeou uma versão de “{titulo}”.", { titulo }));
+  revalidatePath(`/estudos/${estudoId}`);
+  return { sucesso: t("Versão renomeada para “{nome}”.", { nome: novo }) };
 }
 
 const TRANSICOES = {

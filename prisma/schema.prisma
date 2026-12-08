@@ -158,6 +158,9 @@ model Versao {
   estudoId String @map("estudo_id")
   nome     String
   ordem    Int
+  // Cada versão tem o próprio link (/r/<slug>): quem abre responde aquela versão. A primeira usa o slug
+  // do estudo, então o link antigo do estudo continua levando a ela. O banco sorteia o slug das outras
+  slugPublico String @unique @default(dbgenerated("gerar_slug_publico()")) @map("slug_publico")
 
   estudo        Estudo         @relation(fields: [estudoId], references: [id], onDelete: Cascade)
   participacoes Participacao[]
