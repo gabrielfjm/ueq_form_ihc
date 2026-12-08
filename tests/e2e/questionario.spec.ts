@@ -90,6 +90,27 @@ test("sem coleta de dados demográficos, o envio leva direto ao agradecimento", 
   await estudo.fechar();
 });
 
+test("cada versão tem o próprio link e a resposta vai para a versão do link", async ({ page, browser }, info) => {
+  const estudo = await estudoAberto(browser, info, { demografia: false });
+  const links = estudo.pesquisador.locator("code");
+  await expect(links).toHaveCount(2);
+  const linkDaSegunda = (await links.nth(1).textContent()) ?? "";
+  expect(linkDaSegunda).not.toBe(estudo.link);
+
+  await page.goto(linkDaSegunda);
+  await page.getByLabel("18 anos ou mais").check();
+  await page.getByRole("button", { name: "Concordo e quero participar" }).click();
+  await responder(page);
+  await page.getByRole("button", { name: "Enviar respostas" }).click();
+  await expect(page).toHaveTitle(/^Respostas registradas · /);
+
+  await estudo.pesquisador.reload();
+  const tabela = estudo.pesquisador.getByRole("table", { name: "Respostas concluídas por versão" });
+  await expect(tabela.getByRole("row", { name: /Checkout em uma página/ })).toContainText("1");
+  await expect(tabela.getByRole("row", { name: /Checkout da loja virtual/ })).toContainText("0");
+  await estudo.fechar();
+});
+
 test("fluxo completo só com teclado, com o foco sempre visível", async ({ page, browser }, info) => {
   test.slow();
   const estudo = await estudoAberto(browser, info);

@@ -2,7 +2,6 @@
 
 import type { Route } from "next";
 import { redirect } from "next/navigation";
-import { versaoComMenosRespostas } from "@/lib/balanceamento";
 import { banco } from "@/lib/banco";
 import { cifrarJson } from "@/lib/cripto";
 import { lerDemografia } from "@/lib/demografia";
@@ -17,6 +16,7 @@ import {
   idiomaDoParticipante,
   marcarRespondido,
   participacaoAtual,
+  versaoDoLink,
 } from "@/lib/participacao";
 import { notificarResposta } from "@/lib/notificacoes";
 import { lerIdade } from "@/lib/termo";
@@ -44,9 +44,7 @@ export async function consentir(slug: string, dados: FormData): Promise<void> {
   const atual = await participacaoAtual(estudo.id);
   if (atual && !atual.concluidaEm) redirect(rota(slug, "/questionario"));
 
-  const versao = versaoComMenosRespostas(
-    estudo.versoes.map((v) => ({ id: v.id, ordem: v.ordem, respostas: v._count.participacoes })),
-  );
+  const versao = versaoDoLink(estudo, slug);
   if (!versao) redirect(rota(slug));
 
   // LGPD, art. 15 e 16: participação que ninguém terminou não fica guardada. Quem consentiu e

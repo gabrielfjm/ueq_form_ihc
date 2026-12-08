@@ -1,6 +1,6 @@
 # Logical data model of the database
 
-The UEQ Tool database is a **PostgreSQL 16** database with 11 tables and 7 enumerated types. The model is declared in [`prisma/schema.prisma`](../../prisma/schema.prisma) and applied by the 16 migrations in [`prisma/migrations/`](../../prisma/migrations/): 10 change the structure, and the other 6 only write translated texts into the `traducao` table. The names below are the ones in the database. In the code, the same fields appear in camelCase (`slug_publico` is `slugPublico`).
+The UEQ Tool database is a **PostgreSQL 16** database with 11 tables and 7 enumerated types. The model is declared in [`prisma/schema.prisma`](../../prisma/schema.prisma) and applied by the 17 migrations in [`prisma/migrations/`](../../prisma/migrations/): 11 change the structure, and the other 6 only write translated texts into the `traducao` table. The names below are the ones in the database. In the code, the same fields appear in camelCase (`slug_publico` is `slugPublico`).
 
 The columns, keys and deletion rules in this document were read from PostgreSQL's own catalog (`information_schema` and `pg_constraint`) on 13 Nov 2026, with all migrations applied.
 
@@ -76,6 +76,7 @@ erDiagram
         text study_id FK
         text name
         integer order
+        text public_slug UK
     }
     item {
         integer id PK
@@ -231,7 +232,8 @@ The versions of the product that the study compares. Every study has at least on
 | `id` | text | no | | PK | |
 | `estudo_id` | text | no | | FK, unique with `ordem` | |
 | `nome` | text | no | | | |
-| `ordem` | integer | no | | Unique with `estudo_id` | Display order and tie-break when distributing participants |
+| `ordem` | integer | no | | Unique with `estudo_id` | Display order |
+| `slug_publico` | text | no | `gerar_slug_publico()` | Unique | The version's `/r/<slug>` link: whoever opens it answers this version. The first version uses the study slug; the others get one drawn by the database function, free across studies and versions |
 
 ## Questionnaire and responses
 
@@ -255,7 +257,7 @@ One person answering one version. There is no name, email, IP or link to an acco
 | Column | Type | Null | Default | Key | Purpose |
 |---|---|---|---|---|---|
 | `id` | text | no | | PK | Also goes in the participant's cookie while they answer |
-| `versao_id` | text | no | | FK, index | Version the person evaluates: the one with the fewest responses when they consented |
+| `versao_id` | text | no | | FK, index | Version the person evaluates: the one of the link they opened |
 | `consentiu_em` | timestamp | no | | | Record of the consent |
 | `criada_em` | timestamp | no | now | | Used to delete abandoned ones after 2 days |
 | `concluida_em` | timestamp | yes | | | Empty until submitted. Only completed ones enter the analysis |

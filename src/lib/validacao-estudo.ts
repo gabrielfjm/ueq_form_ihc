@@ -59,19 +59,22 @@ const dadosEstudo = z
     if (DIA.test(estudo.dataInicio) && DIA.test(estudo.dataFim) && estudo.dataFim < estudo.dataInicio) {
       ctx.addIssue({ code: "custom", path: ["dataFim"], message: m("A data de fim vem antes da de início. Confira as duas.") });
     }
-    const vistos = new Set<string>();
     estudo.versoes.forEach((versao, posicao) => {
-      const campo = `versao-${posicao + 1}`;
-      if (!versao.nome) {
-        ctx.addIssue({ code: "custom", path: [campo], message: m("Dê um nome à versão ou remova.") });
-      } else if (versao.nome.length > 80) {
-        ctx.addIssue({ code: "custom", path: [campo], message: m("Use no máximo 80 caracteres no nome da versão.") });
-      } else if (vistos.has(versao.nome.toLowerCase())) {
-        ctx.addIssue({ code: "custom", path: [campo], message: m("Já existe outra versão com esse nome. Use nomes diferentes.") });
-      }
-      vistos.add(versao.nome.toLowerCase());
+      const erro = erroNoNomeDaVersao(versao.nome, estudo.versoes.slice(0, posicao).map((anterior) => anterior.nome));
+      if (erro) ctx.addIssue({ code: "custom", path: [`versao-${posicao + 1}`], message: erro });
     });
   });
+
+// A mesma regra no formulário do estudo e no "Renomear" da página do estudo. outros: os nomes das
+// demais versões, para não repetir (sem diferenciar maiúsculas)
+export function erroNoNomeDaVersao(nome: string, outros: readonly string[]): string | null {
+  if (!nome) return m("Dê um nome à versão ou remova.");
+  if (nome.length > 80) return m("Use no máximo 80 caracteres no nome da versão.");
+  if (outros.some((outro) => outro.trim().toLowerCase() === nome.toLowerCase())) {
+    return m("Já existe outra versão com esse nome. Use nomes diferentes.");
+  }
+  return null;
+}
 
 export type DadosEstudo = z.infer<typeof dadosEstudo>;
 

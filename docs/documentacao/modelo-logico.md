@@ -1,6 +1,6 @@
 # Modelo lógico do banco de dados
 
-O banco da Ferramenta UEQ é um **PostgreSQL 16** com 11 tabelas e 7 tipos enumerados. O modelo é declarado em [`prisma/schema.prisma`](../../prisma/schema.prisma) e aplicado pelas 16 migrations de [`prisma/migrations/`](../../prisma/migrations/): 10 mudam a estrutura, e as outras 6 só gravam textos traduzidos na tabela `traducao`. Os nomes abaixo são os do banco. No código, os mesmos campos aparecem em camelCase (`slug_publico` é `slugPublico`).
+O banco da Ferramenta UEQ é um **PostgreSQL 16** com 11 tabelas e 7 tipos enumerados. O modelo é declarado em [`prisma/schema.prisma`](../../prisma/schema.prisma) e aplicado pelas 17 migrations de [`prisma/migrations/`](../../prisma/migrations/): 11 mudam a estrutura, e as outras 6 só gravam textos traduzidos na tabela `traducao`. Os nomes abaixo são os do banco. No código, os mesmos campos aparecem em camelCase (`slug_publico` é `slugPublico`).
 
 As colunas, as chaves e as regras de exclusão deste documento foram lidas do catálogo do próprio PostgreSQL (`information_schema` e `pg_constraint`) em 13/11/2026, com todas as migrations aplicadas.
 
@@ -76,6 +76,7 @@ erDiagram
         text study_id FK
         text name
         integer order
+        text public_slug UK
     }
     item {
         integer id PK
@@ -231,7 +232,8 @@ As versões do produto que o estudo compara. Todo estudo tem pelo menos uma, reg
 | `id` | text | não | | PK | |
 | `estudo_id` | text | não | | FK, único com `ordem` | |
 | `nome` | text | não | | | |
-| `ordem` | integer | não | | Único com `estudo_id` | Ordem de exibição e desempate na distribuição dos participantes |
+| `ordem` | integer | não | | Único com `estudo_id` | Ordem de exibição |
+| `slug_publico` | text | não | `gerar_slug_publico()` | Único | O link `/r/<slug>` da versão: quem abre responde esta versão. A primeira versão usa o slug do estudo; as outras recebem um sorteado pela função do banco, livre entre estudos e versões |
 
 ## Questionário e respostas
 
@@ -255,7 +257,7 @@ Uma pessoa respondendo uma versão. Não há nome, e-mail, IP nem ligação com 
 | Coluna | Tipo | Nulo | Padrão | Chave | Para que serve |
 |---|---|---|---|---|---|
 | `id` | text | não | | PK | Também vai no cookie do participante enquanto ele responde |
-| `versao_id` | text | não | | FK, índice | Versão que a pessoa avalia: a que tinha menos respostas quando ela consentiu |
+| `versao_id` | text | não | | FK, índice | Versão que a pessoa avalia: a do link que ela abriu |
 | `consentiu_em` | timestamp | não | | | Registro do consentimento |
 | `criada_em` | timestamp | não | agora | | Usado para apagar as abandonadas depois de 2 dias |
 | `concluida_em` | timestamp | sim | | | Vazio enquanto não enviou. Só as concluídas entram na análise |

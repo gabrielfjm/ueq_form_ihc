@@ -6,7 +6,8 @@ import formulario from "@/componentes/formulario/formulario.module.css";
 import estilos from "./pagina-estudo.module.css";
 import { useT } from "@/traducao/cliente";
 
-export function LinkPublico({ endereco }: { endereco: string }) {
+// descritoPor: com uma versão por link, o nome da versão descreve o botão de copiar
+export function LinkPublico({ endereco, descritoPor }: { endereco: string; descritoPor?: string }) {
   const t = useT();
   const [aviso, setAviso] = useState("");
 
@@ -24,7 +25,7 @@ export function LinkPublico({ endereco }: { endereco: string }) {
     <>
       <div className={estilos.link}>
         <code className={estilos.endereco}>{t(endereco)}</code>
-        <button type="button" className={`${formulario.botao} ${formulario.primario} ${estilos.copiar}`} onClick={copiar}>
+        <button type="button" className={`${formulario.botao} ${formulario.primario} ${estilos.copiar}`} onClick={copiar} aria-describedby={descritoPor}>
           <Copy size={18} strokeWidth={1.5} aria-hidden="true" />
           <span>{t("Copiar link")}</span>
         </button>

@@ -4,15 +4,15 @@ The tests that already exist in the UEQ Tool, organized into **25 scenarios** an
 
 The same list is in [casos-de-teste.csv](casos-de-teste.csv). Each scenario and each case cite the [requirements](requisitos.md) they verify; the reverse path, from each requirement to the cases that prove it, is in the [traceability matrix](matriz-rastreabilidade.md).
 
-## Run of 4 Dec 2026
+## Run of 8 Dec 2026
 
 | Level | Tool | Cases | Runs | Passed | Skipped | Failed |
 |---|---|---|---|---|---|---|
-| End-to-end | Playwright 1.64 + axe-core 4.14 | 110 | 240 | 237 | 3 | 0 |
-| Unit | Vitest 5 | 81 | 583 | 583 | 0 | 0 |
+| End-to-end | Playwright 1.64 + axe-core 4.14 | 112 | 244 | 241 | 3 | 0 |
+| Unit | Vitest 5 | 80 | 579 | 579 | 0 | 0 |
 | Manual | People and Excel | 26 | 2 | 2 | — | — |
 
-- **End-to-end:** each case runs twice, in desktop Chrome and in mobile Chrome (Pixel 7); [CT-E96](#ct-e96) and [CT-E98](#ct-e98) run once per scenario in each. The whole suite passed on the first attempt (217 runs, no failures); [CT-E101](#ct-e101), written later for the AA criteria on the UEQ-S screens, passed in both projects together with the other UEQ-S cases. After the official UEQ-S terms per language, the whole suite ran again with [CT-E102](#ct-e102): 221 runs passed, none failed. On 23 Nov 2026, with the wait notice, the whole suite ran again with cases [CT-E103](#ct-e103) to [CT-E106](#ct-e106): 229 runs passed, none failed. In that run [CT-E66](#ct-e66) was fixed, because it still counted 10 steps in the tour, which has had 12 since the documentation help. On 4 Dec 2026, with the floating notices, the whole suite ran again with [CT-E107](#ct-e107): 231 runs passed and none failed in the end. In the first round [CT-E103](#ct-e103) timed out once on desktop, when opening Results, and passed on retry. In that round [CT-E15](#ct-e15), [CT-E33](#ct-e33) and [CT-E34](#ct-e34) started looking for the notice text instead of the first status region on the page. Still on 4 Dec 2026, with one address per language for search engines, the whole suite ran with [CT-E108](#ct-e108) to [CT-E110](#ct-e110): 237 runs passed. [CT-E43](#ct-e43) failed once on mobile because the development server reloaded in the middle of the run, and passed on retry. The skipped runs are intentional: [CT-E62](casos-de-teste.md#ct-e62) only runs when there is a document in production, and today all of them are published; [CT-E67](casos-de-teste.md#ct-e67) runs only on desktop.
+- **End-to-end:** each case runs twice, in desktop Chrome and in mobile Chrome (Pixel 7); [CT-E96](#ct-e96) and [CT-E98](#ct-e98) run once per scenario in each. The whole suite passed on the first attempt (217 runs, no failures); [CT-E101](#ct-e101), written later for the AA criteria on the UEQ-S screens, passed in both projects together with the other UEQ-S cases. After the official UEQ-S terms per language, the whole suite ran again with [CT-E102](#ct-e102): 221 runs passed, none failed. On 23 Nov 2026, with the wait notice, the whole suite ran again with cases [CT-E103](#ct-e103) to [CT-E106](#ct-e106): 229 runs passed, none failed. In that run [CT-E66](#ct-e66) was fixed, because it still counted 10 steps in the tour, which has had 12 since the documentation help. On 4 Dec 2026, with the floating notices, the whole suite ran again with [CT-E107](#ct-e107): 231 runs passed and none failed in the end. In the first round [CT-E103](#ct-e103) timed out once on desktop, when opening Results, and passed on retry. In that round [CT-E15](#ct-e15), [CT-E33](#ct-e33) and [CT-E34](#ct-e34) started looking for the notice text instead of the first status region on the page. Still on 4 Dec 2026, with one address per language for search engines, the whole suite ran with [CT-E108](#ct-e108) to [CT-E110](#ct-e110): 237 runs passed. [CT-E43](#ct-e43) failed once on mobile because the development server reloaded in the middle of the run, and passed on retry. On 8 Dec 2026, with one link for each version, the whole suite ran with [CT-E111](#ct-e111) and [CT-E112](#ct-e112), and CT-U30 was removed along with the automatic assignment to the version with the fewest responses: 239 runs passed on the first try. [CT-E57](#ct-e57) and [CT-E45](#ct-e45) failed on desktop because the documentation and the text catalog changed in the middle of the run, and both files passed in full on retry. The skipped runs are intentional: [CT-E62](casos-de-teste.md#ct-e62) only runs when there is a document in production, and today all of them are published; [CT-E67](casos-de-teste.md#ct-e67) runs only on desktop.
 - **Unit:** some cases are parameterized (one per language, one per color pair, one per scenario of the official spreadsheet), which is why there are more runs than cases. No case is skipped: the UEQ-S ones ([CT-U53](#ct-u53)) now run with the official items and benchmark in `data/`. On 22 Nov 2026, when the exported spreadsheet started to come out with the results stored, the unit suite ran again with [CT-U79](#ct-u79) and [CT-U80](#ct-u80): 574 runs, all passed. On 23 Nov 2026, with the email sending reviewed, it ran with [CT-U81](#ct-u81): 582 runs, all passed.
 - **Manual:** of the manual cases, only [CT-M15](#ct-m15) and [CT-M26](#ct-m26) were run, with Excel automated by `scripts/planilha-oficial.ps1`, `scripts/planilha-oficial-ueq-s.ps1` and `scripts/planilha-oficial-celulas.ps1`; the other 24 were not run in this round ([Limitations](#limitações)).
 - **Environment:** development server and local PostgreSQL. The run does not exercise production on Vercel, the Claude API or email sending.
@@ -59,9 +59,9 @@ pnpm exec playwright show-report   # relatório com as capturas de daltonismo do
 |---|---|---|---|---|---|
 | <a id="cn01"></a>CN01 | **Access and authentication** | Sign up, log in, log out and protect the researcher area, using only the keyboard and without accessibility violations | [RF01](requisitos.md#rf01), [RF02](requisitos.md#rf02), [RF03](requisitos.md#rf03), [RF11](requisitos.md#rf11), [RNF01](requisitos.md#rnf01), [RNF03](requisitos.md#rnf03), [RNF20](requisitos.md#rnf20) | [CT-E01](casos-de-teste.md#ct-e01), [CT-E02](casos-de-teste.md#ct-e02), [CT-E03](casos-de-teste.md#ct-e03), [CT-E04](casos-de-teste.md#ct-e04), [CT-E06](casos-de-teste.md#ct-e06), [CT-E07](casos-de-teste.md#ct-e07), [CT-E08](casos-de-teste.md#ct-e08), [CT-E90](casos-de-teste.md#ct-e90) | Passed |
 | <a id="cn02"></a>CN02 | **My account** | Edit personal data, change the password while ending other sessions, and delete the account with confirmation | [RF04](requisitos.md#rf04), [RF05](requisitos.md#rf05), [RF06](requisitos.md#rf06), [RNF15](requisitos.md#rnf15), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21) | [CT-E09](casos-de-teste.md#ct-e09), [CT-E10](casos-de-teste.md#ct-e10), [CT-E11](casos-de-teste.md#ct-e11) | Passed |
-| <a id="cn03"></a>CN03 | **Study management** | Create, list, edit, open, close, reopen, copy the link of and delete studies | [RF12](requisitos.md#rf12), [RF13](requisitos.md#rf13), [RF14](requisitos.md#rf14), [RF15](requisitos.md#rf15), [RF16](requisitos.md#rf16), [RF17](requisitos.md#rf17), [RNF01](requisitos.md#rnf01), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21) | [CT-E12](casos-de-teste.md#ct-e12), [CT-E13](casos-de-teste.md#ct-e13), [CT-E14](casos-de-teste.md#ct-e14), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-E17](casos-de-teste.md#ct-e17), [CT-E18](casos-de-teste.md#ct-e18), [CT-E19](casos-de-teste.md#ct-e19), [CT-E88](casos-de-teste.md#ct-e88), [CT-E89](casos-de-teste.md#ct-e89), [CT-E93](casos-de-teste.md#ct-e93), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106), [CT-E107](casos-de-teste.md#ct-e107) | Passed |
+| <a id="cn03"></a>CN03 | **Study management** | Create, list, edit, open, close, reopen, copy the link of and delete studies | [RF12](requisitos.md#rf12), [RF13](requisitos.md#rf13), [RF14](requisitos.md#rf14), [RF15](requisitos.md#rf15), [RF16](requisitos.md#rf16), [RF17](requisitos.md#rf17), [RNF01](requisitos.md#rnf01), [RNF20](requisitos.md#rnf20), [RNF21](requisitos.md#rnf21) | [CT-E12](casos-de-teste.md#ct-e12), [CT-E13](casos-de-teste.md#ct-e13), [CT-E14](casos-de-teste.md#ct-e14), [CT-E15](casos-de-teste.md#ct-e15), [CT-E16](casos-de-teste.md#ct-e16), [CT-E17](casos-de-teste.md#ct-e17), [CT-E18](casos-de-teste.md#ct-e18), [CT-E19](casos-de-teste.md#ct-e19), [CT-E88](casos-de-teste.md#ct-e88), [CT-E89](casos-de-teste.md#ct-e89), [CT-E93](casos-de-teste.md#ct-e93), [CT-E103](casos-de-teste.md#ct-e103), [CT-E104](casos-de-teste.md#ct-e104), [CT-E105](casos-de-teste.md#ct-e105), [CT-E106](casos-de-teste.md#ct-e106), [CT-E107](casos-de-teste.md#ct-e107), [CT-E111](casos-de-teste.md#ct-e111) | Passed |
 | <a id="cn04"></a>CN04 | **Isolation and data protection** | Ensure that a researcher can neither see nor export another researcher's study and that the participant never needs a session | [RF24](requisitos.md#rf24), [RF60](requisitos.md#rf60), [RNF17](requisitos.md#rnf17) | [CT-E05](casos-de-teste.md#ct-e05), [CT-E20](casos-de-teste.md#ct-e20), [CT-E38](casos-de-teste.md#ct-e38), [CT-E41](casos-de-teste.md#ct-e41) | Passed |
-| <a id="cn05"></a>CN05 | **Study participation** | Go through the participant link from consent to the end, including declining, giving up, reloading and trying to answer again | [RF18](requisitos.md#rf18), [RF24](requisitos.md#rf24), [RF25](requisitos.md#rf25), [RF26](requisitos.md#rf26), [RF27](requisitos.md#rf27), [RF29](requisitos.md#rf29), [RF30](requisitos.md#rf30), [RF31](requisitos.md#rf31), [RF32](requisitos.md#rf32), [RF33](requisitos.md#rf33), [RF34](requisitos.md#rf34), [RNF01](requisitos.md#rnf01), [RNF12](requisitos.md#rnf12), [RNF19](requisitos.md#rnf19), [RNF21](requisitos.md#rnf21) | [CT-U30](casos-de-teste.md#ct-u30), [CT-E21](casos-de-teste.md#ct-e21), [CT-E23](casos-de-teste.md#ct-e23), [CT-E26](casos-de-teste.md#ct-e26), [CT-E27](casos-de-teste.md#ct-e27), [CT-E28](casos-de-teste.md#ct-e28), [CT-E52](casos-de-teste.md#ct-e52), [CT-E71](casos-de-teste.md#ct-e71), [CT-E82](casos-de-teste.md#ct-e82), [CT-E83](casos-de-teste.md#ct-e83), [CT-E91](casos-de-teste.md#ct-e91) | Passed |
+| <a id="cn05"></a>CN05 | **Study participation** | Go through the participant link from consent to the end, including declining, giving up, reloading and trying to answer again | [RF18](requisitos.md#rf18), [RF24](requisitos.md#rf24), [RF25](requisitos.md#rf25), [RF26](requisitos.md#rf26), [RF27](requisitos.md#rf27), [RF29](requisitos.md#rf29), [RF30](requisitos.md#rf30), [RF31](requisitos.md#rf31), [RF32](requisitos.md#rf32), [RF33](requisitos.md#rf33), [RF34](requisitos.md#rf34), [RNF01](requisitos.md#rnf01), [RNF12](requisitos.md#rnf12), [RNF19](requisitos.md#rnf19), [RNF21](requisitos.md#rnf21) | [CT-E21](casos-de-teste.md#ct-e21), [CT-E23](casos-de-teste.md#ct-e23), [CT-E26](casos-de-teste.md#ct-e26), [CT-E27](casos-de-teste.md#ct-e27), [CT-E28](casos-de-teste.md#ct-e28), [CT-E52](casos-de-teste.md#ct-e52), [CT-E71](casos-de-teste.md#ct-e71), [CT-E82](casos-de-teste.md#ct-e82), [CT-E83](casos-de-teste.md#ct-e83), [CT-E91](casos-de-teste.md#ct-e91), [CT-E112](casos-de-teste.md#ct-e112) | Passed |
 | <a id="cn06"></a>CN06 | **Questionnaire accessibility** | Answer using only the keyboard and a screen reader, at 320 px, with focus always visible and the instrument intact | [RF27](requisitos.md#rf27), [RF28](requisitos.md#rf28), [RNF02](requisitos.md#rnf02), [RNF03](requisitos.md#rnf03), [RNF04](requisitos.md#rnf04), [RNF09](requisitos.md#rnf09) | [CT-E22](casos-de-teste.md#ct-e22), [CT-E24](casos-de-teste.md#ct-e24), [CT-E25](casos-de-teste.md#ct-e25) | Passed |
 | <a id="cn07"></a>CN07 | **Languages** | Answer in another language, through the browser or the selector, including right-to-left, and let the researcher see the language | [RF19](requisitos.md#rf19), [RF30](requisitos.md#rf30), [RF34](requisitos.md#rf34), [RF52](requisitos.md#rf52), [RF61](requisitos.md#rf61), [RNF04](requisitos.md#rnf04), [RNF10](requisitos.md#rnf10) | [CT-U36](casos-de-teste.md#ct-u36), [CT-U45](casos-de-teste.md#ct-u45), [CT-U46](casos-de-teste.md#ct-u46), [CT-U47](casos-de-teste.md#ct-u47), [CT-U48](casos-de-teste.md#ct-u48), [CT-U49](casos-de-teste.md#ct-u49), [CT-U50](casos-de-teste.md#ct-u50), [CT-E45](casos-de-teste.md#ct-e45), [CT-E46](casos-de-teste.md#ct-e46), [CT-E68](casos-de-teste.md#ct-e68) | Passed |
 | <a id="cn08"></a>CN08 | **UEQ calculation** | Check recoding, statistics, scales, alpha, benchmark and groups in pure functions, including the edge cases | [RF27](requisitos.md#rf27), [RF36](requisitos.md#rf36), [RF37](requisitos.md#rf37), [RF38](requisitos.md#rf38), [RF39](requisitos.md#rf39), [RF40](requisitos.md#rf40), [RF41](requisitos.md#rf41), [RF42](requisitos.md#rf42), [RF45](requisitos.md#rf45), [RNF10](requisitos.md#rnf10), [RNF25](requisitos.md#rnf25) | [CT-U01](casos-de-teste.md#ct-u01), [CT-U02](casos-de-teste.md#ct-u02), [CT-U03](casos-de-teste.md#ct-u03), [CT-U04](casos-de-teste.md#ct-u04), [CT-U05](casos-de-teste.md#ct-u05), [CT-U06](casos-de-teste.md#ct-u06), [CT-U07](casos-de-teste.md#ct-u07), [CT-U08](casos-de-teste.md#ct-u08), [CT-U09](casos-de-teste.md#ct-u09), [CT-U10](casos-de-teste.md#ct-u10), [CT-U11](casos-de-teste.md#ct-u11), [CT-U12](casos-de-teste.md#ct-u12), [CT-U13](casos-de-teste.md#ct-u13), [CT-U14](casos-de-teste.md#ct-u14), [CT-U15](casos-de-teste.md#ct-u15), [CT-U16](casos-de-teste.md#ct-u16), [CT-U17](casos-de-teste.md#ct-u17), [CT-U18](casos-de-teste.md#ct-u18), [CT-U20](casos-de-teste.md#ct-u20), [CT-U21](casos-de-teste.md#ct-u21), [CT-U22](casos-de-teste.md#ct-u22), [CT-M17](casos-de-teste.md#ct-m17) | Passed, with pending items |
@@ -2273,6 +2273,46 @@ Steps:
 
 Expected result: robots.txt blocks the researcher area and points to the sitemap. The sitemap lists the home page and the privacy policy in the 37 languages and the documentation in Portuguese and English, with no researcher area and no participant link. Log in has noindex and points to the home page as canonical.
 
+### CT-E111
+
+**renames a version on the study page, without changing the link.**
+
+| Field | Value |
+|---|---|
+| Scenario | [CN03 · Study management](#cn03) |
+| Test | `tests/e2e/estudos.spec.ts` › "renomeia uma versão na página do estudo, sem mudar o link" (renames a version on the study page, without changing the link) |
+| Preconditions | Researcher logged in, with a study of 2 versions and collection open. |
+| Requirements | [RF26](requisitos.md#rf26) |
+| Result on 8 Dec 2026 | Passed (mobile and desktop) |
+
+Steps:
+
+1. Click Rename on version 2.
+2. Type the name of version 1, in lowercase, and click Save name.
+3. Type "Checkout novo" and click Save name.
+
+Expected result: Focus moves to the "Name of version 2" field. The repeated name is refused in the field itself, which is marked invalid, and the page passes axe. With the new name, the notice says the version was renamed to "Checkout novo", the version heading changes, focus returns to Rename and the version link stays the same.
+
+### CT-E112
+
+**each version has its own link and the response goes to the version of the link.**
+
+| Field | Value |
+|---|---|
+| Scenario | [CN05 · Study participation](#cn05) |
+| Test | `tests/e2e/questionario.spec.ts` › "cada versão tem o próprio link e a resposta vai para a versão do link" (each version has its own link and the response goes to the version of the link) |
+| Preconditions | Open study with 2 versions, without demographics. |
+| Requirements | [RF26](requisitos.md#rf26) |
+| Result on 8 Dec 2026 | Passed (mobile and desktop) |
+
+Steps:
+
+1. On the study page, read the two links.
+2. Open the link of version 2, agree and answer the 26 items.
+3. Reload the study page.
+
+Expected result: The page shows two different links, one per version. In the Collection by version table, version 2 has 1 response and version 1 still has 0.
+
 ## Unit cases
 
 Each case groups the unit tests of a single rule. The Runs column counts the actual tests: a parameterized case runs once per language or per color pair.
@@ -2329,7 +2369,6 @@ Each case groups the unit tests of a single rule. The Runs column counts the act
 
 | ID | File | Function or group | Expected result | Runs | Requirements | Result on 18 Nov 2026 |
 |---|---|---|---|---|---|---|
-| <a id="ct-u30"></a>CT-U30 | `balanceamento.test.ts` | `versaoComMenosRespostas` | Chooses the version with the fewest completed responses; on a tie, the one with the lowest order; with one version, that one; without versions, null | 4 | [RF26](requisitos.md#rf26) | Passed (4 of 4) |
 
 ### CN11 · CSV export
 

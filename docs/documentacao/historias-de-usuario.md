@@ -194,7 +194,7 @@ Como **Marina**, pesquisadora ([PE01](personas.md#pe01)), **quero** ver as vers�
 
 Critérios de aceitação:
 
-1. Cada participante cai na versão com menos respostas, então os grupos ficam parecidos.
+1. Cada versão tem o próprio link, e quem abre o link de uma versão responde aquela versão.
 2. Cada versão tem um marcador de forma diferente, e uma frase aponta as maiores diferenças.
 3. A versão e o modo ficam no endereço: recarregar ou mandar o link mantém a mesma visão.
 
