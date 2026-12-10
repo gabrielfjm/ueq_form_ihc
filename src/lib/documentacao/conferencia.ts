@@ -1,4 +1,11 @@
 import { Marked, type Token, type Tokens } from "marked";
+import { diagramaDaEquipe } from "./diagramas";
+
+const DA_EQUIPE = "equipe:";
+
+// O link para o arquivo-fonte do diagrama não entra na comparação: no português, o diagrama da equipe leva ao
+// projeto do Astah, e a tradução, que mostra o Mermaid, leva ao .mmd
+const FONTE_DE_DIAGRAMA = /^(fontes\/[^/]+\.mmd|diagramas\/[^/]+\.asta)$/;
 
 // A tradução de um documento tem de ter o mesmo esqueleto do original: a ferramenta tira os endereços das
 // páginas e as âncoras do português, pela posição de cada título, e os links e as âncoras HTML ficam iguais.
@@ -9,6 +16,7 @@ export type Esqueleto = {
   titulos: number[];
   ancorasHtml: string[];
   links: string[];
+  // código de cada diagrama Mermaid, ou equipe:<arquivo> para o diagrama da equipe (só no português)
   diagramas: string[];
   // outros blocos de código (CSS, JSON) ficam iguais nos dois
   codigos: string[];
@@ -34,7 +42,11 @@ export function esqueletoDe(markdown: string): Esqueleto {
   const esqueleto: Esqueleto = { titulos: [], ancorasHtml: [], links: [], diagramas: [], codigos: [], tabelas: [] };
   for (const token of tokens) if (token.type === "heading") esqueleto.titulos.push((token as Tokens.Heading).depth);
   percorrer(tokens, (token) => {
-    if (token.type === "link") esqueleto.links.push((token as Tokens.Link).href);
+    if (token.type === "link" && !FONTE_DE_DIAGRAMA.test((token as Tokens.Link).href)) esqueleto.links.push((token as Tokens.Link).href);
+    if (token.type === "image") {
+      const arquivo = diagramaDaEquipe(token.raw);
+      if (arquivo) esqueleto.diagramas.push(`${DA_EQUIPE}${arquivo}`);
+    }
     if (token.type === "html") esqueleto.ancorasHtml.push(...[...token.raw.matchAll(/<a id="([^"]+)"/g)].map((encontro) => encontro[1] ?? ""));
     if (token.type === "code") {
       const codigo = token as Tokens.Code;
@@ -75,8 +87,14 @@ export function problemasDaTraducao(original: string, traducao: string): string[
   if (a.diagramas.length !== b.diagramas.length) {
     problemas.push(`diagramas: original tem ${a.diagramas.length}, tradução tem ${b.diagramas.length}`);
   } else {
+    // Onde o original mostra o diagrama da equipe, a tradução mostra o Mermaid em inglês no lugar dele
     b.diagramas.forEach((codigo, posicao) => {
-      if (codigo !== a.diagramas[posicao]) problemas.push(`diagrama ${posicao + 1}: não é igual ao do original (os diagramas ficam em inglês, sem tradução)`);
+      const original = a.diagramas[posicao] ?? "";
+      if (original.startsWith(DA_EQUIPE)) {
+        if (codigo.startsWith(DA_EQUIPE)) problemas.push(`diagrama ${posicao + 1}: o diagrama da equipe é só do português; a tradução mostra o Mermaid em inglês`);
+        return;
+      }
+      if (codigo !== original) problemas.push(`diagrama ${posicao + 1}: não é igual ao do original (os diagramas ficam em inglês, sem tradução)`);
     });
   }
   return problemas;

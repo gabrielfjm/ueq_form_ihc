@@ -12,9 +12,10 @@ const ler = (arquivo: string) => readFileSync(arquivo, "utf8");
 const PRONTOS = DOCUMENTOS.filter(documentoPronto);
 
 describe("traduções da documentação", () => {
-  // As fontes .mmd dos diagramas não têm versão traduzida: os diagramas já são em inglês no original
+  // As fontes dos diagramas não têm versão traduzida: os .mmd já são em inglês no original, e o projeto do
+  // Astah da equipe é só do português
   it("a versão em inglês tem todos os documentos publicados e os arquivos para baixar, menos as fontes dos diagramas", () => {
-    for (const { arquivo } of [...PRONTOS, ...DOWNLOADS_PUBLICADOS.filter((download) => !download.arquivo.endsWith(".mmd"))]) {
+    for (const { arquivo } of [...PRONTOS, ...DOWNLOADS_PUBLICADOS.filter((download) => !/\.(mmd|asta)$/.test(download.arquivo))]) {
       const traduzido = arquivoTraduzido(arquivo, IDIOMA_SUBSTITUTO);
       expect(existsSync(traduzido), traduzido).toBe(true);
     }
@@ -43,6 +44,20 @@ describe("traduções da documentação", () => {
         expect(rotulos.filter((rotulo) => portugues.test(rotulo.replace("São Paulo", ""))), arquivo).toEqual([]);
       }
     }
+  });
+});
+
+describe("problemasDaTraducao com diagrama da equipe", () => {
+  const original = "## A\n\n![A](diagramas/01%20-%20A.svg)\n\n**Arquivo-fonte:** [Ferramenta_UEQ.asta](diagramas/Ferramenta_UEQ.asta).\n";
+  const traducao = "## A\n\n```mermaid\nflowchart LR\n  a --> b\n```\n\n**Source file:** [a-1.mmd](fontes/a-1.mmd).\n";
+
+  it("aceita o Mermaid em inglês na tradução onde o português mostra o diagrama da equipe", () => {
+    expect(problemasDaTraducao(original, traducao)).toEqual([]);
+  });
+
+  it("acusa a tradução que copia o diagrama da equipe ou fica sem diagrama", () => {
+    expect(problemasDaTraducao(original, original)).toHaveLength(1);
+    expect(problemasDaTraducao(original, "## A\n")).toHaveLength(1);
   });
 });
 

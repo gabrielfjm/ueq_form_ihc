@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join, posix } from "node:path";
 import { Marked, Renderer, type Tokens } from "marked";
 import { DOCUMENTOS, DOWNLOADS, REPOSITORIO, enderecoDoDocumento, type Documento } from "./catalogo";
-import { PASTA_DIAGRAMAS, nomeDoDiagrama } from "./diagramas";
+import { PASTA_DIAGRAMAS, diagramaDaEquipe, nomeDoDiagrama } from "./diagramas";
 import { IDIOMA_SUBSTITUTO, arquivoTraduzido } from "./idiomas";
 
 export type Titulo = { id: string; texto: string };
@@ -121,20 +121,33 @@ class RenderizadorDocumento extends Renderer {
     const t = this.opcoes.t ?? semTraducao;
     const nome = nomeDoDiagrama(token.text);
     const bruta = this.tituloAtual || t("Diagrama");
-    const legenda = escapar(bruta);
     const codigo = `<details class="codigo-diagrama"><summary>${escapar(t("Ver o código do diagrama"))}</summary><pre><code>${escapar(token.text)}</code></pre></details>\n`;
     if (!existsSync(join(process.cwd(), PASTA_DIAGRAMAS, nome))) {
       return `<p class="aviso-diagrama">Este diagrama ainda não foi gerado. Rode <code>pnpm docs:diagramas</code>.</p>\n${codigo}`;
     }
-    const endereco = `/api/documentacao/diagramas/${nome}`;
-    // O diagrama é uma imagem: o texto da seção e o código logo abaixo são a alternativa em texto (WCAG 1.1.1).
+    return this.figura(`/api/documentacao/diagramas/${nome}`, bruta) + codigo;
+  }
+
+  // Diagrama da equipe (SVG exportado de outra ferramenta, src/lib/documentacao/diagramas.ts): a mesma figura
+  // do Mermaid, sem o código, porque a fonte é o arquivo da ferramenta, para baixar logo abaixo
+  override paragraph(token: Tokens.Paragraph): string {
+    const arquivo = diagramaDaEquipe(token.raw);
+    if (!arquivo || !existsSync(join(process.cwd(), PASTA_DIAGRAMAS, arquivo))) return super.paragraph(token);
+    const t = this.opcoes.t ?? semTraducao;
+    return this.figura(`/api/documentacao/diagramas/${encodeURIComponent(arquivo)}`, this.tituloAtual || t("Diagrama"));
+  }
+
+  private figura(endereco: string, bruta: string): string {
+    const t = this.opcoes.t ?? semTraducao;
+    const legenda = escapar(bruta);
+    // O diagrama é uma imagem: o texto da seção (e, no Mermaid, o código logo abaixo) é a alternativa em texto (WCAG 1.1.1).
     // Clicar nele ou em "Abrir em tamanho real" abre a tela cheia (ArtigoDocumento); sem JavaScript, o link
     // ainda abre o SVG
     const ampliar = `data-ampliar="${endereco}" data-legenda="${legenda}"`;
     return (
       `<figure class="figura"><div class="figura-imagem"><button type="button" class="ampliar" ${ampliar} aria-label="${escapar(t("Ampliar em tela cheia: {legenda}", { legenda: bruta }))}">` +
       `<img src="${endereco}" alt="${escapar(t("Diagrama: {legenda}. A descrição está no texto da seção.", { legenda: bruta }))}" loading="lazy"></button></div>` +
-      `<figcaption><span>${legenda}</span><a class="acao" href="${endereco}" ${ampliar}>${ICONE_LINK}<span>${escapar(t("Abrir em tamanho real"))}</span></a></figcaption></figure>\n${codigo}`
+      `<figcaption><span>${legenda}</span><a class="acao" href="${endereco}" ${ampliar}>${ICONE_LINK}<span>${escapar(t("Abrir em tamanho real"))}</span></a></figcaption></figure>\n`
     );
   }
 

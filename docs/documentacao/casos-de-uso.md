@@ -1,10 +1,10 @@
 # Casos de uso
 
-33 casos de uso descrevem o que cada ator faz com a Ferramenta UEQ. Os diagramas seguem a notação UML de casos de uso, desenhada em Mermaid para aparecer direto no GitHub:
+33 casos de uso descrevem o que cada ator faz com a Ferramenta UEQ. Os quatro diagramas foram desenhados por Jean Pscheidt Weiss no Astah e seguem a notação UML de casos de uso:
 
-- o boneco é o ator. Os primários, que iniciam o caso de uso, ficam à esquerda; os secundários, que participam sem iniciar, ficam à direita. Quando o ator é outro sistema, o nome leva «sistema»;
-- a forma arredondada é o caso de uso;
-- a moldura é o limite do sistema;
+- o boneco é o ator. Os primários, que iniciam o caso de uso, ficam à esquerda; os secundários, que participam sem iniciar, ficam à direita. Os secundários são outros sistemas, como a API do Claude e o servidor de e-mail;
+- a elipse é o caso de uso;
+- o retângulo é o limite do sistema, e a moldura com «uc» dá o nome do diagrama;
 - a linha cheia liga o ator ao caso de uso de que ele participa;
 - a seta tracejada «include» aponta para um caso de uso que sempre acontece junto;
 - a seta tracejada «extend» sai de um caso de uso opcional e aponta para o caso de uso que ele estende.
@@ -35,197 +35,33 @@ O Participante é sempre ator primário: ele inicia o próprio caso de uso pelo 
 
 ## Diagrama 1 · Conta e estudos
 
-```mermaid
-flowchart LR
-    subgraph primarios[" "]
-    visitante@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Visitor", pos: "b", w: 40, h: 64, constraint: "on" }
-    pesquisador@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Researcher", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
+![Diagrama 1 · Conta e estudos](diagramas/01%20-%20Conta%20e%20estudos.svg)
 
-    subgraph sistema["UEQ Tool · account and studies"]
-        uc01(["UC01 Create account"])
-        uc02(["UC02 Log in and log out"])
-        uc03(["UC03 Manage the account"])
-        uc04(["UC04 Learn to use the tool"])
-        uc05(["UC05 List studies"])
-        uc06(["UC06 Create study"])
-        uc27(["UC27 Apply the UEQ-S"])
-        uc07(["UC07 Edit study"])
-        uc08(["UC08 Control data collection"])
-        uc09(["UC09 Copy the link"])
-        uc10(["UC10 Delete study"])
-        uc11(["UC11 Share study"])
-        uc12(["UC12 Respond to invitation"])
-        uc13(["UC13 Follow notifications"])
-    end
-
-    visitante --- uc01
-    pesquisador --- uc02
-    pesquisador --- uc03
-    pesquisador --- uc04
-    pesquisador --- uc05
-    pesquisador --- uc06
-    pesquisador --- uc07
-    pesquisador --- uc08
-    pesquisador --- uc09
-    pesquisador --- uc10
-    pesquisador --- uc11
-    pesquisador --- uc12
-    pesquisador --- uc13
-
-    uc27 -. "«extend»" .-> uc06
-    uc12 -. "«extend»" .-> uc13
-
-    uc03 --- claude
-    uc11 --- email
-    uc13 --- email
-
-    subgraph secundarios[" "]
-    email@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "«system»<br/>Email server", pos: "b", w: 40, h: 64, constraint: "on" }
-    claude@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "«system»<br/>Claude API", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
-    style primarios fill:transparent,stroke:transparent
-    style secundarios fill:transparent,stroke:transparent
-    classDef ator fill:transparent,stroke:transparent
-    class visitante,pesquisador,email,claude ator
-```
-
-**Ferramenta do diagrama:** Mermaid 12.2.0 (`flowchart`), gerado por `pnpm docs:diagramas`. **Arquivo-fonte:** [casos-de-uso-1.mmd](fontes/casos-de-uso-1.mmd). **Versão representada:** Ferramenta UEQ de 17/11/2026.
+**Ferramenta do diagrama:** Astah, desenhado por Jean Pscheidt Weiss. **Arquivo-fonte:** [Ferramenta_UEQ.asta](diagramas/Ferramenta_UEQ.asta). **Versão representada:** Ferramenta UEQ de 08/12/2026.
 
 UC12 estende UC13 porque o convite chega como notificação: aceitar ou recusar é uma escolha opcional de quem abre o sino. UC27 estende UC06 porque escolher o UEQ-S é uma opção de quem cria o estudo; sem ela, o estudo usa o UEQ completo.
 
 ## Diagrama 2 · Resultados e respostas
 
-```mermaid
-flowchart LR
-    subgraph primarios[" "]
-    pesquisador@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Researcher", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
+![Diagrama 2 · Resultados e respostas](diagramas/02%20-%20Resultados%20e%20respostas.svg)
 
-    subgraph sistema["UEQ Tool · results and responses"]
-        uc18(["UC18 View results"])
-        uc20(["UC20 Compare versions"])
-        uc21(["UC21 View the demographic data"])
-        uc22(["UC22 Export the dashboard as PDF"])
-        uc23(["UC23 Review suspicious responses"])
-        uc25(["UC25 Export data"])
-        uc26(["UC26 Import responses"])
-        uc19(["UC19 Calculate the UEQ analysis"])
-        uc24(["UC24 Assess whether the<br/>participation is suspicious"])
-    end
-
-    pesquisador --- uc18
-    pesquisador --- uc23
-    pesquisador --- uc25
-    pesquisador --- uc26
-
-    uc20 -. "«extend»" .-> uc18
-    uc21 -. "«extend»" .-> uc18
-    uc22 -. "«extend»" .-> uc18
-    uc18 -. "«include»" .-> uc19
-    uc23 -. "«include»" .-> uc24
-    uc25 -. "«include»" .-> uc19
-    uc26 -. "«include»" .-> uc24
-
-    uc25 --- planilha
-    uc26 --- planilha
-
-    subgraph secundarios[" "]
-    planilha@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "«system»<br/>Official UEQ spreadsheet", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
-    style primarios fill:transparent,stroke:transparent
-    style secundarios fill:transparent,stroke:transparent
-    classDef ator fill:transparent,stroke:transparent
-    class pesquisador,planilha ator
-```
-
-**Ferramenta do diagrama:** Mermaid 12.2.0 (`flowchart`), gerado por `pnpm docs:diagramas`. **Arquivo-fonte:** [casos-de-uso-2.mmd](fontes/casos-de-uso-2.mmd). **Versão representada:** Ferramenta UEQ de 17/11/2026.
+**Ferramenta do diagrama:** Astah, desenhado por Jean Pscheidt Weiss. **Arquivo-fonte:** [Ferramenta_UEQ.asta](diagramas/Ferramenta_UEQ.asta). **Versão representada:** Ferramenta UEQ de 08/12/2026.
 
 UC19 e UC24 não têm ator: só acontecem dentro de outro caso de uso. Os dois são as funções puras do módulo de cálculo ([diagrama de classes](diagrama-de-classes.md#2-módulo-de-cálculo)).
 
 ## Diagrama 3 · Participante
 
-```mermaid
-flowchart LR
-    subgraph primarios[" "]
-    participante@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Participant", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
+![Diagrama 3 · Participante](diagramas/03%20-%20Participante.svg)
 
-    subgraph sistema["UEQ Tool · public link"]
-        uc14(["UC14 Answer the questionnaire"])
-        uc15(["UC15 Choose the language"])
-        uc16(["UC16 Provide optional data"])
-        uc17(["UC17 Leave without sending"])
-        uc24(["UC24 Assess whether the<br/>participation is suspicious"])
-    end
-
-    participante --- uc14
-
-    uc15 -. "«extend»" .-> uc14
-    uc16 -. "«extend»" .-> uc14
-    uc17 -. "«extend»" .-> uc14
-    uc14 -. "«include»" .-> uc24
-
-    uc15 --- claude
-
-    subgraph secundarios[" "]
-    claude@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "«system»<br/>Claude API", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
-    style primarios fill:transparent,stroke:transparent
-    style secundarios fill:transparent,stroke:transparent
-    classDef ator fill:transparent,stroke:transparent
-    class participante,claude ator
-```
-
-**Ferramenta do diagrama:** Mermaid 12.2.0 (`flowchart`), gerado por `pnpm docs:diagramas`. **Arquivo-fonte:** [casos-de-uso-3.mmd](fontes/casos-de-uso-3.mmd). **Versão representada:** Ferramenta UEQ de 17/11/2026.
+**Ferramenta do diagrama:** Astah, desenhado por Jean Pscheidt Weiss. **Arquivo-fonte:** [Ferramenta_UEQ.asta](diagramas/Ferramenta_UEQ.asta). **Versão representada:** Ferramenta UEQ de 08/12/2026.
 
 A API do Claude só entra em UC15 para traduzir o título, o produto e o objetivo escritos pelo pesquisador. Os 26 itens, a instrução e os textos das telas do participante vêm dos arquivos oficiais e revisados, nunca da API.
 
 ## Diagrama 4 · Administração, manutenção e documentação
 
-```mermaid
-flowchart LR
-    subgraph primarios[" "]
-    visitante@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Visitor", pos: "b", w: 40, h: 64, constraint: "on" }
-    pesquisador@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Researcher", pos: "b", w: 40, h: 64, constraint: "on" }
-    administrador@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Administrator", pos: "b", w: 40, h: 64, constraint: "on" }
-    mantenedor@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "Maintainer", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
+![Diagrama 4 · Administração, manutenção e documentação](diagramas/04%20-%20Administra%C3%A7%C3%A3o%2C%20manuten%C3%A7%C3%A3o%20e%20documenta%C3%A7%C3%A3o.svg)
 
-    subgraph sistema["UEQ Tool · administration and maintenance"]
-        uc28(["UC28 Consult the documentation"])
-        uc29(["UC29 Manage accounts"])
-        uc30(["UC30 Create demonstration scenarios"])
-        uc31(["UC31 View data protection<br/>and translations"])
-        uc32(["UC32 Recalculate suspicions"])
-        uc33(["UC33 Load the official items"])
-        uc24(["UC24 Assess whether the<br/>participation is suspicious"])
-    end
-
-    visitante --- uc28
-    pesquisador --- uc28
-    administrador --- uc29
-    administrador --- uc30
-    administrador --- uc31
-    mantenedor --- uc32
-    mantenedor --- uc33
-
-    uc32 -. "«include»" .-> uc24
-
-    uc28 --- github
-    uc33 --- ueqonline
-
-    subgraph secundarios[" "]
-    github@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "«system»<br/>GitHub", pos: "b", w: 40, h: 64, constraint: "on" }
-    ueqonline@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwRjE3MjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iOSIgcj0iNyIvPjxwYXRoIGQ9Ik0yMCAxNnYyMk02IDI1aDI4TTIwIDM4IDkgNjBNMjAgMzhsMTEgMjIiLz48L2c+PC9zdmc+", label: "«system»<br/>ueq-online.org", pos: "b", w: 40, h: 64, constraint: "on" }
-    end
-    style primarios fill:transparent,stroke:transparent
-    style secundarios fill:transparent,stroke:transparent
-    classDef ator fill:transparent,stroke:transparent
-    class visitante,pesquisador,administrador,mantenedor,github,ueqonline ator
-```
-
-**Ferramenta do diagrama:** Mermaid 12.2.0 (`flowchart`), gerado por `pnpm docs:diagramas`. **Arquivo-fonte:** [casos-de-uso-4.mmd](fontes/casos-de-uso-4.mmd). **Versão representada:** Ferramenta UEQ de 17/11/2026.
+**Ferramenta do diagrama:** Astah, desenhado por Jean Pscheidt Weiss. **Arquivo-fonte:** [Ferramenta_UEQ.asta](diagramas/Ferramenta_UEQ.asta). **Versão representada:** Ferramenta UEQ de 08/12/2026.
 
 O Administrador é um Pesquisador com permissão a mais, por isso também faz todos os casos de uso do Pesquisador dos diagramas 1 e 2. O Mantenedor não usa a interface: roda comandos no terminal da instalação.
 

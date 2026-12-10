@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { posix } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DOCUMENTOS, DOWNLOADS, REPOSITORIO, SECOES, caminhoDaFonte, documentoPeloSlug, documentoPronto } from "../documentacao/catalogo";
-import { NOME_DIAGRAMA, PASTA_DIAGRAMAS, blocosMermaid, nomeDoDiagrama } from "../documentacao/diagramas";
+import { NOME_DIAGRAMA, PASTA_DIAGRAMAS, blocosMermaid, comViewBox, diagramasDaEquipe, fontesDosDiagramas, nomeDoDiagrama } from "../documentacao/diagramas";
 import { destinoDoLink, renderizarMarkdown, slugDoTitulo } from "../documentacao/markdown";
 import { dividirDocumento } from "../documentacao/estrutura";
 import { estruturaDe, lerPagina, rotaDaAncora } from "../documentacao/paginas";
@@ -48,12 +48,29 @@ describe("diagramas", () => {
 
   it("cada diagrama tem o arquivo-fonte igual ao do documento (senão: pnpm docs:diagramas)", () => {
     for (const documento of EXISTENTES) {
-      blocosMermaid(ler(documento.arquivo)).forEach((codigo, posicao) => {
+      const traducoes = IDIOMAS_TRADUZIDOS.map((idioma) => arquivoTraduzido(documento.arquivo, idioma)).filter(existsSync).map(ler);
+      fontesDosDiagramas(ler(documento.arquivo), traducoes).forEach((codigo, posicao) => {
+        if (codigo === undefined) return;
         const fonte = caminhoDaFonte(documento, posicao);
         expect(existsSync(fonte), `${fonte}: rode pnpm docs:diagramas`).toBe(true);
         expect(ler(fonte).trim(), `${fonte}: rode pnpm docs:diagramas`).toBe(codigo.replace(/\r\n/g, "\n").trim());
       });
     }
+  });
+
+  // Os diagramas que a equipe desenhou no Astah (casos de uso e classes, do Jean) aparecem só no português
+  it("cada diagrama da equipe tem o SVG exportado na pasta dos diagramas", () => {
+    const daEquipe = EXISTENTES.flatMap(({ arquivo }) => diagramasDaEquipe(ler(arquivo)));
+    expect(daEquipe.length).toBeGreaterThan(0);
+    for (const arquivo of daEquipe) expect(existsSync(posix.join(PASTA_DIAGRAMAS, arquivo)), arquivo).toBe(true);
+  });
+
+  it("põe viewBox no SVG exportado sem ele, para a imagem reduzir em vez de cortar", () => {
+    expect(comViewBox('<?xml version="1.0"?><svg style="x" width="1524" height="1889" xmlns="http://www.w3.org/2000/svg"><g/></svg>')).toContain(
+      '<svg viewBox="0 0 1524 1889" style="x" width="1524"',
+    );
+    const comUm = '<svg viewBox="0 0 10 10" width="20" height="20"></svg>';
+    expect(comViewBox(comUm)).toBe(comUm);
   });
 
   it("não sobra SVG de diagrama que nenhum documento usa", () => {
@@ -133,6 +150,21 @@ describe("renderizarMarkdown", () => {
     expect(html).toContain("<summary>Ver o código do diagrama</summary>");
     expect(html).toMatch(/<button type="button" class="ampliar" data-ampliar="\/api\/documentacao\/diagramas\/[0-9a-f]{12}\.svg"/);
     expect(html).not.toContain('class="language-mermaid"');
+  });
+
+  it("mostra o diagrama da equipe como a mesma figura, com o projeto do Astah para baixar", () => {
+    const markdown = [
+      "## Diagrama 1 · Conta e estudos",
+      "",
+      "![Diagrama 1 · Conta e estudos](diagramas/01%20-%20Conta%20e%20estudos.svg)",
+      "",
+      "**Arquivo-fonte:** [Ferramenta_UEQ.asta](diagramas/Ferramenta_UEQ.asta).",
+    ].join("\n");
+    const { html } = renderizarMarkdown(markdown, "docs/documentacao/casos-de-uso.md");
+    expect(html).toContain('<img src="/api/documentacao/diagramas/01%20-%20Conta%20e%20estudos.svg" alt="Diagrama: Diagrama 1 · Conta e estudos.');
+    expect(html).toContain('data-ampliar="/api/documentacao/diagramas/01%20-%20Conta%20e%20estudos.svg"');
+    expect(html).not.toContain("<p><img");
+    expect(html).toContain('href="/api/documentacao/Ferramenta_UEQ.asta"');
   });
 });
 
