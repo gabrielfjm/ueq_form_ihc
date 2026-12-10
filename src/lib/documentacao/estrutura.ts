@@ -1,4 +1,5 @@
 import { Marked, type Token } from "marked";
+import { diagramaDaEquipe } from "./diagramas";
 import { ancoraMarcada, slugDoTitulo } from "./markdown";
 
 // Documento longo não é lido de uma vez: a abertura vira um índice e cada seção abre em página própria.
@@ -48,7 +49,8 @@ function textoSimples(markdown: string): string {
 
 // A primeira frase ou o começo do primeiro parágrafo, para o índice dizer o que há na página sem abri-la
 function resumoDe(tokens: readonly Token[]): string {
-  const paragrafo = tokens.find((token) => token.type === "paragraph");
+  // a imagem de um diagrama da equipe não é texto para resumir
+  const paragrafo = tokens.find((token) => token.type === "paragraph" && !diagramaDaEquipe(token.raw));
   if (!paragrafo) return "";
   const texto = textoSimples(paragrafo.raw);
   if (texto.length <= TAMANHO_RESUMO) return texto;
@@ -57,7 +59,9 @@ function resumoDe(tokens: readonly Token[]): string {
 }
 
 const contaDiagramas = (tokens: readonly Token[]) =>
-  tokens.filter((token) => token.type === "code" && (token as { lang?: string }).lang === "mermaid").length;
+  tokens.filter(
+    (token) => (token.type === "code" && (token as { lang?: string }).lang === "mermaid") || (token.type === "paragraph" && diagramaDaEquipe(token.raw)),
+  ).length;
 
 const ancorasDoHtml = (markdown: string) => [...markdown.matchAll(/<a id="([^"]+)"/g)].map((encontro) => encontro[1] ?? "");
 

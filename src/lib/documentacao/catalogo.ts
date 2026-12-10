@@ -56,6 +56,9 @@ export function caminhoDaFonte({ slug }: { slug: string }, posicao: number): str
   return `${PASTA_FONTES}/${slug || "visao-geral"}-${posicao + 1}.mmd`;
 }
 
+// Projeto do Astah com os diagramas de casos de uso e de classes que o Jean desenhou (só no português)
+const PROJETO_ASTAH: Download = { arquivo: "docs/documentacao/diagramas/Ferramenta_UEQ.asta", rotulo: "Ferramenta_UEQ.asta (Astah)" };
+
 function fontesMermaid(slug: string, quantidade: number): readonly Download[] {
   return Array.from({ length: quantidade }, (_, posicao) => ({
     arquivo: caminhoDaFonte({ slug }, posicao),
@@ -140,7 +143,7 @@ export const SECOES: readonly Secao[] = [
         oQueE: "Os casos de uso da ferramenta em diagramas UML, com a especificação dos principais.",
         paraQueServe: "Ver quem faz o quê na ferramenta e quais requisitos cada caso de uso exerce.",
         quemDeveLer: "Quem avalia o projeto e quem vai mudar um fluxo.",
-        downloads: fontesMermaid("casos-de-uso", 5),
+        downloads: [PROJETO_ASTAH, ...fontesMermaid("casos-de-uso", 5)],
       },
       {
         slug: "diagrama-de-classes",
@@ -150,7 +153,7 @@ export const SECOES: readonly Secao[] = [
         oQueE: "A estrutura dos dados (Prisma) e dos tipos e funções do cálculo (src/ueq), em UML.",
         paraQueServe: "Entender o que é guardado, como as entidades se ligam e o que apagar um estudo leva junto.",
         quemDeveLer: "Quem mexe no banco ou no cálculo.",
-        downloads: fontesMermaid("diagrama-de-classes", 2),
+        downloads: [PROJETO_ASTAH, ...fontesMermaid("diagrama-de-classes", 2)],
       },
       {
         slug: "modelo-logico",
